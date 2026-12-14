@@ -3,10 +3,10 @@
   "updated": null,
   "games": {
     "metro": {
-      "goal": 255
+      "goal": 350
     },
     "fable": {
-      "goal": 255
+      "goal": 400
     }
   },
   "boosty": {

@@ -136,18 +136,18 @@ NEWS = [
  ('Релиз · Dawnwalker',DW_WHEN,'Русская озвучка The Blood of Dawnwalker 1.0','Вся игра, 32 тыс. реплик, у каждого персонажа свой голос, плюс русские субтитры. Ссылки на скачивание появятся на странице игры.','/dawnwalker/'),
  ('Сайт','14 декабря 2026','Запустили vranen.com','Здесь будут все наши озвучки, патчи, сборы на новые игры и ежемесячные отчёты о расходах.','/news/'),
 ]
-def fund(name, date, note, slug, risk=''):
+def fund(name, date, note, slug, risk='', goal=255):
     return f'''<div class="card" style="display:flex;flex-direction:column">
 <div class="cover" style="min-height:150px"><span class="kick" style="margin:0">Сбор на озвучку</span><b>{name}</b></div>
 <div style="padding:24px;display:flex;flex-direction:column;gap:12px;flex:1">
 <p class="sub" style="margin:0">{note}</p>
-<div data-fund="{slug}"><div style="display:flex;justify-content:space-between;font-size:15px"><span>Собрано <b data-f="sum">$0</b></span><span class="mut">цель <span data-f="goal">$255</span></span></div><div class="bar" style="margin-top:8px"><i data-f="bar" style="width:0;transition:width .6s"></i></div><p class="mut" data-f="upd" style="margin:6px 0 0;font-size:12px"></p></div>
+<div data-fund="{slug}"><div style="display:flex;justify-content:space-between;font-size:15px"><span>Собрано <b data-f="sum">$0</b></span><span class="mut">цель <span data-f="goal">${goal}</span>*</span></div><div class="bar" style="margin-top:8px"><i data-f="bar" style="width:0;transition:width .6s"></i></div><p class="mut" data-f="upd" style="margin:6px 0 0;font-size:12px"></p></div>
 <p class="mut" style="margin:0;font-size:14px">Выход игры: {date}</p>
 {risk}<a class="btn" href="/support/" data-goal="fund_click" style="margin-top:auto">Поддержать сбор</a>
 </div></div>'''
 
-FR = '<p class="mut" style="margin:0;font-size:13px;line-height:1.5">* Fable работает на новом закрытом движке, поэтому сроки зависят от того, как быстро разберём файлы игры. Если технически выпустить озвучку не получится, собранное пойдёт на другой наш релиз.</p>\n'
-MR = '<p class="mut" style="margin:0;font-size:13px;line-height:1.5">* Сроки зависят от того, как быстро удастся разобрать файлы игры. Озвучка может выйти позже релиза.</p>\n'
+FR = '<p class="mut" style="margin:0;font-size:13px;line-height:1.5">* Цель предварительная, уточним по файлам игры. Fable работает на новом закрытом движке, поэтому сроки зависят от того, как быстро разберём файлы игры. Если технически выпустить озвучку не получится, собранное пойдёт на другой наш релиз.</p>\n'
+MR = '<p class="mut" style="margin:0;font-size:13px;line-height:1.5">* Цель предварительная, уточним по файлам игры. Сроки зависят от того, как быстро удастся разобрать файлы игры. Озвучка может выйти позже релиза.</p>\n'
 
 LIVE_JS = """<script>
 (function(){
@@ -187,8 +187,8 @@ home=f'''<section class="w hero" style="padding-top:72px;padding-bottom:48px">
 <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin:48px 0 18px">
 <h3 style="font-family:Inter,sans-serif;font-weight:600;font-size:18px;color:#B8B2A9;margin:0">Сбор открыт</h3><a href="/support/#how" style="font-size:15px">Как работают сборы</a></div>
 <div class="grid">
-{fund('Fable','23 февраля 2027','Перевод с юмором и полная озвучка — хотим успеть к официальному релизу.','fable',FR)}
-{fund('Metro 2039','4 февраля 2027','Русский текст и озвучка на старте — официальных нет ни того, ни другого.','metro',MR)}
+{fund('Fable','23 февраля 2027','Перевод с юмором и полная озвучка — хотим успеть к официальному релизу.','fable',FR,400)}
+{fund('Metro 2039','4 февраля 2027','Русский текст и озвучка на старте — официальных нет ни того, ни другого.','metro',MR,350)}
 </div>
 </section>
 {WISH}<section class="w" style="padding-bottom:56px">
@@ -270,7 +270,7 @@ sp=f'''<section class="w" style="padding-top:64px;padding-bottom:56px">
 <section id="how" class="w" style="padding-bottom:56px">
 <h2 style="font-size:28px;margin:0 0 24px">Как работают сборы</h2>
 <div class="grid">
-<div class="card" style="padding:24px"><p style="margin:0 0 8px;font-weight:600">Цель — $255 на игру</p><p class="sub" style="margin:0">Синтез голосов на арендованных видеокартах — около $55, плюс месяц работы над переводом — $200.</p></div>
+<div class="card" style="padding:24px"><p style="margin:0 0 8px;font-weight:600">Из чего цель</p><p class="sub" style="margin:0">Перевод (подписка Claude на время работы) плюс синтез голосов на арендованных видеокартах. Цели предварительные — уточним, когда увидим объём текста игры.</p></div>
 <div class="card" style="padding:24px"><p style="margin:0 0 8px;font-weight:600">Озвучка — для всех</p><p class="sub" style="margin:0">Сбор не покупает доступ: озвучка всё равно выйдет бесплатно для всех.</p></div>
 <div class="card" style="padding:24px"><p style="margin:0 0 8px;font-weight:600">Если собрали больше</p><p class="sub" style="margin:0">Излишек переходит на следующую игру. Всё видно в ежемесячном отчёте.</p></div>
 </div></section>'''
@@ -316,7 +316,7 @@ drop.addEventListener('drop',function(ev){var x=ev.dataTransfer.files[0];if(x)ru
 page('/check/','Проверить файл озвучки на подлинность — Vranen','Проверьте, что пак русской озвучки скачан у Vranen и не подменён: отпечаток SHA-256 считается прямо в браузере, файл никуда не загружается.',ck)
 fp = OUT/'funds.json'
 if not fp.exists():
-    fp.write_text(json.dumps({"_comment":"Суммы сборов. boosty — пишет робот (.github/workflows/boosty.yml), делит пополам по split. manual — Kaspi и прочее вручную: game, date, amount, currency, usd.","updated":None,"games":{"metro":{"goal":255},"fable":{"goal":255}},"boosty":{"blog":"","total_rub":0,"total_usd":0,"rate_rub_usd":None,"split":{"metro":0.5,"fable":0.5}},"manual":[]},ensure_ascii=False,indent=2)+'\n')
+    fp.write_text(json.dumps({"_comment":"Суммы сборов. boosty — пишет робот (.github/workflows/boosty.yml), делит пополам по split. manual — Kaspi и прочее вручную: game, date, amount, currency, usd.","updated":None,"games":{"metro":{"goal":350},"fable":{"goal":400}},"boosty":{"blog":"","total_rub":0,"total_usd":0,"rate_rub_usd":None,"split":{"metro":0.5,"fable":0.5}},"manual":[]},ensure_ascii=False,indent=2)+'\n')
 hp = OUT/'hashes.json'
 if not hp.exists():
     hp.write_text(json.dumps({"_comment":"Отпечатки выпущенных паков. Добавлять при каждом релизе. Этот же файл читает установщик.","files":[]},ensure_ascii=False,indent=2)+'\n')
