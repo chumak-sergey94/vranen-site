@@ -111,13 +111,32 @@ def fund(name, date, note, slug, risk=''):
 <div class="cover" style="min-height:150px"><span class="kick" style="margin:0">Сбор на озвучку</span><b>{name}</b></div>
 <div style="padding:24px;display:flex;flex-direction:column;gap:12px;flex:1">
 <p class="sub" style="margin:0">{note}</p>
-<div><div style="display:flex;justify-content:space-between;font-size:15px"><span>Собрано $0</span><span class="mut">цель $255</span></div><div class="bar" style="margin-top:8px"><i style="width:0"></i></div></div>
+<div data-fund="{slug}"><div style="display:flex;justify-content:space-between;font-size:15px"><span>Собрано <b data-f="sum">$0</b></span><span class="mut">цель <span data-f="goal">$255</span></span></div><div class="bar" style="margin-top:8px"><i data-f="bar" style="width:0;transition:width .6s"></i></div><p class="mut" data-f="upd" style="margin:6px 0 0;font-size:12px"></p></div>
 <p class="mut" style="margin:0;font-size:14px">Выход игры: {date}</p>
 {risk}<a class="btn" href="/support/" data-goal="fund_click" style="margin-top:auto">Поддержать сбор</a>
 </div></div>'''
 
 FR = '<p class="mut" style="margin:0;font-size:13px;line-height:1.5">* Fable работает на новом закрытом движке, поэтому сроки зависят от того, как быстро разберём файлы игры. Если технически выпустить озвучку не получится, собранное пойдёт на другой наш релиз.</p>\n'
 MR = '<p class="mut" style="margin:0;font-size:13px;line-height:1.5">* Сроки зависят от того, как быстро удастся разобрать файлы игры. Озвучка может выйти позже релиза.</p>\n'
+
+LIVE_JS = """<script>
+(function(){
+ function fmt(n){return '$'+Math.floor(n).toLocaleString('ru-RU')}
+ function ago(iso){var m=Math.round((Date.now()-new Date(iso))/60000);if(m<1)return 'только что';if(m<60)return m+' мин назад';var h=Math.round(m/60);if(h<24)return h+' ч назад';return new Date(iso).toLocaleDateString('ru-RU')}
+ function load(){fetch('/funds.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+  var b=d.boosty||{},tot={};
+  Object.keys(d.games||{}).forEach(function(k){tot[k]=(b.total_usd||0)*((b.split||{})[k]||0)});
+  (d.manual||[]).forEach(function(e){if(tot[e.game]!=null)tot[e.game]+=e.usd||0});
+  document.querySelectorAll('[data-fund]').forEach(function(el){
+   var k=el.getAttribute('data-fund'),g=(d.games||{})[k];if(!g)return;var v=tot[k]||0;
+   el.querySelector('[data-f=sum]').textContent=fmt(v);el.querySelector('[data-f=goal]').textContent=fmt(g.goal);
+   el.querySelector('[data-f=bar]').style.width=Math.min(100,v/g.goal*100)+'%';
+   if(d.updated)el.querySelector('[data-f=upd]').textContent='обновлено '+ago(d.updated);
+  });
+ }).catch(function(){})}
+ load();setInterval(load,60000);
+})();
+</script>"""
 # ---- Home
 ld_home=[{"@context":"https://schema.org","@type":"WebSite","name":"Vranen","alternateName":"Vranen — русская озвучка игр","url":D+"/","inLanguage":"ru"},
  {"@context":"https://schema.org","@type":"Organization","name":"Vranen","url":D+"/","logo":D+"/favicon.svg","sameAs":["https://t.me/vranen","https://www.youtube.com/@vranen"]}]
@@ -146,7 +165,7 @@ home=f'''<section class="w hero" style="padding-top:72px;padding-bottom:48px">
 <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin-bottom:8px"><h2>Новости</h2><a href="/news/" style="font-size:15px">Все новости и патчи</a></div>
 {''.join(news(*n) for n in NEWS)}
 </section>'''
-page('/','Vranen — бесплатная русская озвучка и русификаторы игр','Бесплатная русская нейроозвучка и русификаторы игр: The Blood of Dawnwalker, дальше Fable и Metro 2039. Полный дубляж, у каждого персонажа свой голос.',home,ld=ld_home)
+page('/','Vranen — бесплатная русская озвучка и русификаторы игр','Бесплатная русская нейроозвучка и русификаторы игр: The Blood of Dawnwalker, дальше Fable и Metro 2039. Полный дубляж, у каждого персонажа свой голос.',home+LIVE_JS,ld=ld_home)
 
 # ---- Dawnwalker
 FAQ=[('Это бесплатно?','Да, полностью. Донаты только окупают расходы на видеокарты и перевод.'),
@@ -268,6 +287,9 @@ drop.addEventListener('drop',function(ev){var x=ev.dataTransfer.files[0];if(x)ru
 })();
 </script>"""
 page('/check/','Проверить файл озвучки на подлинность — Vranen','Проверьте, что пак русской озвучки скачан у Vranen и не подменён: отпечаток SHA-256 считается прямо в браузере, файл никуда не загружается.',ck)
+fp = OUT/'funds.json'
+if not fp.exists():
+    fp.write_text(json.dumps({"_comment":"Суммы сборов. boosty — пишет робот (.github/workflows/boosty.yml), делит пополам по split. manual — Kaspi и прочее вручную: game, date, amount, currency, usd.","updated":None,"games":{"metro":{"goal":255},"fable":{"goal":255}},"boosty":{"blog":"","total_rub":0,"total_usd":0,"rate_rub_usd":None,"split":{"metro":0.5,"fable":0.5}},"manual":[]},ensure_ascii=False,indent=2)+'\n')
 hp = OUT/'hashes.json'
 if not hp.exists():
     hp.write_text(json.dumps({"_comment":"Отпечатки выпущенных паков. Добавлять при каждом релизе. Этот же файл читает установщик.","files":[]},ensure_ascii=False,indent=2)+'\n')

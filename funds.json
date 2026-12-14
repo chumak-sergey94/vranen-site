@@ -1,0 +1,23 @@
+{
+  "_comment": "Суммы сборов. boosty — пишет робот (.github/workflows/boosty.yml), делит пополам по split. manual — Kaspi и прочее вручную: game, date, amount, currency, usd.",
+  "updated": null,
+  "games": {
+    "metro": {
+      "goal": 255
+    },
+    "fable": {
+      "goal": 255
+    }
+  },
+  "boosty": {
+    "blog": "",
+    "total_rub": 0,
+    "total_usd": 0,
+    "rate_rub_usd": null,
+    "split": {
+      "metro": 0.5,
+      "fable": 0.5
+    }
+  },
+  "manual": []
+}

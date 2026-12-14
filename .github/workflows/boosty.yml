@@ -1,0 +1,22 @@
+name: Суммы Boosty
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [funds.json]
+permissions:
+  contents: write
+concurrency: funds
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/funds.py sync
+      - run: |
+          git config user.name "vranen-bot"
+          git config user.email "vranen-bot@users.noreply.github.com"
+          git add funds.json
+          git diff --cached --quiet || (git commit -m "Boosty: обновить сумму сборов" && git push)

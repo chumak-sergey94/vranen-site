@@ -54,7 +54,7 @@
 <div class="cover" style="min-height:150px"><span class="kick" style="margin:0">Сбор на озвучку</span><b>Fable</b></div>
 <div style="padding:24px;display:flex;flex-direction:column;gap:12px;flex:1">
 <p class="sub" style="margin:0">Перевод с юмором и полная озвучка — хотим успеть к официальному релизу.</p>
-<div><div style="display:flex;justify-content:space-between;font-size:15px"><span>Собрано $0</span><span class="mut">цель $255</span></div><div class="bar" style="margin-top:8px"><i style="width:0"></i></div></div>
+<div data-fund="fable"><div style="display:flex;justify-content:space-between;font-size:15px"><span>Собрано <b data-f="sum">$0</b></span><span class="mut">цель <span data-f="goal">$255</span></span></div><div class="bar" style="margin-top:8px"><i data-f="bar" style="width:0;transition:width .6s"></i></div><p class="mut" data-f="upd" style="margin:6px 0 0;font-size:12px"></p></div>
 <p class="mut" style="margin:0;font-size:14px">Выход игры: 23 февраля 2027</p>
 <p class="mut" style="margin:0;font-size:13px;line-height:1.5">* Fable работает на новом закрытом движке, поэтому сроки зависят от того, как быстро разберём файлы игры. Если технически выпустить озвучку не получится, собранное пойдёт на другой наш релиз.</p>
 <a class="btn" href="/support/" data-goal="fund_click" style="margin-top:auto">Поддержать сбор</a>
@@ -63,7 +63,7 @@
 <div class="cover" style="min-height:150px"><span class="kick" style="margin:0">Сбор на озвучку</span><b>Metro 2039</b></div>
 <div style="padding:24px;display:flex;flex-direction:column;gap:12px;flex:1">
 <p class="sub" style="margin:0">Русский текст и озвучка на старте — официальных нет ни того, ни другого.</p>
-<div><div style="display:flex;justify-content:space-between;font-size:15px"><span>Собрано $0</span><span class="mut">цель $255</span></div><div class="bar" style="margin-top:8px"><i style="width:0"></i></div></div>
+<div data-fund="metro"><div style="display:flex;justify-content:space-between;font-size:15px"><span>Собрано <b data-f="sum">$0</b></span><span class="mut">цель <span data-f="goal">$255</span></span></div><div class="bar" style="margin-top:8px"><i data-f="bar" style="width:0;transition:width .6s"></i></div><p class="mut" data-f="upd" style="margin:6px 0 0;font-size:12px"></p></div>
 <p class="mut" style="margin:0;font-size:14px">Выход игры: 4 февраля 2027</p>
 <p class="mut" style="margin:0;font-size:13px;line-height:1.5">* Сроки зависят от того, как быстро удастся разобрать файлы игры. Озвучка может выйти позже релиза.</p>
 <a class="btn" href="/support/" data-goal="fund_click" style="margin-top:auto">Поддержать сбор</a>
@@ -81,7 +81,24 @@
 <article class="n"><div class="d"><b>Релиз · Dawnwalker</b>скоро</div><div class="x"><h3><a href="/dawnwalker/" style="text-decoration:none">Русская озвучка The Blood of Dawnwalker 1.0</a></h3><p class="sub" style="margin:6px 0 0">Вся игра, 32 тыс. реплик, у каждого персонажа свой голос, плюс русские субтитры. Ссылки на скачивание появятся на странице игры.</p></div></article>
 <article class="n"><div class="d"><b>Сайт</b>14 декабря 2026</div><div class="x"><h3><a href="/news/" style="text-decoration:none">Запустили vranen.com</a></h3><p class="sub" style="margin:6px 0 0">Здесь будут все наши озвучки, патчи, сборы на новые игры и ежемесячные отчёты о расходах.</p></div></article>
 
-</section>
+</section><script>
+(function(){
+ function fmt(n){return '$'+Math.floor(n).toLocaleString('ru-RU')}
+ function ago(iso){var m=Math.round((Date.now()-new Date(iso))/60000);if(m<1)return 'только что';if(m<60)return m+' мин назад';var h=Math.round(m/60);if(h<24)return h+' ч назад';return new Date(iso).toLocaleDateString('ru-RU')}
+ function load(){fetch('/funds.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+  var b=d.boosty||{},tot={};
+  Object.keys(d.games||{}).forEach(function(k){tot[k]=(b.total_usd||0)*((b.split||{})[k]||0)});
+  (d.manual||[]).forEach(function(e){if(tot[e.game]!=null)tot[e.game]+=e.usd||0});
+  document.querySelectorAll('[data-fund]').forEach(function(el){
+   var k=el.getAttribute('data-fund'),g=(d.games||{})[k];if(!g)return;var v=tot[k]||0;
+   el.querySelector('[data-f=sum]').textContent=fmt(v);el.querySelector('[data-f=goal]').textContent=fmt(g.goal);
+   el.querySelector('[data-f=bar]').style.width=Math.min(100,v/g.goal*100)+'%';
+   if(d.updated)el.querySelector('[data-f=upd]').textContent='обновлено '+ago(d.updated);
+  });
+ }).catch(function(){})}
+ load();setInterval(load,60000);
+})();
+</script>
 </main>
 <footer><div class="w ft"><span>Vranen · бесплатная нейроозвучка игр на русский. Голоса синтетические, живых актёров нет.</span><span><a href="/check/">Проверить файл</a> · <a href="https://t.me/vranen">t.me/vranen</a> · <a href="https://www.youtube.com/@vranen">youtube.com/@vranen</a></span></div></footer>
 </body>
