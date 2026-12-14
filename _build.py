@@ -6,7 +6,7 @@ YM_ID = '115069558'   # номер счётчика Яндекс.Метрики
 GA_ID = ''   # G-XXXXXXX из Google Analytics 4
 YA_VERIFY = '173094715894f8be'
 GOOGLE_VERIFY = 'FE5a50-UygDUAdrkwAAmwgKLIOm9hfA_8cqHvdC63mw'
-FORM_URL = ''   # ссылка на Яндекс Форму «Какую игру озвучить»
+FORM_URL = 'https://forms.yandex.ru/u/6b1fa9ab902902f5fb760377'   # ссылка на Яндекс Форму «Какую игру озвучить»
 
 CSS = '''*{box-sizing:border-box}body{margin:0;background:#111214;color:#EDE8E1;font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:#EDE8E1}a:hover{color:#E3A33B}
