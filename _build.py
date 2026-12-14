@@ -6,6 +6,11 @@ YM_ID = '115069558'   # номер счётчика Яндекс.Метрики
 GA_ID = ''   # G-XXXXXXX из Google Analytics 4
 YA_VERIFY = '173094715894f8be'
 GOOGLE_VERIFY = 'FE5a50-UygDUAdrkwAAmwgKLIOm9hfA_8cqHvdC63mw'
+
+# ---- Релизные ссылки (заполнить в день релиза — «скоро» на сайте сменится само)
+BOOSTY_URL = ''      # https://boosty.to/<блог>
+KASPI_URL = ''       # ссылка Kaspi Pay / QR (не номер телефона)
+DW = dict(date='', installer='', github='', nexus='', yandex='', video='', sha256='', size='1,3 ГБ')  # video — id ролика YouTube
 FORM_URL = 'https://forms.yandex.ru/u/6b1fa9ab902902f5fb760377'   # ссылка на Яндекс Форму «Какую игру озвучить»
 
 CSS = '''*{box-sizing:border-box}body{margin:0;background:#111214;color:#EDE8E1;font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -100,10 +105,35 @@ def page(path, title, desc, body, active='', ld=None, og_title=None):
     f = OUT / (path.strip('/') + '/index.html' if path != '/' else 'index.html')
     f.parent.mkdir(parents=True, exist_ok=True); f.write_text(html)
 
+
+def dw_blocks():
+    when = DW['date'] or 'скоро'
+    if DW['video']:
+        video = f'<div style="aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid #2A2C30"><iframe src="https://www.youtube-nocookie.com/embed/{DW["video"]}" title="Сравнение: оригинал и русская озвучка" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0"></iframe></div>'
+    else:
+        video = '<div style="aspect-ratio:16/9;border-radius:12px;background:#0B0C0D;border:1px solid #2A2C30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px"><p style="margin:0;font-size:18px">Ролик со сравнением оригинала и русской озвучки скоро выйдет</p><a class="btn ghost" href="https://www.youtube.com/@vranen">YouTube-канал @vranen</a></div>'
+    main = DW['installer'] or DW['github']
+    if main:
+        label = 'Установщик для Steam' if DW['installer'] else f'Скачать пак · {DW["size"]}'
+        mirrors = ''.join(f'<a class="btn ghost" href="{u}" data-goal="download_click" style="min-height:44px;padding:0 16px">{n}</a>' for n,u in (('GitHub',DW['github']),('Nexus Mods',DW['nexus']),('Яндекс Диск',DW['yandex'])) if u and u != main)
+        dl = f'<a class="btn" href="{main}" data-goal="download_click">{label}</a>'
+        if DW['installer']: dl += '<p class="sub" style="margin:0;font-size:14px">Сам найдёт игру в Steam и скачает пак озвучки.</p>'
+        if mirrors: dl += f'<p class="mut" style="margin:4px 0 0;font-size:14px">Пак вручную ({DW["size"]}):</p><div style="display:flex;flex-wrap:wrap;gap:8px">{mirrors}</div>'
+        if DW['sha256']: dl += f'<p class="mut" style="margin:0;font-size:12px;word-break:break-all">SHA-256 пака: <code>{DW["sha256"]}</code></p>'
+    else:
+        dl = '<a class="btn" aria-disabled="true" data-goal="download_click">Скачивание откроется скоро</a><p class="sub" style="margin:0;font-size:14px">Будет установщик для Steam (сам найдёт игру) и пак отдельно, 1,3 ГБ: GitHub, Nexus Mods, Яндекс Диск. Чтобы не пропустить — <a href="https://t.me/vranen">Telegram</a>.</p>'
+    return when, video, dl
+
+def donate_btns():
+    b = f'<a class="btn" href="{BOOSTY_URL}" data-goal="donate_boosty">Boosty</a>' if BOOSTY_URL else '<a class="btn" aria-disabled="true" data-goal="donate_boosty">Boosty — скоро</a>'
+    k = f'<a class="btn ghost" href="{KASPI_URL}" data-goal="donate_kaspi">Kaspi (Казахстан)</a>' if KASPI_URL else '<a class="btn ghost" aria-disabled="true" data-goal="donate_kaspi">Kaspi (Казахстан) — скоро</a>'
+    return b + k
+DW_WHEN, DW_VIDEO, DW_DL = dw_blocks()
+
 def news(tag, date, title, text, href):
     return f'<article class="n"><div class="d"><b>{tag}</b>{date}</div><div class="x"><h3><a href="{href}" style="text-decoration:none">{title}</a></h3><p class="sub" style="margin:6px 0 0">{text}</p></div></article>\n'
 NEWS = [
- ('Релиз · Dawnwalker','скоро','Русская озвучка The Blood of Dawnwalker 1.0','Вся игра, 32 тыс. реплик, у каждого персонажа свой голос, плюс русские субтитры. Ссылки на скачивание появятся на странице игры.','/dawnwalker/'),
+ ('Релиз · Dawnwalker',DW_WHEN,'Русская озвучка The Blood of Dawnwalker 1.0','Вся игра, 32 тыс. реплик, у каждого персонажа свой голос, плюс русские субтитры. Ссылки на скачивание появятся на странице игры.','/dawnwalker/'),
  ('Сайт','14 декабря 2026','Запустили vranen.com','Здесь будут все наши озвучки, патчи, сборы на новые игры и ежемесячные отчёты о расходах.','/news/'),
 ]
 def fund(name, date, note, slug, risk=''):
@@ -187,9 +217,7 @@ dw=f'''<div class="w mut" style="padding-top:24px;font-size:14px"><a class="mut"
 <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip">32 тыс. реплик</span><span class="chip">36 часов речи</span><span class="chip">Steam</span><span class="chip">Бесплатно</span></div>
 </div>
 <div><h2 style="font-size:22px;font-weight:500;margin:0 0 16px">Было / стало</h2>
-<div style="aspect-ratio:16/9;border-radius:12px;background:#0B0C0D;border:1px solid #2A2C30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px">
-<p style="margin:0;font-size:18px">Ролик со сравнением оригинала и русской озвучки скоро выйдет</p>
-<a class="btn ghost" href="https://www.youtube.com/@vranen">YouTube-канал @vranen</a></div></div>
+{DW_VIDEO}</div>
 <div class="grid" style="gap:32px">
 <div><h3>Что озвучено</h3><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
 <li>Сюжет, побочные квесты и все диалоги</li><li>Массовка на улицах и в тавернах</li>
@@ -197,8 +225,7 @@ dw=f'''<div class="w mut" style="padding-top:24px;font-size:14px"><a class="mut"
 <p class="mut" style="margin:16px 0 0;font-size:14px">35 реплик из 32 тыс. пока на английском — доозвучим в обновлении.</p></div>
 <div id="download" style="background:#1E2024;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:14px">
 <h3 style="margin:0">Скачать русскую озвучку</h3>
-<a class="btn" aria-disabled="true" data-goal="download_click">Скачивание откроется скоро</a>
-<p class="sub" style="margin:0;font-size:14px">Будет установщик для Steam (сам найдёт игру) и пак отдельно, 1,3 ГБ: GitHub, Nexus Mods, Яндекс Диск. Чтобы не пропустить — <a href="https://t.me/vranen">Telegram</a>.</p>
+{DW_DL}
 <p class="mut" style="margin:0;font-size:14px">Скачали пак не у нас? <a href="/check/">Проверьте его подлинность</a>.</p>
 </div></div>
 <div class="grid" style="gap:32px">
@@ -207,7 +234,7 @@ dw=f'''<div class="w mut" style="padding-top:24px;font-size:14px"><a class="mut"
 <li><span class="k">2</span><span>Он найдёт игру в Steam и положит озвучку куда нужно.</span></li>
 <li><span class="k">3</span><span>Запустите игру — русский включится сам.</span></li></ol>
 <p class="mut" style="margin:18px 0 0;font-size:14px">Вручную: файл <code>DW_RusVoice_P.pak</code> в папку <code>Content\\Paks\\~mods</code> (создайте, если нет).</p></div>
-<div><h3>Что нового</h3><div style="border-left:2px solid #E3A33B;padding-left:16px"><p style="margin:0;font-weight:600">1.0 · скоро</p><p class="sub" style="margin:4px 0 0">Первый релиз: вся игра, 32 тыс. реплик, русские субтитры.</p></div>
+<div><h3>Что нового</h3><div style="border-left:2px solid #E3A33B;padding-left:16px"><p style="margin:0;font-weight:600">1.0 · {DW_WHEN}</p><p class="sub" style="margin:4px 0 0">Первый релиз: вся игра, 32 тыс. реплик, русские субтитры.</p></div>
 <p style="margin:16px 0 0"><a href="/news/">Вся история версий</a></p></div>
 </div>
 <div><h2 style="font-size:22px;font-weight:500;margin:0 0 4px">Вопросы</h2>{faq}</div>
@@ -228,7 +255,7 @@ sp=f'''<section class="w" style="padding-top:64px;padding-bottom:56px">
 <div class="grid" style="gap:48px">
 <div><h1 class="u" style="margin:0;font-size:40px">Поддержать</h1>
 <p class="sub" style="margin:16px 0 0">Озвучки бесплатные. Донаты только окупают работу — уровней, бонусов и закрытых постов нет. Удобнее всего поддержать сбор на конкретную игру на <a href="/#games">главной</a>.</p>
-<div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn" aria-disabled="true" data-goal="donate_boosty">Boosty — скоро</a><a class="btn ghost" aria-disabled="true" data-goal="donate_kaspi">Kaspi (Казахстан) — скоро</a></div>
+<div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px">{donate_btns()}</div>
 </div>
 <div><h2 style="font-size:24px;margin:0 0 16px">Открытые расходы в месяц</h2>
 <table class="t"><thead><tr><th scope="col">Статья</th><th scope="col" style="text-align:right">В месяц</th></tr></thead><tbody>
