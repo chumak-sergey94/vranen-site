@@ -106,16 +106,18 @@ NEWS = [
  ('Релиз · Dawnwalker','скоро','Русская озвучка The Blood of Dawnwalker 1.0','Вся игра, 32 тыс. реплик, у каждого персонажа свой голос, плюс русские субтитры. Ссылки на скачивание появятся на странице игры.','/dawnwalker/'),
  ('Сайт','14 декабря 2026','Запустили vranen.com','Здесь будут все наши озвучки, патчи, сборы на новые игры и ежемесячные отчёты о расходах.','/news/'),
 ]
-def fund(name, date, note, slug):
+def fund(name, date, note, slug, risk=''):
     return f'''<div class="card" style="display:flex;flex-direction:column">
 <div class="cover" style="min-height:150px"><span class="kick" style="margin:0">Сбор на озвучку</span><b>{name}</b></div>
 <div style="padding:24px;display:flex;flex-direction:column;gap:12px;flex:1">
 <p class="sub" style="margin:0">{note}</p>
 <div><div style="display:flex;justify-content:space-between;font-size:15px"><span>Собрано $0</span><span class="mut">цель $255</span></div><div class="bar" style="margin-top:8px"><i style="width:0"></i></div></div>
 <p class="mut" style="margin:0;font-size:14px">Выход игры: {date}</p>
-<a class="btn" href="/support/" data-goal="fund_click" style="margin-top:auto">Поддержать сбор</a>
+{risk}<a class="btn" href="/support/" data-goal="fund_click" style="margin-top:auto">Поддержать сбор</a>
 </div></div>'''
 
+FR = '<p class="mut" style="margin:0;font-size:13px;line-height:1.5">* Fable работает на закрытом движке, готовых инструментов для модов к нему нет. Получится ли вставить озвучку, станет ясно только после выхода игры. Из-за технических ограничений озвучка может выйти позже или не выйти совсем — тогда собранное пойдёт на другой наш релиз.</p>\n'
+MR = '<p class="mut" style="margin:0;font-size:13px;line-height:1.5">* Сроки зависят от того, как быстро удастся разобрать файлы игры. Озвучка может выйти позже релиза.</p>\n'
 # ---- Home
 ld_home=[{"@context":"https://schema.org","@type":"WebSite","name":"Vranen","alternateName":"Vranen — русская озвучка игр","url":D+"/","inLanguage":"ru"},
  {"@context":"https://schema.org","@type":"Organization","name":"Vranen","url":D+"/","logo":D+"/favicon.svg","sameAs":["https://t.me/vranen","https://www.youtube.com/@vranen"]}]
@@ -136,8 +138,8 @@ home=f'''<section class="w hero" style="padding-top:72px;padding-bottom:48px">
 <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin:48px 0 18px">
 <h3 style="font-family:Inter,sans-serif;font-weight:600;font-size:18px;color:#B8B2A9;margin:0">Сбор открыт</h3><a href="/support/#how" style="font-size:15px">Как работают сборы</a></div>
 <div class="grid">
-{fund('Fable','23 февраля 2027','Перевод с юмором и полная озвучка — хотим успеть к официальному релизу.','fable')}
-{fund('Metro 2039','4 февраля 2027','Русский текст и озвучка на старте — официальных нет ни того, ни другого.','metro')}
+{fund('Fable','23 февраля 2027','Перевод с юмором и полная озвучка — хотим успеть к официальному релизу.','fable',FR)}
+{fund('Metro 2039','4 февраля 2027','Русский текст и озвучка на старте — официальных нет ни того, ни другого.','metro',MR)}
 </div>
 </section>
 {WISH}<section class="w" style="padding-bottom:56px">
