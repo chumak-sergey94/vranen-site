@@ -4,6 +4,7 @@ D = 'https://vranen.com'
 TODAY = '2026-12-14'
 YM_ID = ''   # номер счётчика Яндекс.Метрики
 GA_ID = ''   # G-XXXXXXX из Google Analytics 4
+FORM_URL = ''   # ссылка на Яндекс Форму «Какую игру озвучить»
 
 CSS = '''*{box-sizing:border-box}body{margin:0;background:#111214;color:#EDE8E1;font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:#EDE8E1}a:hover{color:#E3A33B}
@@ -114,6 +115,7 @@ def fund(name, date, note, slug):
 # ---- Home
 ld_home=[{"@context":"https://schema.org","@type":"WebSite","name":"Vranen","alternateName":"Vranen — русская озвучка игр","url":D+"/","inLanguage":"ru"},
  {"@context":"https://schema.org","@type":"Organization","name":"Vranen","url":D+"/","logo":D+"/favicon.svg","sameAs":["https://t.me/vranen","https://www.youtube.com/@vranen"]}]
+WISH = ('<section class="w" style="padding-bottom:56px">\n<div class="card" style="padding:32px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between">\n<div style="flex:999 1 420px;min-width:0"><h2 style="font-size:26px">Какую игру озвучить дальше?</h2>\n<p class="sub" style="margin:10px 0 0">Напишите игру, которой не хватает русской озвучки. Самые частые запросы попадут в следующие сборы. Имя и почта не нужны.</p></div>\n<a class="btn" href="{FORM_URL}" target="_blank" rel="noopener" data-goal="wish_game" style="flex:1 1 220px">Предложить игру</a>\n</div></section>\n').replace('{FORM_URL}', FORM_URL) if FORM_URL else ''
 home=f'''<section class="w hero" style="padding-top:72px;padding-bottom:48px">
 <p class="kick">Нейроозвучка игр на русский</p>
 <h1 class="u" style="margin:0;font-size:52px;line-height:1.1;max-width:900px">Русская озвучка игр. Бесплатно.</h1>
@@ -134,7 +136,7 @@ home=f'''<section class="w hero" style="padding-top:72px;padding-bottom:48px">
 {fund('Metro 2039','4 февраля 2027','Русский текст и озвучка на старте — официальных нет ни того, ни другого.','metro')}
 </div>
 </section>
-<section class="w" style="padding-bottom:56px">
+{WISH}<section class="w" style="padding-bottom:56px">
 <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin-bottom:8px"><h2>Новости</h2><a href="/news/" style="font-size:15px">Все новости и патчи</a></div>
 {''.join(news(*n) for n in NEWS)}
 </section>'''
