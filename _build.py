@@ -2,6 +2,9 @@ import pathlib, json, datetime
 OUT = pathlib.Path(__file__).resolve().parent; ACC = '#E3A33B'
 D = 'https://vranen.com'
 TODAY = '2026-12-14'
+YM_ID = ''   # номер счётчика Яндекс.Метрики
+GA_ID = ''   # G-XXXXXXX из Google Analytics 4
+
 CSS = '''*{box-sizing:border-box}body{margin:0;background:#111214;color:#EDE8E1;font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:#EDE8E1}a:hover{color:#E3A33B}
 .w{max-width:1120px;margin:0 auto;padding:0 24px}
@@ -39,6 +42,16 @@ footer{border-top:1px solid #2A2C30;margin-top:24px}
 @media(max-width:640px){.w{padding-left:16px;padding-right:16px}h1.u{font-size:28px!important}.hero h1{font-size:34px!important}h2{font-size:24px}.pad{padding:20px!important;gap:28px!important}#download{padding:20px!important}.btn{width:100%}nav{gap:2px 16px;font-size:14px}article.n .d{flex-basis:100%}.t th,.t td{padding:11px 12px;font-size:14px}.logo{font-size:18px}}'''
 LOGO = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#EDE8E1" stroke-width="2" stroke-linejoin="round"><path d="M4 22 L14 10 L22 12 L30 6 L26 16 L30 20 L20 22 L14 28 Z"/><circle cx="23" cy="11" r="1.4" fill="#E3A33B" stroke="none"/></svg>'
 
+
+def analytics():
+    out=''
+    if YM_ID:
+        out+=f"""<script>(function(m,e,t,r,i,k,a){{m[i]=m[i]||function(){{(m[i].a=m[i].a||[]).push(arguments)}};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)}})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym({YM_ID},"init",{{clickmap:true,trackLinks:true,accurateTrackBounce:true}});</script><noscript><div><img src="https://mc.yandex.ru/watch/{YM_ID}" style="position:absolute;left:-9999px" alt=""></div></noscript>\n"""
+    if GA_ID:
+        out+=f"""<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{GA_ID}');</script>\n"""
+    out+=f"""<script>window.vGoal=function(g){{try{{if(window.ym&&{YM_ID or 0})ym({YM_ID or 0},'reachGoal',g);if(window.gtag)gtag('event',g)}}catch(e){{}}}};document.addEventListener('click',function(e){{var t=e.target.closest&&e.target.closest('[data-goal]');if(t)vGoal(t.getAttribute('data-goal'))}});</script>\n"""
+    return out
+
 def page(path, title, desc, body, active='', ld=None, og_title=None):
     url = D + path
     navs = [('Игры','/#games'),('Новости','/news/'),('Поддержать','/support/')]
@@ -66,7 +79,7 @@ def page(path, title, desc, body, active='', ld=None, og_title=None):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;600&display=swap&subset=cyrillic" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
-{lds}</head>
+{lds}{analytics()}</head>
 <body>
 <header><div class="w hd">
 <a class="logo u" href="/">{LOGO}VRANEN</a>
@@ -95,7 +108,7 @@ def fund(name, date, note, slug):
 <p class="sub" style="margin:0">{note}</p>
 <div><div style="display:flex;justify-content:space-between;font-size:15px"><span>Собрано $0</span><span class="mut">цель $255</span></div><div class="bar" style="margin-top:8px"><i style="width:0"></i></div></div>
 <p class="mut" style="margin:0;font-size:14px">Выход игры: {date}</p>
-<a class="btn" href="/support/" style="margin-top:auto">Поддержать сбор</a>
+<a class="btn" href="/support/" data-goal="fund_click" style="margin-top:auto">Поддержать сбор</a>
 </div></div>'''
 
 # ---- Home
@@ -157,7 +170,7 @@ dw=f'''<div class="w mut" style="padding-top:24px;font-size:14px"><a class="mut"
 <p class="mut" style="margin:16px 0 0;font-size:14px">35 реплик из 32 тыс. пока на английском — доозвучим в обновлении.</p></div>
 <div id="download" style="background:#1E2024;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:14px">
 <h3 style="margin:0">Скачать русскую озвучку</h3>
-<a class="btn" aria-disabled="true">Скачивание откроется скоро</a>
+<a class="btn" aria-disabled="true" data-goal="download_click">Скачивание откроется скоро</a>
 <p class="sub" style="margin:0;font-size:14px">Будет установщик для Steam (сам найдёт игру) и пак отдельно, 1,3 ГБ: GitHub, Nexus Mods, Яндекс Диск. Чтобы не пропустить — <a href="https://t.me/vranen">Telegram</a>.</p>
 <p class="mut" style="margin:0;font-size:14px">Скачали пак не у нас? <a href="/check/">Проверьте его подлинность</a>.</p>
 </div></div>
@@ -188,7 +201,7 @@ sp=f'''<section class="w" style="padding-top:64px;padding-bottom:56px">
 <div class="grid" style="gap:48px">
 <div><h1 class="u" style="margin:0;font-size:40px">Поддержать</h1>
 <p class="sub" style="margin:16px 0 0">Озвучки бесплатные. Донаты только окупают работу — уровней, бонусов и закрытых постов нет. Удобнее всего поддержать сбор на конкретную игру на <a href="/#games">главной</a>.</p>
-<div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn" aria-disabled="true">Boosty — скоро</a><a class="btn ghost" aria-disabled="true">Kaspi (Казахстан) — скоро</a></div>
+<div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn" aria-disabled="true" data-goal="donate_boosty">Boosty — скоро</a><a class="btn ghost" aria-disabled="true" data-goal="donate_kaspi">Kaspi (Казахстан) — скоро</a></div>
 </div>
 <div><h2 style="font-size:24px;margin:0 0 16px">Открытые расходы в месяц</h2>
 <table class="t"><thead><tr><th scope="col">Статья</th><th scope="col" style="text-align:right">В месяц</th></tr></thead><tbody>
@@ -236,6 +249,7 @@ async function run(file){
  if(!file.size){bar.style.width='100%';pct.textContent='100%'}
  var hex=h.hex();while(known===null)await new Promise(function(r){setTimeout(r,100)});
  var m=known.filter(function(k){return k.sha256.toLowerCase()===hex})[0];
+ if(window.vGoal)vGoal(m?'check_ours':'check_foreign');
  if(m)show(true,'<p style="margin:0;font-weight:600;font-size:18px;color:#E3A33B">Оригинал Vranen</p><p style="margin:6px 0 0">'+esc(m.game)+' · версия '+esc(m.version)+' · '+esc(m.file)+'</p><p class="mut" style="margin:8px 0 0;font-size:13px;word-break:break-all">SHA-256: '+hex+'</p>');
  else show(false,'<p style="margin:0;font-weight:600;font-size:18px">Это не наш файл</p><p class="sub" style="margin:6px 0 0">Такого отпечатка нет среди выпущенных версий. Файл мог быть изменён или скачан не у нас — лучше скачайте озвучку заново со страницы игры.</p><p class="mut" style="margin:8px 0 0;font-size:13px;word-break:break-all">SHA-256: '+hex+'</p>');
 }
@@ -256,7 +270,7 @@ page('/404-tmp/','Страница не найдена — Vranen','Страни
 import shutil; shutil.rmtree(OUT/'404-tmp')
 (OUT/'style.css').write_text(CSS)
 (OUT/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34"><rect width="34" height="34" rx="7" fill="#111214"/><path d="M4 22 L14 10 L22 12 L30 6 L26 16 L30 20 L20 22 L14 28 Z" fill="none" stroke="#EDE8E1" stroke-width="2" stroke-linejoin="round"/><circle cx="23" cy="11" r="1.6" fill="#E3A33B"/></svg>')
-(OUT/'CNAME').write_text('vranen.com\n')
+(OUT/'CNAME').write_text('vranen.com')
 (OUT/'.nojekyll').write_text('')
 (OUT/'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {D}/sitemap.xml\n')
 urls=[('/','1.0'),('/dawnwalker/','1.0'),('/news/','0.6'),('/support/','0.5'),('/check/','0.3')]

@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;600&display=swap&subset=cyrillic" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
+<script>window.vGoal=function(g){try{if(window.ym&&0)ym(0,'reachGoal',g);if(window.gtag)gtag('event',g)}catch(e){}};document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-goal]');if(t)vGoal(t.getAttribute('data-goal'))});</script>
 </head>
 <body>
 <header><div class="w hd">
@@ -52,6 +53,7 @@ async function run(file){
  if(!file.size){bar.style.width='100%';pct.textContent='100%'}
  var hex=h.hex();while(known===null)await new Promise(function(r){setTimeout(r,100)});
  var m=known.filter(function(k){return k.sha256.toLowerCase()===hex})[0];
+ if(window.vGoal)vGoal(m?'check_ours':'check_foreign');
  if(m)show(true,'<p style="margin:0;font-weight:600;font-size:18px;color:#E3A33B">Оригинал Vranen</p><p style="margin:6px 0 0">'+esc(m.game)+' · версия '+esc(m.version)+' · '+esc(m.file)+'</p><p class="mut" style="margin:8px 0 0;font-size:13px;word-break:break-all">SHA-256: '+hex+'</p>');
  else show(false,'<p style="margin:0;font-weight:600;font-size:18px">Это не наш файл</p><p class="sub" style="margin:6px 0 0">Такого отпечатка нет среди выпущенных версий. Файл мог быть изменён или скачан не у нас — лучше скачайте озвучку заново со страницы игры.</p><p class="mut" style="margin:8px 0 0;font-size:13px;word-break:break-all">SHA-256: '+hex+'</p>');
 }
