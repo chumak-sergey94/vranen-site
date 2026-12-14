@@ -4,6 +4,8 @@ D = 'https://vranen.com'
 TODAY = '2026-12-14'
 YM_ID = '115069558'   # номер счётчика Яндекс.Метрики
 GA_ID = ''   # G-XXXXXXX из Google Analytics 4
+YA_VERIFY = '173094715894f8be'
+GOOGLE_VERIFY = ''
 FORM_URL = ''   # ссылка на Яндекс Форму «Какую игру озвучить»
 
 CSS = '''*{box-sizing:border-box}body{margin:0;background:#111214;color:#EDE8E1;font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -55,6 +57,7 @@ def analytics():
 
 def page(path, title, desc, body, active='', ld=None, og_title=None):
     url = D + path
+    verify = (f'<meta name="yandex-verification" content="{YA_VERIFY}" />\n' if YA_VERIFY else '') + (f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}" />\n' if GOOGLE_VERIFY else '')
     navs = [('Игры','/#games'),('Новости','/news/'),('Поддержать','/support/')]
     nav = ''.join(f'<a href="{h}"{" class=on" if n==active else ""}>{n}</a>' for n,h in navs)
     lds = ''.join(f'<script type="application/ld+json">{json.dumps(x,ensure_ascii=False)}</script>\n' for x in (ld or []))
@@ -76,6 +79,7 @@ def page(path, title, desc, body, active='', ld=None, og_title=None):
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#111214">
+{verify}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;600&display=swap&subset=cyrillic" rel="stylesheet">
