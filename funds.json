@@ -19,5 +19,14 @@
       "fable": 0.5
     }
   },
-  "manual": []
+  "manual": [
+    {
+      "game": "_test",
+      "date": "2026-12-14T11:50:00+00:00",
+      "amount": 1,
+      "currency": "KZT",
+      "usd": null,
+      "note": "проверка робота, удалить"
+    }
+  ]
 }
