@@ -75,7 +75,7 @@ def page(path, title, desc, body, active='', ld=None, og_title=None):
 <main>
 {body}
 </main>
-<footer><div class="w ft"><span>Vranen · бесплатная нейроозвучка игр на русский. Голоса синтетические, живых актёров нет.</span><span><a href="https://t.me/vranen">t.me/vranen</a> · <a href="https://www.youtube.com/@vranen">youtube.com/@vranen</a></span></div></footer>
+<footer><div class="w ft"><span>Vranen · бесплатная нейроозвучка игр на русский. Голоса синтетические, живых актёров нет.</span><span><a href="/check/">Проверить файл</a> · <a href="https://t.me/vranen">t.me/vranen</a> · <a href="https://www.youtube.com/@vranen">youtube.com/@vranen</a></span></div></footer>
 </body>
 </html>
 '''
@@ -159,6 +159,7 @@ dw=f'''<div class="w mut" style="padding-top:24px;font-size:14px"><a class="mut"
 <h3 style="margin:0">Скачать русскую озвучку</h3>
 <a class="btn" aria-disabled="true">Скачивание откроется скоро</a>
 <p class="sub" style="margin:0;font-size:14px">Будет установщик для Steam (сам найдёт игру) и пак отдельно, 1,3 ГБ: GitHub, Nexus Mods, Яндекс Диск. Чтобы не пропустить — <a href="https://t.me/vranen">Telegram</a>.</p>
+<p class="mut" style="margin:0;font-size:14px">Скачали пак не у нас? <a href="/check/">Проверьте его подлинность</a>.</p>
 </div></div>
 <div class="grid" style="gap:32px">
 <div><h3>Как установить</h3><ol class="steps">
@@ -208,6 +209,47 @@ sp=f'''<section class="w" style="padding-top:64px;padding-bottom:56px">
 </div></section>'''
 page('/support/','Поддержать Vranen — расходы и сборы на озвучку','Как поддержать бесплатные русские озвучки игр Vranen: донаты на расходы и сборы на новые игры. Открытая таблица расходов.',sp,active='Поддержать')
 
+
+# ---- Check file
+ck = """<section class="w" style="max-width:880px;padding-top:64px;padding-bottom:56px">
+<h1 class="u" style="margin:0;font-size:40px">Проверить файл</h1>
+<p class="sub" style="margin:12px 0 28px">Убедитесь, что озвучка скачана у нас и не подменена: перетащите сюда файл пака (например, <code>DW_RusVoice_P.pak</code>). Файл никуда не загружается — отпечаток SHA-256 считается прямо в вашем браузере.</p>
+<label id="drop" for="f" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:200px;border:2px dashed #3A3C40;border-radius:16px;padding:24px;text-align:center;cursor:pointer">
+<span style="font-size:18px;font-weight:600">Перетащите файл сюда</span><span class="mut">или нажмите, чтобы выбрать</span>
+<input id="f" type="file" style="position:absolute;width:1px;height:1px;opacity:0">
+</label>
+<div id="prog" hidden style="margin-top:24px"><div style="display:flex;justify-content:space-between;font-size:15px"><span id="pname"></span><span id="ppct">0%</span></div><div class="bar" style="margin-top:8px"><i id="pbar" style="width:0"></i></div></div>
+<div id="res" hidden role="status" aria-live="polite" style="margin-top:24px;border-radius:12px;padding:20px 24px;border:1px solid #2A2C30"></div>
+<details style="margin-top:32px"><summary>Как проверить вручную</summary><p class="sub" style="margin:10px 0 0">В Windows: откройте PowerShell в папке с файлом и выполните <code>Get-FileHash DW_RusVoice_P.pak</code>. Сравните результат с отпечатком на странице игры.</p></details>
+</section>
+<script src="/sha256.js"></script>
+<script>
+(function(){
+var f=document.getElementById('f'),drop=document.getElementById('drop'),res=document.getElementById('res'),prog=document.getElementById('prog');
+var known=null;fetch('/hashes.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){known=j.files||[]}).catch(function(){known=[]});
+function show(ok,html){res.hidden=false;res.style.borderColor=ok?'#E3A33B':'#3A3C40';res.innerHTML=html}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+async function run(file){
+ res.hidden=true;prog.hidden=false;document.getElementById('pname').textContent=file.name;
+ var h=new Sha256(),step=8<<20,bar=document.getElementById('pbar'),pct=document.getElementById('ppct');
+ for(var o=0;o<file.size;o+=step){var b=new Uint8Array(await file.slice(o,o+step).arrayBuffer());h.update(b);var p=Math.min(100,Math.round((o+b.length)/file.size*100));bar.style.width=p+'%';pct.textContent=p+'%'}
+ if(!file.size){bar.style.width='100%';pct.textContent='100%'}
+ var hex=h.hex();while(known===null)await new Promise(function(r){setTimeout(r,100)});
+ var m=known.filter(function(k){return k.sha256.toLowerCase()===hex})[0];
+ if(m)show(true,'<p style="margin:0;font-weight:600;font-size:18px;color:#E3A33B">Оригинал Vranen</p><p style="margin:6px 0 0">'+esc(m.game)+' · версия '+esc(m.version)+' · '+esc(m.file)+'</p><p class="mut" style="margin:8px 0 0;font-size:13px;word-break:break-all">SHA-256: '+hex+'</p>');
+ else show(false,'<p style="margin:0;font-weight:600;font-size:18px">Это не наш файл</p><p class="sub" style="margin:6px 0 0">Такого отпечатка нет среди выпущенных версий. Файл мог быть изменён или скачан не у нас — лучше скачайте озвучку заново со страницы игры.</p><p class="mut" style="margin:8px 0 0;font-size:13px;word-break:break-all">SHA-256: '+hex+'</p>');
+}
+f.addEventListener('change',function(){if(f.files[0])run(f.files[0])});
+['dragenter','dragover'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.style.borderColor='#E3A33B'})});
+['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.style.borderColor='#3A3C40'})});
+drop.addEventListener('drop',function(ev){var x=ev.dataTransfer.files[0];if(x)run(x)});
+})();
+</script>"""
+page('/check/','Проверить файл озвучки на подлинность — Vranen','Проверьте, что пак русской озвучки скачан у Vranen и не подменён: отпечаток SHA-256 считается прямо в браузере, файл никуда не загружается.',ck)
+hp = OUT/'hashes.json'
+if not hp.exists():
+    hp.write_text(json.dumps({"_comment":"Отпечатки выпущенных паков. Добавлять при каждом релизе. Этот же файл читает установщик.","files":[]},ensure_ascii=False,indent=2)+'\n')
+
 # ---- 404, static files
 page('/404-tmp/','Страница не найдена — Vranen','Страница не найдена.','<section class="w" style="padding:96px 24px"><h1 class="u" style="margin:0;font-size:40px">Такой страницы нет</h1><p class="sub"><a href="/">На главную</a> · <a href="/dawnwalker/">Русская озвучка The Blood of Dawnwalker</a></p></section>')
 (OUT/'404.html').write_text((OUT/'404-tmp/index.html').read_text().replace('<link rel="canonical" href="https://vranen.com/404-tmp/">','<meta name="robots" content="noindex">'))
@@ -217,6 +259,6 @@ import shutil; shutil.rmtree(OUT/'404-tmp')
 (OUT/'CNAME').write_text('vranen.com\n')
 (OUT/'.nojekyll').write_text('')
 (OUT/'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {D}/sitemap.xml\n')
-urls=[('/','1.0'),('/dawnwalker/','1.0'),('/news/','0.6'),('/support/','0.5')]
+urls=[('/','1.0'),('/dawnwalker/','1.0'),('/news/','0.6'),('/support/','0.5'),('/check/','0.3')]
 (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{D}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n' for u,p in urls)+'</urlset>\n')
 print('ok')

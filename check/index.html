@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Проверить файл озвучки на подлинность — Vranen</title>
+<meta name="description" content="Проверьте, что пак русской озвучки скачан у Vranen и не подменён: отпечаток SHA-256 считается прямо в браузере, файл никуда не загружается.">
+<link rel="canonical" href="https://vranen.com/check/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vranen">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Проверить файл озвучки на подлинность — Vranen">
+<meta property="og:description" content="Проверьте, что пак русской озвучки скачан у Vranen и не подменён: отпечаток SHA-256 считается прямо в браузере, файл никуда не загружается.">
+<meta property="og:url" content="https://vranen.com/check/">
+<meta property="og:image" content="https://vranen.com/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111214">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;600&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="w hd">
+<a class="logo u" href="/"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#EDE8E1" stroke-width="2" stroke-linejoin="round"><path d="M4 22 L14 10 L22 12 L30 6 L26 16 L30 20 L20 22 L14 28 Z"/><circle cx="23" cy="11" r="1.4" fill="#E3A33B" stroke="none"/></svg>VRANEN</a>
+<nav aria-label="Разделы"><a href="/#games">Игры</a><a href="/news/">Новости</a><a href="/support/">Поддержать</a><a class="mut" href="https://t.me/vranen">Telegram</a><a class="mut" href="https://www.youtube.com/@vranen">YouTube</a></nav>
+</div></header>
+<main>
+<section class="w" style="max-width:880px;padding-top:64px;padding-bottom:56px">
+<h1 class="u" style="margin:0;font-size:40px">Проверить файл</h1>
+<p class="sub" style="margin:12px 0 28px">Убедитесь, что озвучка скачана у нас и не подменена: перетащите сюда файл пака (например, <code>DW_RusVoice_P.pak</code>). Файл никуда не загружается — отпечаток SHA-256 считается прямо в вашем браузере.</p>
+<label id="drop" for="f" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:200px;border:2px dashed #3A3C40;border-radius:16px;padding:24px;text-align:center;cursor:pointer">
+<span style="font-size:18px;font-weight:600">Перетащите файл сюда</span><span class="mut">или нажмите, чтобы выбрать</span>
+<input id="f" type="file" style="position:absolute;width:1px;height:1px;opacity:0">
+</label>
+<div id="prog" hidden style="margin-top:24px"><div style="display:flex;justify-content:space-between;font-size:15px"><span id="pname"></span><span id="ppct">0%</span></div><div class="bar" style="margin-top:8px"><i id="pbar" style="width:0"></i></div></div>
+<div id="res" hidden role="status" aria-live="polite" style="margin-top:24px;border-radius:12px;padding:20px 24px;border:1px solid #2A2C30"></div>
+<details style="margin-top:32px"><summary>Как проверить вручную</summary><p class="sub" style="margin:10px 0 0">В Windows: откройте PowerShell в папке с файлом и выполните <code>Get-FileHash DW_RusVoice_P.pak</code>. Сравните результат с отпечатком на странице игры.</p></details>
+</section>
+<script src="/sha256.js"></script>
+<script>
+(function(){
+var f=document.getElementById('f'),drop=document.getElementById('drop'),res=document.getElementById('res'),prog=document.getElementById('prog');
+var known=null;fetch('/hashes.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){known=j.files||[]}).catch(function(){known=[]});
+function show(ok,html){res.hidden=false;res.style.borderColor=ok?'#E3A33B':'#3A3C40';res.innerHTML=html}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+async function run(file){
+ res.hidden=true;prog.hidden=false;document.getElementById('pname').textContent=file.name;
+ var h=new Sha256(),step=8<<20,bar=document.getElementById('pbar'),pct=document.getElementById('ppct');
+ for(var o=0;o<file.size;o+=step){var b=new Uint8Array(await file.slice(o,o+step).arrayBuffer());h.update(b);var p=Math.min(100,Math.round((o+b.length)/file.size*100));bar.style.width=p+'%';pct.textContent=p+'%'}
+ if(!file.size){bar.style.width='100%';pct.textContent='100%'}
+ var hex=h.hex();while(known===null)await new Promise(function(r){setTimeout(r,100)});
+ var m=known.filter(function(k){return k.sha256.toLowerCase()===hex})[0];
+ if(m)show(true,'<p style="margin:0;font-weight:600;font-size:18px;color:#E3A33B">Оригинал Vranen</p><p style="margin:6px 0 0">'+esc(m.game)+' · версия '+esc(m.version)+' · '+esc(m.file)+'</p><p class="mut" style="margin:8px 0 0;font-size:13px;word-break:break-all">SHA-256: '+hex+'</p>');
+ else show(false,'<p style="margin:0;font-weight:600;font-size:18px">Это не наш файл</p><p class="sub" style="margin:6px 0 0">Такого отпечатка нет среди выпущенных версий. Файл мог быть изменён или скачан не у нас — лучше скачайте озвучку заново со страницы игры.</p><p class="mut" style="margin:8px 0 0;font-size:13px;word-break:break-all">SHA-256: '+hex+'</p>');
+}
+f.addEventListener('change',function(){if(f.files[0])run(f.files[0])});
+['dragenter','dragover'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.style.borderColor='#E3A33B'})});
+['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.style.borderColor='#3A3C40'})});
+drop.addEventListener('drop',function(ev){var x=ev.dataTransfer.files[0];if(x)run(x)});
+})();
+</script>
+</main>
+<footer><div class="w ft"><span>Vranen · бесплатная нейроозвучка игр на русский. Голоса синтетические, живых актёров нет.</span><span><a href="/check/">Проверить файл</a> · <a href="https://t.me/vranen">t.me/vranen</a> · <a href="https://www.youtube.com/@vranen">youtube.com/@vranen</a></span></div></footer>
+</body>
+</html>
