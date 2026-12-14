@@ -10,7 +10,7 @@ GOOGLE_VERIFY = 'FE5a50-UygDUAdrkwAAmwgKLIOm9hfA_8cqHvdC63mw'
 # ---- Релизные ссылки (заполнить в день релиза — «скоро» на сайте сменится само)
 BOOSTY_URL = ''      # https://boosty.to/<блог>
 KASPI_URL = ''       # ссылка Kaspi Pay / QR (не номер телефона)
-DW = dict(date='', installer='', github='', nexus='', yandex='', video='', sha256='', size='1,3 ГБ')  # video — id ролика YouTube
+DW = dict(date='', installer='', github='', nexus='', yandex='', video='uRBn905etH0', sha256='', size='1,3 ГБ')  # video — id ролика YouTube
 FORM_URL = 'https://forms.yandex.ru/u/6b1fa9ab902902f5fb760377'   # ссылка на Яндекс Форму «Какую игру озвучить»
 
 CSS = '''*{box-sizing:border-box}body{margin:0;background:#111214;color:#EDE8E1;font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -136,9 +136,12 @@ NEWS = [
  ('Релиз · Dawnwalker',DW_WHEN,'Русская озвучка The Blood of Dawnwalker 1.0','Вся игра, 32 тыс. реплик, у каждого персонажа свой голос, плюс русские субтитры. Ссылки на скачивание появятся на странице игры.','/dawnwalker/'),
  ('Сайт','14 декабря 2026','Запустили vranen.com','Здесь будут все наши озвучки, патчи, сборы на новые игры и ежемесячные отчёты о расходах.','/news/'),
 ]
-def fund(name, date, note, slug, risk='', goal=255):
+def yt(vid, title):
+    return f'<div style="aspect-ratio:16/9;background:#0B0C0D"><iframe src="https://www.youtube-nocookie.com/embed/{vid}" title="{title}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0;display:block"></iframe></div>'
+
+def fund(name, date, note, slug, risk='', goal=255, video=''):
     return f'''<div class="card" style="display:flex;flex-direction:column">
-<div class="cover" style="min-height:150px"><span class="kick" style="margin:0">Сбор на озвучку</span><b>{name}</b></div>
+{yt(video, name + ' — русская озвучка') if video else ''}<div class="cover" style="min-height:150px"><span class="kick" style="margin:0">Сбор на озвучку</span><b>{name}</b></div>
 <div style="padding:24px;display:flex;flex-direction:column;gap:12px;flex:1">
 <p class="sub" style="margin:0">{note}</p>
 <div data-fund="{slug}"><div style="display:flex;justify-content:space-between;font-size:15px"><span>Собрано <b data-f="sum">$0</b></span><span class="mut">цель <span data-f="goal">${goal}</span>*</span></div><div class="bar" style="margin-top:8px"><i data-f="bar" style="width:0;transition:width .6s"></i></div><p class="mut" data-f="upd" style="margin:6px 0 0;font-size:12px"></p></div>
@@ -187,8 +190,8 @@ home=f'''<section class="w hero" style="padding-top:72px;padding-bottom:48px">
 <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin:48px 0 18px">
 <h3 style="font-family:Inter,sans-serif;font-weight:600;font-size:18px;color:#B8B2A9;margin:0">Сбор открыт</h3><a href="/support/#how" style="font-size:15px">Как работают сборы</a></div>
 <div class="grid">
-{fund('Fable','23 февраля 2027','Перевод с юмором и полная озвучка — хотим успеть к официальному релизу.','fable',FR,400)}
-{fund('Metro 2039','4 февраля 2027','Русский текст и озвучка на старте — официальных нет ни того, ни другого.','metro',MR,350)}
+{fund('Fable','23 февраля 2027','Перевод с юмором и полная озвучка — хотим успеть к официальному релизу.','fable',FR,400,'o9ANsHRRGIk')}
+{fund('Metro 2039','4 февраля 2027','Русский текст и озвучка на старте — официальных нет ни того, ни другого.','metro',MR,350,'bVTQ39OC08s')}
 </div>
 </section>
 {WISH}<section class="w" style="padding-bottom:56px">
