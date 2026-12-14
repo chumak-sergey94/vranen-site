@@ -116,7 +116,7 @@ def fund(name, date, note, slug, risk=''):
 {risk}<a class="btn" href="/support/" data-goal="fund_click" style="margin-top:auto">Поддержать сбор</a>
 </div></div>'''
 
-FR = '<p class="mut" style="margin:0;font-size:13px;line-height:1.5">* Fable работает на закрытом движке, готовых инструментов для модов к нему нет. Получится ли вставить озвучку, станет ясно только после выхода игры. Из-за технических ограничений озвучка может выйти позже или не выйти совсем — тогда собранное пойдёт на другой наш релиз.</p>\n'
+FR = '<p class="mut" style="margin:0;font-size:13px;line-height:1.5">* Fable работает на новом закрытом движке, поэтому сроки зависят от того, как быстро разберём файлы игры. Если технически выпустить озвучку не получится, собранное пойдёт на другой наш релиз.</p>\n'
 MR = '<p class="mut" style="margin:0;font-size:13px;line-height:1.5">* Сроки зависят от того, как быстро удастся разобрать файлы игры. Озвучка может выйти позже релиза.</p>\n'
 # ---- Home
 ld_home=[{"@context":"https://schema.org","@type":"WebSite","name":"Vranen","alternateName":"Vranen — русская озвучка игр","url":D+"/","inLanguage":"ru"},
