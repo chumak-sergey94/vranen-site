@@ -2,7 +2,7 @@ import pathlib, json, datetime
 OUT = pathlib.Path(__file__).resolve().parent; ACC = '#E3A33B'
 D = 'https://vranen.com'
 TODAY = '2026-12-14'
-YM_ID = ''   # номер счётчика Яндекс.Метрики
+YM_ID = '115069558'   # номер счётчика Яндекс.Метрики
 GA_ID = ''   # G-XXXXXXX из Google Analytics 4
 FORM_URL = ''   # ссылка на Яндекс Форму «Какую игру озвучить»
 
