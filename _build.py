@@ -1,0 +1,222 @@
+import pathlib, json, datetime
+OUT = pathlib.Path(__file__).resolve().parent; ACC = '#E3A33B'
+D = 'https://vranen.com'
+TODAY = '2026-12-14'
+CSS = '''*{box-sizing:border-box}body{margin:0;background:#111214;color:#EDE8E1;font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:#EDE8E1}a:hover{color:#E3A33B}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+.u{font-family:Unbounded,Inter,sans-serif;font-weight:700}
+header{border-bottom:1px solid #2A2C30}
+.hd{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:20px;letter-spacing:.06em}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px}nav a{text-decoration:none;padding:10px 0}nav a.on{color:#E3A33B}nav a.mut{color:#8C877F}
+.kick{margin:0 0 14px;color:#E3A33B;font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.mut{color:#8C877F}.sub{color:#B8B2A9}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:10px;background:#E3A33B;color:#111214;font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600}
+.btn:hover{color:#111214;filter:brightness(1.08)}
+.btn.ghost{background:transparent;border:1px solid #3A3C40;color:#EDE8E1}
+.btn[aria-disabled=true]{background:#2A2C30;color:#8C877F;cursor:default;filter:none}
+.chip{display:inline-block;border:1px solid #3A3C40;border-radius:999px;padding:4px 14px;font-size:14px}
+.card{background:#17181B;border:1px solid #2A2C30;border-radius:16px;overflow:hidden}
+.cover{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:20px;background:#1C1E22;border-bottom:1px solid #2A2C30}
+.cover b{font-family:Unbounded,Inter,sans-serif;font-size:22px;line-height:1.2}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.bar{height:10px;border-radius:999px;background:#2A2C30;overflow:hidden}.bar i{display:block;height:100%;background:#E3A33B}
+h2{font-family:Unbounded,Inter,sans-serif;font-weight:700;font-size:30px;margin:0}
+h3{font-family:Unbounded,Inter,sans-serif;font-weight:500;font-size:21px;margin:0 0 14px}
+article.n{border-top:1px solid #2A2C30;padding:22px 0;display:flex;flex-wrap:wrap;gap:8px 24px}
+article.n .d{flex:0 0 160px;color:#8C877F;font-size:14px}article.n .d b{display:block;color:#E3A33B}
+article.n .x{flex:999 1 400px;min-width:0}article.n h3{font-family:Inter,sans-serif;font-weight:600;font-size:19px;margin:0}
+.t{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #2A2C30;border-radius:12px;overflow:hidden}
+.t th,.t td{padding:13px 18px;border-bottom:1px solid #2A2C30;text-align:left;font-size:15px;font-weight:400}
+.t td:last-child{text-align:right}.t tfoot th,.t tfoot td{border-bottom:0;font-weight:600}.t thead th{color:#8C877F}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.steps li{display:flex;gap:14px}.steps span.k{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid #E3A33B;color:#E3A33B;display:flex;align-items:center;justify-content:center;font-weight:600}
+code{color:#EDE8E1;background:#1E2024;padding:1px 6px;border-radius:4px}
+details{border-top:1px solid #2A2C30;padding:16px 0}summary{cursor:pointer;font-weight:600}
+footer{border-top:1px solid #2A2C30;margin-top:24px}
+.ft{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;padding-top:28px;padding-bottom:28px;color:#8C877F;font-size:14px}
+@media(max-width:640px){.w{padding-left:16px;padding-right:16px}h1.u{font-size:28px!important}.hero h1{font-size:34px!important}h2{font-size:24px}.pad{padding:20px!important;gap:28px!important}#download{padding:20px!important}.btn{width:100%}nav{gap:2px 16px;font-size:14px}article.n .d{flex-basis:100%}.t th,.t td{padding:11px 12px;font-size:14px}.logo{font-size:18px}}'''
+LOGO = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#EDE8E1" stroke-width="2" stroke-linejoin="round"><path d="M4 22 L14 10 L22 12 L30 6 L26 16 L30 20 L20 22 L14 28 Z"/><circle cx="23" cy="11" r="1.4" fill="#E3A33B" stroke="none"/></svg>'
+
+def page(path, title, desc, body, active='', ld=None, og_title=None):
+    url = D + path
+    navs = [('Игры','/#games'),('Новости','/news/'),('Поддержать','/support/')]
+    nav = ''.join(f'<a href="{h}"{" class=on" if n==active else ""}>{n}</a>' for n,h in navs)
+    lds = ''.join(f'<script type="application/ld+json">{json.dumps(x,ensure_ascii=False)}</script>\n' for x in (ld or []))
+    html = f'''<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vranen">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="{og_title or title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{D}/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111214">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;600&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+{lds}</head>
+<body>
+<header><div class="w hd">
+<a class="logo u" href="/">{LOGO}VRANEN</a>
+<nav aria-label="Разделы">{nav}<a class="mut" href="https://t.me/vranen">Telegram</a><a class="mut" href="https://www.youtube.com/@vranen">YouTube</a></nav>
+</div></header>
+<main>
+{body}
+</main>
+<footer><div class="w ft"><span>Vranen · бесплатная нейроозвучка игр на русский. Голоса синтетические, живых актёров нет.</span><span><a href="https://t.me/vranen">t.me/vranen</a> · <a href="https://www.youtube.com/@vranen">youtube.com/@vranen</a></span></div></footer>
+</body>
+</html>
+'''
+    f = OUT / (path.strip('/') + '/index.html' if path != '/' else 'index.html')
+    f.parent.mkdir(parents=True, exist_ok=True); f.write_text(html)
+
+def news(tag, date, title, text, href):
+    return f'<article class="n"><div class="d"><b>{tag}</b>{date}</div><div class="x"><h3><a href="{href}" style="text-decoration:none">{title}</a></h3><p class="sub" style="margin:6px 0 0">{text}</p></div></article>\n'
+NEWS = [
+ ('Релиз · Dawnwalker','скоро','Русская озвучка The Blood of Dawnwalker 1.0','Вся игра, 32 тыс. реплик, у каждого персонажа свой голос, плюс русские субтитры. Ссылки на скачивание появятся на странице игры.','/dawnwalker/'),
+ ('Сайт','14 декабря 2026','Запустили vranen.com','Здесь будут все наши озвучки, патчи, сборы на новые игры и ежемесячные отчёты о расходах.','/news/'),
+]
+def fund(name, date, note, slug):
+    return f'''<div class="card" style="display:flex;flex-direction:column">
+<div class="cover" style="min-height:150px"><span class="kick" style="margin:0">Сбор на озвучку</span><b>{name}</b></div>
+<div style="padding:24px;display:flex;flex-direction:column;gap:12px;flex:1">
+<p class="sub" style="margin:0">{note}</p>
+<div><div style="display:flex;justify-content:space-between;font-size:15px"><span>Собрано $0</span><span class="mut">цель $255</span></div><div class="bar" style="margin-top:8px"><i style="width:0"></i></div></div>
+<p class="mut" style="margin:0;font-size:14px">Выход игры: {date}</p>
+<a class="btn" href="/support/" style="margin-top:auto">Поддержать сбор</a>
+</div></div>'''
+
+# ---- Home
+ld_home=[{"@context":"https://schema.org","@type":"WebSite","name":"Vranen","alternateName":"Vranen — русская озвучка игр","url":D+"/","inLanguage":"ru"},
+ {"@context":"https://schema.org","@type":"Organization","name":"Vranen","url":D+"/","logo":D+"/favicon.svg","sameAs":["https://t.me/vranen","https://www.youtube.com/@vranen"]}]
+home=f'''<section class="w hero" style="padding-top:72px;padding-bottom:48px">
+<p class="kick">Нейроозвучка игр на русский</p>
+<h1 class="u" style="margin:0;font-size:52px;line-height:1.1;max-width:900px">Русская озвучка игр. Бесплатно.</h1>
+<p class="sub" style="margin:20px 0 0;max-width:660px;font-size:19px">Полный русский дубляж там, где официального нет: перевод, субтитры и озвучка всех персонажей. Голоса синтетические, у каждого героя свой голос на всю игру.</p>
+</section>
+<section id="games" class="w" style="padding-bottom:72px;scroll-margin-top:16px">
+<h2>Игры</h2>
+<h3 style="font-family:Inter,sans-serif;font-weight:600;font-size:18px;color:#B8B2A9;margin:28px 0 18px">Готово</h3>
+<div class="grid">
+<a class="card" href="/dawnwalker/" style="text-decoration:none;display:flex;flex-direction:column">
+<div class="cover" style="min-height:150px"><span class="chip" style="align-self:flex-start;border-color:#E3A33B;color:#E3A33B">Озвучка 1.0</span><b>The Blood of Dawnwalker</b></div>
+<div style="padding:24px"><p class="sub" style="margin:0">Русская озвучка и русификатор: вся игра, 32 тыс. реплик, массовка, субтитры.</p><p style="margin:14px 0 0;font-weight:600">Подробнее и скачать →</p></div>
+</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin:48px 0 18px">
+<h3 style="font-family:Inter,sans-serif;font-weight:600;font-size:18px;color:#B8B2A9;margin:0">Сбор открыт</h3><a href="/support/#how" style="font-size:15px">Как работают сборы</a></div>
+<div class="grid">
+{fund('Fable','23 февраля 2027','Перевод с юмором и полная озвучка — хотим успеть к официальному релизу.','fable')}
+{fund('Metro 2039','4 февраля 2027','Русский текст и озвучка на старте — официальных нет ни того, ни другого.','metro')}
+</div>
+</section>
+<section class="w" style="padding-bottom:56px">
+<div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin-bottom:8px"><h2>Новости</h2><a href="/news/" style="font-size:15px">Все новости и патчи</a></div>
+{''.join(news(*n) for n in NEWS)}
+</section>'''
+page('/','Vranen — бесплатная русская озвучка и русификаторы игр','Бесплатная русская нейроозвучка и русификаторы игр: The Blood of Dawnwalker, дальше Fable и Metro 2039. Полный дубляж, у каждого персонажа свой голос.',home,ld=ld_home)
+
+# ---- Dawnwalker
+FAQ=[('Это бесплатно?','Да, полностью. Донаты только окупают расходы на видеокарты и перевод.'),
+('Что озвучено?','Вся игра: сюжет, побочные квесты, диалоги и массовка, около 32 тыс. реплик и 36 часов речи. 35 реплик пока остаются на английском, их доозвучим в обновлении.'),
+('Это живые актёры?','Нет. Голоса синтетические, сделаны нейросетью. Задача — чтобы это звучало как нормальный дубляж, а не как робот-диктор.'),
+('Как установить русскую озвучку?','Скачайте установщик, он сам найдёт игру в Steam. Вручную: положите файл DW_RusVoice_P.pak в папку Content\\Paks\\~mods внутри папки игры.'),
+('Как удалить?','Удалите файл DW_RusVoice_P.pak из папки Content\\Paks\\~mods.'),
+('Нашёл ошибку — куда писать?','В Telegram t.me/vranen: что не так (ударение, не тот голос, обрезанная фраза) и примерное место в игре. Исправим в следующем патче.')]
+ld_dw=[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Русская озвучка The Blood of Dawnwalker","alternateName":["Русификатор The Blood of Dawnwalker","The Blood of Dawnwalker Russian voiceover"],"applicationCategory":"GameApplication","applicationSubCategory":"Мод: русская озвучка и русификатор","operatingSystem":"Windows","inLanguage":"ru","softwareVersion":"1.0","url":D+"/dawnwalker/","author":{"@type":"Organization","name":"Vranen","url":D+"/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Полная русская нейроозвучка The Blood of Dawnwalker: 32 тыс. реплик, у каждого персонажа свой голос, русские субтитры."},
+ {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]},
+ {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vranen","item":D+"/"},{"@type":"ListItem","position":2,"name":"The Blood of Dawnwalker","item":D+"/dawnwalker/"}]}]
+faq=''.join(f'<details><summary>{q}</summary><p class="sub" style="margin:10px 0 0">{a}</p></details>' for q,a in FAQ)
+dw=f'''<div class="w mut" style="padding-top:24px;font-size:14px"><a class="mut" href="/#games">Игры</a> / The Blood of Dawnwalker</div>
+<section class="w" style="padding-top:28px;padding-bottom:72px">
+<div class="card"><div class="pad" style="padding:40px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between">
+<div><h1 class="u" style="margin:0;font-size:36px;line-height:1.15">Русская озвучка The Blood of Dawnwalker</h1>
+<p class="sub" style="margin:12px 0 0;max-width:720px">Бесплатный русификатор звука и текста: полная русская нейроозвучка всей игры и русские субтитры. Версия 1.0.</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip">32 тыс. реплик</span><span class="chip">36 часов речи</span><span class="chip">Steam</span><span class="chip">Бесплатно</span></div>
+</div>
+<div><h2 style="font-size:22px;font-weight:500;margin:0 0 16px">Было / стало</h2>
+<div style="aspect-ratio:16/9;border-radius:12px;background:#0B0C0D;border:1px solid #2A2C30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px">
+<p style="margin:0;font-size:18px">Ролик со сравнением оригинала и русской озвучки скоро выйдет</p>
+<a class="btn ghost" href="https://www.youtube.com/@vranen">YouTube-канал @vranen</a></div></div>
+<div class="grid" style="gap:32px">
+<div><h3>Что озвучено</h3><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
+<li>Сюжет, побочные квесты и все диалоги</li><li>Массовка на улицах и в тавернах</li>
+<li>У каждого персонажа свой голос, главные герои звучат одинаково всю игру</li><li>Русские субтитры и интерфейс</li></ul>
+<p class="mut" style="margin:16px 0 0;font-size:14px">35 реплик из 32 тыс. пока на английском — доозвучим в обновлении.</p></div>
+<div id="download" style="background:#1E2024;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<h3 style="margin:0">Скачать русскую озвучку</h3>
+<a class="btn" aria-disabled="true">Скачивание откроется скоро</a>
+<p class="sub" style="margin:0;font-size:14px">Будет установщик для Steam (сам найдёт игру) и пак отдельно, 1,3 ГБ: GitHub, Nexus Mods, Яндекс Диск. Чтобы не пропустить — <a href="https://t.me/vranen">Telegram</a>.</p>
+</div></div>
+<div class="grid" style="gap:32px">
+<div><h3>Как установить</h3><ol class="steps">
+<li><span class="k">1</span><span>Скачайте установщик и запустите его.</span></li>
+<li><span class="k">2</span><span>Он найдёт игру в Steam и положит озвучку куда нужно.</span></li>
+<li><span class="k">3</span><span>Запустите игру — русский включится сам.</span></li></ol>
+<p class="mut" style="margin:18px 0 0;font-size:14px">Вручную: файл <code>DW_RusVoice_P.pak</code> в папку <code>Content\\Paks\\~mods</code> (создайте, если нет).</p></div>
+<div><h3>Что нового</h3><div style="border-left:2px solid #E3A33B;padding-left:16px"><p style="margin:0;font-weight:600">1.0 · скоро</p><p class="sub" style="margin:4px 0 0">Первый релиз: вся игра, 32 тыс. реплик, русские субтитры.</p></div>
+<p style="margin:16px 0 0"><a href="/news/">Вся история версий</a></p></div>
+</div>
+<div><h2 style="font-size:22px;font-weight:500;margin:0 0 4px">Вопросы</h2>{faq}</div>
+</div></div>
+<p class="mut" style="font-size:14px;margin:20px 0 0">The Blood of Dawnwalker — ролевая игра от Rebel Wolves. Официальной русской локализации нет; это любительская озвучка, не связанная с разработчиками.</p>
+</section>'''
+page('/dawnwalker/','Русская озвучка The Blood of Dawnwalker — русификатор, скачать бесплатно | Vranen','Полная русская озвучка и русификатор The Blood of Dawnwalker: вся игра, 32 тыс. реплик, у каждого персонажа свой голос, русские субтитры. Бесплатно, установщик для Steam.',dw,active='Игры',ld=ld_dw,og_title='Русская озвучка The Blood of Dawnwalker — бесплатно')
+
+# ---- News
+nw=f'''<section class="w" style="max-width:880px;padding-top:64px;padding-bottom:56px">
+<h1 class="u" style="margin:0;font-size:44px">Новости и патчи</h1>
+<p class="sub" style="margin:12px 0 28px">Релизы, обновления озвучек, сборы и ежемесячные отчёты. То же самое — в <a href="https://t.me/vranen">Telegram</a>.</p>
+{''.join(news(*n) for n in NEWS)}</section>'''
+page('/news/','Новости и патчи русских озвучек — Vranen','Обновления русских озвучек и русификаторов Vranen: релизы, патчи, сборы на новые игры и отчёты о расходах.',nw,active='Новости')
+
+# ---- Support
+sp=f'''<section class="w" style="padding-top:64px;padding-bottom:56px">
+<div class="grid" style="gap:48px">
+<div><h1 class="u" style="margin:0;font-size:40px">Поддержать</h1>
+<p class="sub" style="margin:16px 0 0">Озвучки бесплатные. Донаты только окупают работу — уровней, бонусов и закрытых постов нет. Удобнее всего поддержать сбор на конкретную игру на <a href="/#games">главной</a>.</p>
+<div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn" aria-disabled="true">Boosty — скоро</a><a class="btn ghost" aria-disabled="true">Kaspi (Казахстан) — скоро</a></div>
+</div>
+<div><h2 style="font-size:24px;margin:0 0 16px">Открытые расходы в месяц</h2>
+<table class="t"><thead><tr><th scope="col">Статья</th><th scope="col" style="text-align:right">В месяц</th></tr></thead><tbody>
+<tr><th scope="row">Подписка Claude (перевод, тексты)</th><td>$200</td></tr>
+<tr><th scope="row">Аренда видеокарты (синтез голосов)</th><td>~$35</td></tr>
+<tr><th scope="row">Хранение диска с голосами</th><td>~$5</td></tr>
+<tr><th scope="row">Комиссия Boosty</th><td>~$35</td></tr>
+<tr><th scope="row">Сайт и раздача файлов</th><td>$0</td></tr></tbody>
+<tfoot><tr><th scope="row">Итого в месяц</th><td>≈ $275</td></tr></tfoot></table>
+<p class="mut" style="margin:12px 0 0;font-size:14px">Это открытый отчёт, а не цель: сколько стоит работа студии в месяц. Каждый месяц публикуем, сколько пришло и на что ушло. Домен vranen.com — $16 в год.</p></div>
+</div></section>
+<section id="how" class="w" style="padding-bottom:56px">
+<h2 style="font-size:28px;margin:0 0 24px">Как работают сборы</h2>
+<div class="grid">
+<div class="card" style="padding:24px"><p style="margin:0 0 8px;font-weight:600">Цель — $255 на игру</p><p class="sub" style="margin:0">Синтез голосов на арендованных видеокартах — около $55, плюс месяц работы над переводом — $200.</p></div>
+<div class="card" style="padding:24px"><p style="margin:0 0 8px;font-weight:600">Озвучка — для всех</p><p class="sub" style="margin:0">Сбор не покупает доступ: озвучка всё равно выйдет бесплатно для всех.</p></div>
+<div class="card" style="padding:24px"><p style="margin:0 0 8px;font-weight:600">Если собрали больше</p><p class="sub" style="margin:0">Излишек переходит на следующую игру. Всё видно в ежемесячном отчёте.</p></div>
+</div></section>'''
+page('/support/','Поддержать Vranen — расходы и сборы на озвучку','Как поддержать бесплатные русские озвучки игр Vranen: донаты на расходы и сборы на новые игры. Открытая таблица расходов.',sp,active='Поддержать')
+
+# ---- 404, static files
+page('/404-tmp/','Страница не найдена — Vranen','Страница не найдена.','<section class="w" style="padding:96px 24px"><h1 class="u" style="margin:0;font-size:40px">Такой страницы нет</h1><p class="sub"><a href="/">На главную</a> · <a href="/dawnwalker/">Русская озвучка The Blood of Dawnwalker</a></p></section>')
+(OUT/'404.html').write_text((OUT/'404-tmp/index.html').read_text().replace('<link rel="canonical" href="https://vranen.com/404-tmp/">','<meta name="robots" content="noindex">'))
+import shutil; shutil.rmtree(OUT/'404-tmp')
+(OUT/'style.css').write_text(CSS)
+(OUT/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34"><rect width="34" height="34" rx="7" fill="#111214"/><path d="M4 22 L14 10 L22 12 L30 6 L26 16 L30 20 L20 22 L14 28 Z" fill="none" stroke="#EDE8E1" stroke-width="2" stroke-linejoin="round"/><circle cx="23" cy="11" r="1.6" fill="#E3A33B"/></svg>')
+(OUT/'CNAME').write_text('vranen.com\n')
+(OUT/'.nojekyll').write_text('')
+(OUT/'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {D}/sitemap.xml\n')
+urls=[('/','1.0'),('/dawnwalker/','1.0'),('/news/','0.6'),('/support/','0.5')]
+(OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{D}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n' for u,p in urls)+'</urlset>\n')
+print('ok')
