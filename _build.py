@@ -10,6 +10,7 @@ GOOGLE_VERIFY = 'FE5a50-UygDUAdrkwAAmwgKLIOm9hfA_8cqHvdC63mw'
 # ---- Релизные ссылки (заполнить в день релиза — «скоро» на сайте сменится само)
 BOOSTY_URL = ''      # https://boosty.to/<блог>
 KASPI_URL = ''       # ссылка Kaspi Pay / QR (не номер телефона)
+SBP_URL = ''         # ссылка/QR СБП банка для России (не номер телефона); пусто — кнопка скрыта
 DW = dict(date='', installer='', github='', nexus='', yandex='', video='uRBn905etH0', sha256='', size='1,3 ГБ')  # video — id ролика YouTube
 FORM_URL = 'https://forms.yandex.ru/u/6b1fa9ab902902f5fb760377'   # ссылка на Яндекс Форму «Какую игру озвучить»
 
@@ -127,7 +128,10 @@ def dw_blocks():
 def donate_btns():
     b = f'<a class="btn" href="{BOOSTY_URL}" data-goal="donate_boosty">Boosty</a>' if BOOSTY_URL else '<a class="btn" aria-disabled="true" data-goal="donate_boosty">Boosty — скоро</a>'
     k = f'<a class="btn ghost" href="{KASPI_URL}" data-goal="donate_kaspi">Kaspi (Казахстан)</a>' if KASPI_URL else '<a class="btn ghost" aria-disabled="true" data-goal="donate_kaspi">Kaspi (Казахстан) — скоро</a>'
-    return b + k
+    s = f'<a class="btn ghost" href="{SBP_URL}" data-goal="donate_sbp">СБП (Россия)</a>' if SBP_URL else ''
+    ru = 'СБП или Boosty' if SBP_URL else 'Boosty'
+    hint = f'<p class="sub" style="flex-basis:100%;margin:4px 0 0;font-size:14px">Казахстан — Kaspi · Россия — {ru} · Другие страны — Boosty</p>'
+    return b + k + s + hint
 DW_WHEN, DW_VIDEO, DW_DL = dw_blocks()
 
 def news(tag, date, title, text, href):
