@@ -17,7 +17,15 @@ SBP_QR = ''          # путь к картинке QR СБП, напр. /img/sb
 DIRECT_DONATE = True  # прямые переводы на карту (Сергей 15.12: Boosty + карты)
 KASPI_CARD = ''      # номер карты Kaspi — пусто: блок скрыт
 RUB_CARD = ''        # номер рублёвой карты (Россия) — пусто: блок скрыт
-DW = dict(date='', installer='', github='', nexus='', yandex='', video='uRBn905etH0', sha256='', size='1,3 ГБ')  # video — id ролика YouTube
+DW_SUBS_VER = '1.0.0'   # версия русификатора
+DW_VOICE_VER = '0.9.0'  # версия озвучки (пилот)
+DW_GAME_VER = '1.2'     # версия игры, под которую сделано (подтвердит тред релиза)
+DW = dict(date='', installer='', video='uRBn905etH0')  # video — id ролика YouTube
+# Два варианта скачивания (Сергей 15.12): только русификатор и полный комплект. Пустые ссылки — кнопка «скоро».
+DW_PACKS = [
+    dict(key='subs', title=f'Русификатор {DW_SUBS_VER}', note=f'Только перевод всего текста, английская озвучка остаётся. Для версии игры {DW_GAME_VER}.', github='', nexus='', yandex='', sha256='', size=''),
+    dict(key='full', title=f'Русификатор {DW_SUBS_VER} + озвучка {DW_VOICE_VER} (пилот)', note=f'Полный комплект: перевод и русская озвучка всей игры. Для версии игры {DW_GAME_VER}.', github='', nexus='', yandex='', sha256='', size='1,3 ГБ'),
+]
 FORM_URL = 'https://forms.yandex.ru/u/6b1fa9ab902902f5fb760377'   # ссылка на Яндекс Форму «Какую игру озвучить»
 
 CSS = '''*{box-sizing:border-box}body{margin:0;background:#111214;color:#EDE8E1;font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -54,7 +62,7 @@ code{color:#EDE8E1;background:#1E2024;padding:1px 6px;border-radius:4px}
 details{border-top:1px solid #2A2C30;padding:16px 0}summary{cursor:pointer;font-weight:600}
 footer{border-top:1px solid #2A2C30;margin-top:24px}
 .ft{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;padding-top:28px;padding-bottom:28px;color:#8C877F;font-size:14px}
-.qrs{flex-basis:100%;display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}.qr{margin:0;padding:16px;background:#1B1C1F;border:1px solid #2A2C30;border-radius:14px;text-align:center;font-size:14px;line-height:1.4}.qr img{display:block;width:180px;height:180px;background:#fff;border-radius:8px;padding:8px;margin:0 auto 10px}.pcards{flex-basis:100%;display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}.pcard{flex:1 1 240px;display:flex;flex-direction:column;gap:8px;padding:16px;background:#1B1C1F;border:1px solid #2A2C30;border-radius:14px}.pcard .num{font-size:18px;white-space:nowrap;letter-spacing:.04em;font-variant-numeric:tabular-nums}.pcard .cp{cursor:pointer;font:inherit}@media(max-width:640px){.qr.hl{display:none}.w{padding-left:16px;padding-right:16px}h1.u{font-size:28px!important}.hero h1{font-size:34px!important}h2{font-size:24px}.pad{padding:20px!important;gap:28px!important}#download{padding:20px!important}.btn{width:100%}nav{gap:2px 16px;font-size:14px}article.n .d{flex-basis:100%}.t th,.t td{padding:11px 12px;font-size:14px}.logo{font-size:18px}}'''
+.qrs{flex-basis:100%;display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}.qr{margin:0;padding:16px;background:#1B1C1F;border:1px solid #2A2C30;border-radius:14px;text-align:center;font-size:14px;line-height:1.4}.qr img{display:block;width:180px;height:180px;background:#fff;border-radius:8px;padding:8px;margin:0 auto 10px}.pcards{flex-basis:100%;display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}.pcard{flex:1 1 240px;display:flex;flex-direction:column;gap:8px;padding:16px;background:#1B1C1F;border:1px solid #2A2C30;border-radius:14px}.pcard .num{font-size:18px;white-space:nowrap;letter-spacing:.04em;font-variant-numeric:tabular-nums}.pcard .cp{cursor:pointer;font:inherit}.pk{display:flex;flex-direction:column;gap:10px;padding:16px 0;border-top:1px solid #2A2C30}.pk:first-of-type{border-top:0;padding-top:4px}@media(max-width:640px){.qr.hl{display:none}.w{padding-left:16px;padding-right:16px}h1.u{font-size:28px!important}.hero h1{font-size:34px!important}h2{font-size:24px}.pad{padding:20px!important;gap:28px!important}#download{padding:20px!important}.btn{width:100%}nav{gap:2px 16px;font-size:14px}article.n .d{flex-basis:100%}.t th,.t td{padding:11px 12px;font-size:14px}.logo{font-size:18px}}'''
 LOGO = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#EDE8E1" stroke-width="2" stroke-linejoin="round"><path d="M4 22 L14 10 L22 12 L30 6 L26 16 L30 20 L20 22 L14 28 Z"/><circle cx="23" cy="11" r="1.4" fill="#E3A33B" stroke="none"/></svg>'
 
 
@@ -119,16 +127,21 @@ def dw_blocks():
         video = f'<div style="aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid #2A2C30"><iframe src="https://www.youtube-nocookie.com/embed/{DW["video"]}" title="Трейлер The Blood of Dawnwalker с русской озвучкой" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0"></iframe></div>'
     else:
         video = '<div style="aspect-ratio:16/9;border-radius:12px;background:#0B0C0D;border:1px solid #2A2C30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px"><p style="margin:0;font-size:18px">Ролик со сравнением оригинала и русской озвучки скоро выйдет</p><a class="btn ghost" href="https://www.youtube.com/@vranen">YouTube-канал @vranen</a></div>'
-    main = DW['installer'] or DW['github']
-    if main:
-        label = 'Установщик для Steam' if DW['installer'] else f'Скачать архив · {DW["size"]}'
-        mirrors = ''.join(f'<a class="btn ghost" href="{u}" data-goal="download_click" style="min-height:44px;padding:0 16px">{n}</a>' for n,u in (('GitHub',DW['github']),('Nexus Mods',DW['nexus']),('Яндекс Диск',DW['yandex'])) if u and u != main)
-        dl = f'<a class="btn" href="{main}" data-goal="download_click">{label}</a>'
-        if DW['installer']: dl += '<p class="sub" style="margin:0;font-size:14px">Сам найдёт игру в Steam и скачает пак озвучки.</p>'
-        if mirrors: dl += f'<p class="mut" style="margin:4px 0 0;font-size:14px">Зеркала ({DW["size"]}):</p><div style="display:flex;flex-wrap:wrap;gap:8px">{mirrors}</div>'
-        if DW['sha256']: dl += f'<p class="mut" style="margin:0;font-size:12px;word-break:break-all">SHA-256 пака: <code>{DW["sha256"]}</code></p>'
-    else:
-        dl = '<a class="btn" aria-disabled="true" data-goal="download_click">Скачивание откроется скоро</a><p class="sub" style="margin:0;font-size:14px">Архив с озвучкой и русификатором: GitHub, Nexus Mods, Яндекс Диск. Чтобы не пропустить — <a href="https://t.me/vranen">Telegram</a>.</p>'
+    def pack(pk):
+        links = [(n,u) for n,u in (('GitHub',pk['github']),('Nexus Mods',pk['nexus']),('Яндекс Диск',pk['yandex'])) if u]
+        size = f' · {pk["size"]}' if pk['size'] else ''
+        h = f'<div class="pk"><p style="margin:0;font-weight:600">{pk["title"]}{size}</p><p class="sub" style="margin:0;font-size:14px">{pk["note"]}</p>'
+        if links:
+            h += f'<a class="btn" href="{links[0][1]}" data-goal="download_click">Скачать</a>'
+            if len(links) > 1:
+                h += '<div style="display:flex;flex-wrap:wrap;gap:8px">' + ''.join(f'<a class="btn ghost" href="{u}" data-goal="download_click" style="min-height:40px;padding:0 14px;font-size:14px">{n}</a>' for n,u in links[1:]) + '</div>'
+            if pk['sha256']: h += f'<p class="mut" style="margin:0;font-size:12px;word-break:break-all">SHA-256: <code>{pk["sha256"]}</code></p>'
+        else:
+            h += '<a class="btn" aria-disabled="true" data-goal="download_click">Скоро</a>'
+        return h + '</div>'
+    dl = ''.join(pack(pk) for pk in DW_PACKS)
+    if not any(pk['github'] or pk['nexus'] or pk['yandex'] for pk in DW_PACKS):
+        dl += '<p class="sub" style="margin:0;font-size:14px">Будет на GitHub, Nexus Mods и Яндекс Диске. Чтобы не пропустить — <a href="https://t.me/vranen">Telegram</a>.</p>'
     return when, video, dl
 
 def donate_btns():
@@ -161,7 +174,7 @@ DW_WHEN, DW_VIDEO, DW_DL = dw_blocks()
 def news(tag, date, title, text, href):
     return f'<article class="n"><div class="d"><b>{tag}</b>{date}</div><div class="x"><h3><a href="{href}" style="text-decoration:none">{title}</a></h3><p class="sub" style="margin:6px 0 0">{text}</p></div></article>\n'
 NEWS = [
- ('Релиз · Dawnwalker',DW_WHEN,'Русская озвучка The Blood of Dawnwalker 0.9.0 — пилотная версия','Вся игра, 35 тыс. реплик, у каждого персонажа свой голос, плюс русские субтитры. Многие голоса ещё переработаем в следующих обновлениях. Ссылки на скачивание появятся на странице игры.','/dawnwalker/'),
+ ('Релиз · Dawnwalker',DW_WHEN,f'Русификатор The Blood of Dawnwalker {DW_SUBS_VER} и озвучка {DW_VOICE_VER} (пилот)','Свой перевод всего текста игры и озвучка всей игры, 35 тыс. реплик, у каждого персонажа свой голос. Русификатор можно скачать отдельно. Многие голоса ещё переработаем в следующих обновлениях. Ссылки на скачивание появятся на странице игры.','/dawnwalker/'),
  ('Сайт','14 декабря 2026','Запустили vranen.com','Здесь будут все наши озвучки, патчи, сборы на новые игры и ежемесячные отчёты о расходах.','/news/'),
 ]
 def yt(vid, title):
@@ -216,8 +229,8 @@ home=f'''<section class="w hero" style="padding-top:72px;padding-bottom:48px">
 <h3 style="font-family:Inter,sans-serif;font-weight:600;font-size:18px;color:#B8B2A9;margin:28px 0 18px">Готово</h3>
 <div class="grid">
 <a class="card" href="/dawnwalker/" style="text-decoration:none;display:flex;flex-direction:column">
-<div class="cover" style="min-height:220px;background:linear-gradient(180deg,rgba(17,18,20,.05) 0%,rgba(17,18,20,.55) 55%,rgba(30,32,36,.97) 100%),url(/img/dawnwalker-cover.jpg) center 30%/cover no-repeat #1E2024" role="img" aria-label="The Blood of Dawnwalker — арт игры"><span class="chip" style="align-self:flex-start;border-color:#E3A33B;color:#E3A33B;background:rgba(17,18,20,.6)">Пилот 0.9.0</span><b>The Blood of Dawnwalker</b></div>
-<div style="padding:24px"><p class="sub" style="margin:0">Русская озвучка и русификатор: вся игра, 35 тыс. реплик, массовка, субтитры.</p><p style="margin:14px 0 0;font-weight:600">Подробнее и скачать →</p></div>
+<div class="cover" style="min-height:220px;background:linear-gradient(180deg,rgba(17,18,20,.05) 0%,rgba(17,18,20,.55) 55%,rgba(30,32,36,.97) 100%),url(/img/dawnwalker-cover.jpg) center 30%/cover no-repeat #1E2024" role="img" aria-label="The Blood of Dawnwalker — арт игры"><span class="chip" style="align-self:flex-start;border-color:#E3A33B;color:#E3A33B;background:rgba(17,18,20,.6)">Русификатор {DW_SUBS_VER} · озвучка {DW_VOICE_VER}</span><b>The Blood of Dawnwalker</b></div>
+<div style="padding:24px"><p class="sub" style="margin:0">Русификатор и русская озвучка: свой перевод всего текста и озвучка всей игры, 35 тыс. реплик. Можно скачать только русификатор.</p><p style="margin:14px 0 0;font-weight:600">Подробнее и скачать →</p></div>
 </a></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin:48px 0 18px">
 <h3 style="font-family:Inter,sans-serif;font-weight:600;font-size:18px;color:#B8B2A9;margin:0">Сбор открыт</h3><a href="/support/#how" style="font-size:15px">Как работают сборы</a></div>
@@ -233,43 +246,46 @@ home=f'''<section class="w hero" style="padding-top:72px;padding-bottom:48px">
 page('/','Vranen — бесплатная русская озвучка и русификаторы игр','Бесплатная русская нейроозвучка и русификаторы игр: The Blood of Dawnwalker, дальше Fable и Metro 2039. Полный дубляж, у каждого персонажа свой голос.',home+LIVE_JS,ld=ld_home)
 
 # ---- Dawnwalker
-ld_dw=[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Русская озвучка The Blood of Dawnwalker","alternateName":["Русификатор The Blood of Dawnwalker","The Blood of Dawnwalker Russian voiceover"],"applicationCategory":"GameApplication","applicationSubCategory":"Мод: русская озвучка и русификатор","operatingSystem":"Windows","inLanguage":"ru","softwareVersion":"0.9.0","url":D+"/dawnwalker/","author":{"@type":"Organization","name":"Vranen","url":D+"/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Полная русская нейроозвучка The Blood of Dawnwalker: 35 тыс. реплик, у каждого персонажа свой голос, русские субтитры."},
+ld_dw=[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Русификатор и русская озвучка The Blood of Dawnwalker","alternateName":["Русификатор The Blood of Dawnwalker","Русская озвучка The Blood of Dawnwalker","The Blood of Dawnwalker Russian translation and voiceover"],"applicationCategory":"GameApplication","applicationSubCategory":"Мод: русская озвучка и русификатор","operatingSystem":"Windows","inLanguage":"ru","softwareVersion":DW_SUBS_VER,"url":D+"/dawnwalker/","author":{"@type":"Organization","name":"Vranen","url":D+"/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Русификатор The Blood of Dawnwalker (перевод всего текста: диалоги, интерфейс, варианты ответов, субтитры роликов) и полная русская нейроозвучка: 35 тыс. реплик, у каждого персонажа свой голос."},
  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vranen","item":D+"/"},{"@type":"ListItem","position":2,"name":"The Blood of Dawnwalker","item":D+"/dawnwalker/"}]}]
 dw=f'''<div class="w mut" style="padding-top:24px;font-size:14px"><a class="mut" href="/#games">Игры</a> / The Blood of Dawnwalker</div>
 <section class="w" style="padding-top:28px;padding-bottom:72px">
 <div class="card"><div class="pad" style="padding:40px;display:flex;flex-direction:column;gap:40px">
 <div style="display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between">
-<div><h1 class="u" style="margin:0;font-size:36px;line-height:1.15">Русская озвучка The Blood of Dawnwalker</h1>
-<p class="sub" style="margin:12px 0 0;max-width:720px">Бесплатный русификатор звука и текста: полная русская нейроозвучка всей игры и русские субтитры. Версия 0.9.0, пилотная.</p>
-<p class="sub" style="margin:8px 0 0;max-width:720px"><b style="color:#E3A33B">Это пилот.</b> Dawnwalker — первая игра, на которой мы обкатываем нейроозвучку. Многие голоса мы ещё переработаем, а найденные ошибки исправим в обновлениях. Хотите, чтобы это шло быстрее, — <a href="/support/">поддержите проект</a>.</p></div>
-<div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip">Пилот</span><span class="chip">35 тыс. реплик</span><span class="chip">36 часов речи</span><span class="chip">Steam</span><span class="chip">Бесплатно</span></div>
+<div><h1 class="u" style="margin:0;font-size:36px;line-height:1.15">Русификатор и русская озвучка The Blood of Dawnwalker</h1>
+<p class="sub" style="margin:12px 0 0;max-width:720px">Бесплатно: свой перевод всего текста игры и полная русская нейроозвучка. Русификатор можно скачать отдельно, без озвучки. Русификатор {DW_SUBS_VER}, озвучка {DW_VOICE_VER} (пилот), для версии игры {DW_GAME_VER}.</p>
+<p class="sub" style="margin:8px 0 0;max-width:720px"><b style="color:#E3A33B">Озвучка — пилот.</b> Dawnwalker — первая игра, на которой мы обкатываем нейроозвучку. Многие голоса мы ещё переработаем, а найденные ошибки исправим в обновлениях. Хотите, чтобы это шло быстрее, — <a href="/support/">поддержите проект</a>.</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip">Русификатор {DW_SUBS_VER}</span><span class="chip">Озвучка {DW_VOICE_VER} · пилот</span><span class="chip">35 тыс. реплик</span><span class="chip">36 часов речи</span><span class="chip">Steam</span><span class="chip">Бесплатно</span></div>
 </div>
 <div><h2 style="font-size:22px;font-weight:500;margin:0 0 16px">Трейлер</h2>
 {DW_VIDEO}</div>
 <div class="grid" style="gap:32px">
-<div><h3>Что озвучено</h3><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
+<div><h3>Что переведено</h3><ul style="margin:0 0 28px;padding-left:20px;display:flex;flex-direction:column;gap:8px">
+<li>Все диалоги и субтитры</li><li>Интерфейс и меню</li><li>Варианты ответов в диалогах</li><li>Субтитры роликов</li></ul>
+<p class="mut" style="margin:-16px 0 28px;font-size:14px">Перевод полностью наш: официального русского в игре нет.</p>
+<h3>Что озвучено</h3><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
 <li>Сюжет, побочные квесты и все диалоги</li><li>Массовка на улицах и в тавернах</li>
-<li>У каждого персонажа свой голос, главные герои звучат одинаково всю игру</li><li>Русские субтитры и интерфейс</li></ul>
+<li>У каждого персонажа свой голос, главные герои звучат одинаково всю игру</li></ul>
 <p class="mut" style="margin:16px 0 0;font-size:14px">Пока на английском остаются 35 реплик — доозвучим в обновлении.</p></div>
 <div id="download" style="background:#1E2024;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:14px">
-<h3 style="margin:0">Скачать русскую озвучку</h3>
+<h3 style="margin:0">Скачать русификатор и озвучку</h3>
 {DW_DL}
-<p class="mut" style="margin:0;font-size:14px">Скачали пак не у нас? <a href="/check/">Проверьте его подлинность</a>.</p>
+<p class="mut" style="margin:0;font-size:14px">Скачали архив не у нас? <a href="/check/">Проверьте его подлинность</a>.</p>
 </div></div>
 <div class="grid" style="gap:32px">
 <div><h3>Как установить</h3><ol class="steps">
-<li><span class="k">1</span><span>Скачайте архив и распакуйте его.</span></li>
+<li><span class="k">1</span><span>Скачайте нужный архив — только русификатор или русификатор с озвучкой — и распакуйте его.</span></li>
 <li><span class="k">2</span><span>Скопируйте содержимое в папку игры и согласитесь объединить папки. Паки окажутся в <code>Content\\Paks\\~mods</code>.</span></li>
 <li><span class="k">3</span><span>Запустите игру — русский включится сам.</span></li></ol>
 <p class="mut" style="margin:18px 0 0;font-size:14px">Папку игры в Steam можно открыть так: ПКМ по игре → «Управление» → «Просмотреть локальные файлы». Подробности — в файле ПРОЧТИ в архиве.</p>
-<p class="mut" style="margin:8px 0 0;font-size:14px">Чтобы удалить озвучку, удалите наши паки из <code>Content\\Paks\\~mods</code> — их список есть в файле ПРОЧТИ.</p></div>
-<div><h3>Что нового</h3><div style="border-left:2px solid #E3A33B;padding-left:16px"><p style="margin:0;font-weight:600">0.9.0 · {DW_WHEN}</p><p class="sub" style="margin:4px 0 0">Пилотная версия: вся игра, 35 тыс. реплик, русские субтитры. Многие голоса переработаем в следующих обновлениях.</p></div>
+<p class="mut" style="margin:8px 0 0;font-size:14px">Чтобы удалить русификатор или озвучку, удалите наши паки из <code>Content\\Paks\\~mods</code> — их список есть в файле ПРОЧТИ.</p></div>
+<div><h3>Что нового</h3><div style="border-left:2px solid #E3A33B;padding-left:16px"><p style="margin:0;font-weight:600">Русификатор {DW_SUBS_VER} · озвучка {DW_VOICE_VER} · {DW_WHEN}</p><p class="sub" style="margin:4px 0 0">Перевод всего текста и пилотная озвучка всей игры, 35 тыс. реплик, для версии игры {DW_GAME_VER}. Многие голоса переработаем в следующих обновлениях.</p></div>
 <p style="margin:16px 0 0"><a href="/news/">Вся история версий</a></p></div>
 </div>
 </div></div>
-<p class="mut" style="font-size:14px;margin:20px 0 0">The Blood of Dawnwalker — ролевая игра от Rebel Wolves. Официальной русской локализации нет; это любительская озвучка, не связанная с разработчиками.</p>
+<p class="mut" style="font-size:14px;margin:20px 0 0">The Blood of Dawnwalker — ролевая игра от Rebel Wolves. Официальной русской локализации нет; это любительский перевод и озвучка, не связанные с разработчиками.</p>
 </section>'''
-page('/dawnwalker/','Русская озвучка The Blood of Dawnwalker — русификатор, скачать бесплатно | Vranen','Полная русская озвучка и русификатор The Blood of Dawnwalker: вся игра, 35 тыс. реплик, у каждого персонажа свой голос, русские субтитры. Бесплатно.',dw,active='Игры',ld=ld_dw,og_title='Русская озвучка The Blood of Dawnwalker — бесплатно')
+page('/dawnwalker/','Русификатор и русская озвучка The Blood of Dawnwalker — скачать бесплатно | Vranen','Русификатор The Blood of Dawnwalker: свой перевод диалогов, интерфейса и субтитров. И полная русская озвучка всей игры, 35 тыс. реплик. Можно скачать только русификатор. Бесплатно.',dw,active='Игры',ld=ld_dw,og_title='Русификатор и русская озвучка The Blood of Dawnwalker — бесплатно')
 
 # ---- News
 nw=f'''<section class="w" style="max-width:880px;padding-top:64px;padding-bottom:56px">
