@@ -24,8 +24,8 @@ DW_GAME_BUILD = '271441'  # сборка Steam
 DW = dict(date='', installer='', video='uRBn905etH0')  # video — id ролика YouTube
 # Два варианта скачивания (Сергей 15.12): только русификатор и полный комплект. Пустые ссылки — кнопка «скоро».
 DW_PACKS = [
-    dict(key='subs', title=f'Русификатор {DW_SUBS_VER}', file='DW_RusText_1.0.0.zip', note='Только перевод всего текста, английская озвучка остаётся.', github='', nexus='', yandex='', sha256='c3e517f31263e1d26268a037d686a2cfb9b7bcf07e36e70c335ee7a5634304ee', size='8 МБ'),
-    dict(key='full', title=f'Русификатор {DW_SUBS_VER} + озвучка {DW_VOICE_VER}, пилот', file='DW_RusText_1.0.0_RusVoice_0.9.0.zip', note='Полный комплект: перевод и русская озвучка всей игры.', github='', nexus='', yandex='', sha256='c2fb22ef3987f72df249776621b02c3a6ea9a473e5b812e5f0d922f98008575e', size='1,3 ГБ'),
+    dict(key='subs', title=f'Русификатор {DW_SUBS_VER}', file='DW_RusText_1.0.0.zip', note='Только перевод всего текста, английская озвучка остаётся.', github='', nexus='', yandex='', sha256='83a4a95906b6877351d993e8e31bb241510ab9a40344d02b2b40d20267279811', size='8 МБ'),
+    dict(key='full', title=f'Русификатор {DW_SUBS_VER} + озвучка {DW_VOICE_VER}, пилот', file='DW_RusText_1.0.0_RusVoice_0.9.0.zip', note='Полный комплект: перевод и русская озвучка всей игры.', github='', nexus='', yandex='', sha256='5b3b27882bc5d7f98599ba058aa4a15994cfe3bfe85e6d7ebc3f7b71c72abffe', size='1,3 ГБ'),
 ]
 FORM_URL = 'https://forms.yandex.ru/u/6b1fa9ab902902f5fb760377'   # ссылка на Яндекс Форму «Какую игру озвучить»
 
