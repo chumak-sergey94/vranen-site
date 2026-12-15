@@ -233,16 +233,8 @@ home=f'''<section class="w hero" style="padding-top:72px;padding-bottom:48px">
 page('/','Vranen — бесплатная русская озвучка и русификаторы игр','Бесплатная русская нейроозвучка и русификаторы игр: The Blood of Dawnwalker, дальше Fable и Metro 2039. Полный дубляж, у каждого персонажа свой голос.',home+LIVE_JS,ld=ld_home)
 
 # ---- Dawnwalker
-FAQ=[('Это бесплатно?','Да, полностью. Донаты только окупают расходы на видеокарты и перевод.'),
-('Что озвучено?','Вся игра: сюжет, побочные квесты, диалоги и массовка, около 35 тыс. реплик и 36 часов речи. 35 реплик пока остаются на английском, их доозвучим в обновлении.'),
-('Это живые актёры?','Нет. Голоса синтетические, сделаны нейросетью. Это пилотная версия: многие голоса мы ещё переработаем, ошибки исправим в обновлениях.'),
-('Как установить русскую озвучку?','Скачайте архив, распакуйте и скопируйте содержимое в папку игры с объединением папок: паки окажутся в Content\\Paks\\~mods. Подробности — в файле ПРОЧТИ в архиве.'),
-('Как удалить?','Удалите наши паки из папки Content\\Paks\\~mods внутри папки игры — их список есть в файле ПРОЧТИ.'),
-('Нашёл ошибку — куда писать?','В Telegram t.me/vranen: что не так (ударение, не тот голос, обрезанная фраза) и примерное место в игре. Исправим в следующем патче.')]
 ld_dw=[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Русская озвучка The Blood of Dawnwalker","alternateName":["Русификатор The Blood of Dawnwalker","The Blood of Dawnwalker Russian voiceover"],"applicationCategory":"GameApplication","applicationSubCategory":"Мод: русская озвучка и русификатор","operatingSystem":"Windows","inLanguage":"ru","softwareVersion":"0.9.0","url":D+"/dawnwalker/","author":{"@type":"Organization","name":"Vranen","url":D+"/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Полная русская нейроозвучка The Blood of Dawnwalker: 35 тыс. реплик, у каждого персонажа свой голос, русские субтитры."},
- {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]},
  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vranen","item":D+"/"},{"@type":"ListItem","position":2,"name":"The Blood of Dawnwalker","item":D+"/dawnwalker/"}]}]
-faq=''.join(f'<details><summary>{q}</summary><p class="sub" style="margin:10px 0 0">{a}</p></details>' for q,a in FAQ)
 dw=f'''<div class="w mut" style="padding-top:24px;font-size:14px"><a class="mut" href="/#games">Игры</a> / The Blood of Dawnwalker</div>
 <section class="w" style="padding-top:28px;padding-bottom:72px">
 <div class="card"><div class="pad" style="padding:40px;display:flex;flex-direction:column;gap:40px">
@@ -269,11 +261,11 @@ dw=f'''<div class="w mut" style="padding-top:24px;font-size:14px"><a class="mut"
 <li><span class="k">1</span><span>Скачайте архив и распакуйте его.</span></li>
 <li><span class="k">2</span><span>Скопируйте содержимое в папку игры и согласитесь объединить папки. Паки окажутся в <code>Content\\Paks\\~mods</code>.</span></li>
 <li><span class="k">3</span><span>Запустите игру — русский включится сам.</span></li></ol>
-<p class="mut" style="margin:18px 0 0;font-size:14px">Папку игры в Steam можно открыть так: ПКМ по игре → «Управление» → «Просмотреть локальные файлы». Подробности — в файле ПРОЧТИ в архиве.</p></div>
+<p class="mut" style="margin:18px 0 0;font-size:14px">Папку игры в Steam можно открыть так: ПКМ по игре → «Управление» → «Просмотреть локальные файлы». Подробности — в файле ПРОЧТИ в архиве.</p>
+<p class="mut" style="margin:8px 0 0;font-size:14px">Чтобы удалить озвучку, удалите наши паки из <code>Content\\Paks\\~mods</code> — их список есть в файле ПРОЧТИ.</p></div>
 <div><h3>Что нового</h3><div style="border-left:2px solid #E3A33B;padding-left:16px"><p style="margin:0;font-weight:600">0.9.0 · {DW_WHEN}</p><p class="sub" style="margin:4px 0 0">Пилотная версия: вся игра, 35 тыс. реплик, русские субтитры. Многие голоса переработаем в следующих обновлениях.</p></div>
 <p style="margin:16px 0 0"><a href="/news/">Вся история версий</a></p></div>
 </div>
-<div><h2 style="font-size:22px;font-weight:500;margin:0 0 4px">Вопросы</h2>{faq}</div>
 </div></div>
 <p class="mut" style="font-size:14px;margin:20px 0 0">The Blood of Dawnwalker — ролевая игра от Rebel Wolves. Официальной русской локализации нет; это любительская озвучка, не связанная с разработчиками.</p>
 </section>'''
