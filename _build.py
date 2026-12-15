@@ -268,7 +268,7 @@ dw=f'''<div class="w mut" style="padding-top:24px;font-size:14px"><a class="mut"
 <h3>Что озвучено</h3><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
 <li>Сюжет, побочные квесты и все диалоги</li><li>Массовка на улицах и в тавернах</li>
 <li>У каждого персонажа свой голос, главные герои звучат одинаково всю игру</li></ul>
-<p class="mut" style="margin:16px 0 0;font-size:14px">Пока на английском остаются около 400 коротких реплик (примерно 1% игры): у них в файлах игры нет текста. Доозвучим в обновлении.</p></div>
+</div>
 <div id="download" style="background:#1E2024;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:14px">
 <h3 style="margin:0">Скачать русификатор и озвучку</h3>
 {DW_DL}
