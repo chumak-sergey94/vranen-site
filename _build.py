@@ -11,6 +11,8 @@ GOOGLE_VERIFY = 'FE5a50-UygDUAdrkwAAmwgKLIOm9hfA_8cqHvdC63mw'
 BOOSTY_URL = ''      # https://boosty.to/<блог>
 KASPI_URL = ''       # ссылка Kaspi Pay / QR (не номер телефона)
 SBP_URL = ''         # ссылка/QR СБП банка для России (не номер телефона); пусто — кнопка скрыта
+KASPI_QR = ''        # путь к картинке QR Kaspi, напр. /img/kaspi-qr.png (на компьютере показывается для сканирования)
+SBP_QR = ''          # путь к картинке QR СБП, напр. /img/sbp-qr.png
 DW = dict(date='', installer='', github='', nexus='', yandex='', video='uRBn905etH0', sha256='', size='1,3 ГБ')  # video — id ролика YouTube
 FORM_URL = 'https://forms.yandex.ru/u/6b1fa9ab902902f5fb760377'   # ссылка на Яндекс Форму «Какую игру озвучить»
 
@@ -48,7 +50,7 @@ code{color:#EDE8E1;background:#1E2024;padding:1px 6px;border-radius:4px}
 details{border-top:1px solid #2A2C30;padding:16px 0}summary{cursor:pointer;font-weight:600}
 footer{border-top:1px solid #2A2C30;margin-top:24px}
 .ft{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;padding-top:28px;padding-bottom:28px;color:#8C877F;font-size:14px}
-@media(max-width:640px){.w{padding-left:16px;padding-right:16px}h1.u{font-size:28px!important}.hero h1{font-size:34px!important}h2{font-size:24px}.pad{padding:20px!important;gap:28px!important}#download{padding:20px!important}.btn{width:100%}nav{gap:2px 16px;font-size:14px}article.n .d{flex-basis:100%}.t th,.t td{padding:11px 12px;font-size:14px}.logo{font-size:18px}}'''
+.qrs{flex-basis:100%;display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}.qr{margin:0;padding:16px;background:#1B1C1F;border:1px solid #2A2C30;border-radius:14px;text-align:center;font-size:14px;line-height:1.4}.qr img{display:block;width:180px;height:180px;background:#fff;border-radius:8px;padding:8px;margin:0 auto 10px}@media(max-width:640px){.qr.hl{display:none}.w{padding-left:16px;padding-right:16px}h1.u{font-size:28px!important}.hero h1{font-size:34px!important}h2{font-size:24px}.pad{padding:20px!important;gap:28px!important}#download{padding:20px!important}.btn{width:100%}nav{gap:2px 16px;font-size:14px}article.n .d{flex-basis:100%}.t th,.t td{padding:11px 12px;font-size:14px}.logo{font-size:18px}}'''
 LOGO = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#EDE8E1" stroke-width="2" stroke-linejoin="round"><path d="M4 22 L14 10 L22 12 L30 6 L26 16 L30 20 L20 22 L14 28 Z"/><circle cx="23" cy="11" r="1.4" fill="#E3A33B" stroke="none"/></svg>'
 
 
@@ -129,9 +131,15 @@ def donate_btns():
     b = f'<a class="btn" href="{BOOSTY_URL}" data-goal="donate_boosty">Boosty</a>' if BOOSTY_URL else '<a class="btn" aria-disabled="true" data-goal="donate_boosty">Boosty — скоро</a>'
     k = f'<a class="btn ghost" href="{KASPI_URL}" data-goal="donate_kaspi">Kaspi (Казахстан)</a>' if KASPI_URL else '<a class="btn ghost" aria-disabled="true" data-goal="donate_kaspi">Kaspi (Казахстан) — скоро</a>'
     s = f'<a class="btn ghost" href="{SBP_URL}" data-goal="donate_sbp">СБП (Россия)</a>' if SBP_URL else ''
-    ru = 'СБП или Boosty' if SBP_URL else 'Boosty'
+    ru = 'СБП или Boosty' if (SBP_URL or SBP_QR) else 'Boosty'
     hint = f'<p class="sub" style="flex-basis:100%;margin:4px 0 0;font-size:14px">Казахстан — Kaspi · Россия — {ru} · Другие страны — Boosty</p>'
-    return b + k + s + hint
+    def qr(img, title, link, goal):
+        if not img: return ''
+        cls = 'qr hl' if link else 'qr'
+        return f'<figure class="{cls}" data-goal="{goal}"><img src="{img}" alt="QR-код {title}" width="180" height="180" loading="lazy"><figcaption>{title}<br><span class="mut">отсканируйте камерой телефона</span></figcaption></figure>'
+    q = qr(KASPI_QR, 'Kaspi (Казахстан)', KASPI_URL, 'donate_kaspi') + qr(SBP_QR, 'СБП (Россия)', SBP_URL, 'donate_sbp')
+    qs = f'<div class="qrs">{q}</div>' if q else ''
+    return b + k + s + hint + qs
 DW_WHEN, DW_VIDEO, DW_DL = dw_blocks()
 
 def news(tag, date, title, text, href):
