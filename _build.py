@@ -16,7 +16,7 @@ SBP_URL = ''         # ссылка/QR СБП банка для России (н
 KASPI_QR = ''        # путь к картинке QR Kaspi, напр. /img/kaspi-qr.png (на компьютере показывается для сканирования)
 SBP_QR = ''          # путь к картинке QR СБП, напр. /img/sbp-qr.png
 DIRECT_DONATE = True  # прямые переводы на карту (Сергей 15.12: Boosty + карты)
-KASPI_CARD = ''      # номер карты Kaspi — пусто: блок скрыт
+KASPI_CARD = '4400 4303 6288 5573'      # номер карты Kaspi — пусто: блок скрыт
 RUB_CARD = ''        # номер рублёвой карты (Россия) — пусто: блок скрыт
 DW_SUBS_VER = '1.0.0'   # версия русификатора
 DW_VOICE_VER = '0.9.0'  # версия озвучки (пилот)
@@ -156,14 +156,15 @@ def donate_btns():
     b = '' if not BOOSTY_ON else f'<a class="btn" href="{BOOSTY_URL}" data-goal="donate_boosty">Boosty</a>' if BOOSTY_URL else '<a class="btn" aria-disabled="true" data-goal="donate_boosty">Boosty — скоро</a>'
     if not DIRECT_DONATE:
         return b or soon
-    def card(num, title, goal):
+    def card(num, title, goal, note=''):
         if not num: return ''
         d = ''.join(ch for ch in num if ch.isdigit())
         pretty = ' '.join(d[k:k+4] for k in range(0, len(d), 4))
         return (f'<div class="pcard"><span class="mut" style="font-size:13px">{title}</span>'
                 f'<b class="num">{pretty}</b>'
+                + (f'<span class="mut" style="font-size:13px">{note}</span>' if note else '') +
                 f'<button type="button" class="btn ghost cp" data-copy="{d}" data-goal="{goal}">Скопировать номер</button></div>')
-    cards = card(KASPI_CARD, 'Карта Kaspi (Казахстан)', 'donate_kaspi') + card(RUB_CARD, 'Рублёвая карта (Россия)', 'donate_sbp')
+    cards = card(KASPI_CARD, 'Карта Kaspi (Казахстан)', 'donate_kaspi', 'Перевод на карту Kaspi (для Казахстана; из других банков — по номеру карты)') + card(RUB_CARD, 'Рублёвая карта (Россия)', 'donate_sbp')
     if not cards:
         return b or soon
     parts = []
@@ -171,7 +172,7 @@ def donate_btns():
     ru = [x for x in (['рублёвая карта'] if RUB_CARD else []) + (['Boosty'] if BOOSTY_ON else [])]
     if ru: parts.append('Россия — ' + ' или '.join(ru))
     if BOOSTY_ON: parts.append('Другие страны — Boosty')
-    hint = '<p class="sub" style="flex-basis:100%;margin:4px 0 0;font-size:14px">' + ' · '.join(parts) + '</p>'
+    hint = ('<p class="sub" style="flex-basis:100%;margin:4px 0 0;font-size:14px">' + ' · '.join(parts) + '</p>') if len(parts) > 1 else ''
     js = ("<script>document.querySelectorAll('.cp').forEach(function(x){x.addEventListener('click',function(){"
           "var t=x.textContent;(navigator.clipboard?navigator.clipboard.writeText(x.getAttribute('data-copy')):Promise.reject()).then(function(){x.textContent='Скопировано'},function(){x.textContent=x.getAttribute('data-copy')});"
           "setTimeout(function(){x.textContent=t},2000)})})</script>")
