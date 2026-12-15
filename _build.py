@@ -116,7 +116,7 @@ def page(path, title, desc, body, active='', ld=None, og_title=None):
 def dw_blocks():
     when = DW['date'] or 'скоро'
     if DW['video']:
-        video = f'<div style="aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid #2A2C30"><iframe src="https://www.youtube-nocookie.com/embed/{DW["video"]}" title="Русская озвучка The Blood of Dawnwalker" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0"></iframe></div>'
+        video = f'<div style="aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid #2A2C30"><iframe src="https://www.youtube-nocookie.com/embed/{DW["video"]}" title="Трейлер The Blood of Dawnwalker с русской озвучкой" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0"></iframe></div>'
     else:
         video = '<div style="aspect-ratio:16/9;border-radius:12px;background:#0B0C0D;border:1px solid #2A2C30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px"><p style="margin:0;font-size:18px">Ролик со сравнением оригинала и русской озвучки скоро выйдет</p><a class="btn ghost" href="https://www.youtube.com/@vranen">YouTube-канал @vranen</a></div>'
     main = DW['installer'] or DW['github']
@@ -244,7 +244,7 @@ dw=f'''<div class="w mut" style="padding-top:24px;font-size:14px"><a class="mut"
 <p class="sub" style="margin:8px 0 0;max-width:720px"><b style="color:#E3A33B">Это пилот.</b> Dawnwalker — первая игра, на которой мы обкатываем нейроозвучку. Многие голоса мы ещё переработаем, а найденные ошибки исправим в обновлениях. Хотите, чтобы это шло быстрее, — <a href="/support/">поддержите проект</a>.</p></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip">Пилот</span><span class="chip">35 тыс. реплик</span><span class="chip">36 часов речи</span><span class="chip">Steam</span><span class="chip">Бесплатно</span></div>
 </div>
-<div><h2 style="font-size:22px;font-weight:500;margin:0 0 16px">Как это звучит</h2>
+<div><h2 style="font-size:22px;font-weight:500;margin:0 0 16px">Трейлер</h2>
 {DW_VIDEO}</div>
 <div class="grid" style="gap:32px">
 <div><h3>Что озвучено</h3><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
