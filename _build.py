@@ -25,8 +25,8 @@ DW_GAME_BUILD = '271441'  # сборка Steam
 DW = dict(date='15 декабря 2026', installer='', video='uRBn905etH0')  # video — id ролика YouTube
 # Два варианта скачивания (Сергей 15.12): только русификатор и полный комплект. Пустые ссылки — кнопка «скоро».
 DW_PACKS = [
-    dict(key='subs', title=f'Русификатор {DW_SUBS_VER}', file='DW_RusText_1.0.0.zip', note='Только перевод всего текста, английская озвучка остаётся.', github='https://github.com/chumak-sergey94/vranen-site/releases/download/dawnwalker-0.9.0/DW_RusText_1.0.0.zip', nexus='', yandex='https://disk.yandex.ru/d/2uq2KRw9HsKoLQ', sha256='67039001369afa19718ecb001471785f34938cd15a414c5dc3232aa55227aa9f', size='8 МБ'),
-    dict(key='full', title=f'Русификатор {DW_SUBS_VER} + озвучка {DW_VOICE_VER}, пилот', file='DW_RusText_1.0.0_RusVoice_0.9.0.zip', note='Полный комплект: перевод и русская озвучка всей игры.', github='https://github.com/chumak-sergey94/vranen-site/releases/download/dawnwalker-0.9.0/DW_RusText_1.0.0_RusVoice_0.9.0.zip', nexus='', yandex='https://disk.yandex.ru/d/2uq2KRw9HsKoLQ', sha256='b5128b6ffecf79aa6b25c055a112e97c550e89e0cff11a7d8f29e8c6a1c12c31', size='1,3 ГБ', yandex_parts=2),
+    dict(key='subs', title=f'Русификатор {DW_SUBS_VER}', file='DW_RusText_1.0.0.zip', note='Только перевод всего текста, английская озвучка остаётся.', github='https://github.com/chumak-sergey94/vranen-site/releases/download/dawnwalker-0.9.0/DW_RusText_1.0.0.zip', nexus='', yandex='https://disk.yandex.ru/d/2uq2KRw9HsKoLQ', sha256='67039001369afa19718ecb001471785f34938cd15a414c5dc3232aa55227aa9f', size='8 МБ', yandex_note='На Яндекс Диске нужен файл DW_RusText_1.0.0.zip.'),
+    dict(key='full', title=f'Русификатор {DW_SUBS_VER} + озвучка {DW_VOICE_VER}, пилот', file='DW_RusText_1.0.0_RusVoice_0.9.0.zip', note='Полный комплект: перевод и русская озвучка всей игры.', github='https://github.com/chumak-sergey94/vranen-site/releases/download/dawnwalker-0.9.0/DW_RusText_1.0.0_RusVoice_0.9.0.zip', nexus='', yandex='https://disk.yandex.ru/d/2uq2KRw9HsKoLQ', sha256='b5128b6ffecf79aa6b25c055a112e97c550e89e0cff11a7d8f29e8c6a1c12c31', size='1,3 ГБ', yandex_parts=2, yandex_note='На Яндекс Диске скачайте DW_RusText_1.0.0_RusVoice_0.9.0_часть1.zip и DW_RusVoice_0.9.0_часть2.zip и распакуйте в одну папку.'),
 ]
 FORM_URL = 'https://forms.yandex.ru/u/6b1fa9ab902902f5fb760377'   # ссылка на Яндекс Форму «Какую игру озвучить»
 
@@ -139,7 +139,7 @@ def dw_blocks():
         if links:
             items = ''.join(f'<a href="{u}" data-goal="download_click">Скачать с {n.replace("Яндекс Диск","Яндекс Диска")}</a>' for n,u in links)
             h += f'<details class="dd"><summary class="btn">Скачать <span aria-hidden="true">▾</span></summary><div class="ddm">{items}</div></details>'
-            if yp and pk['yandex']: h += f'<p class="mut" style="margin:0;font-size:13px">На Яндекс Диске архив разбит на {yp} части: скачайте обе и распакуйте в одну папку.</p>'
+            if pk['yandex'] and pk.get('yandex_note'): h += f'<p class="mut" style="margin:0;font-size:13px">{pk["yandex_note"]}</p>'
             if pk['sha256'] and not (yp and not pk['github']): h += f'<p class="mut" style="margin:0;font-size:12px;word-break:break-all">SHA-256: <code>{pk["sha256"]}</code></p>'
         else:
             h += '<a class="btn" aria-disabled="true" data-goal="download_click">Скоро</a>'
