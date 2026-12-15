@@ -184,7 +184,7 @@ home=f'''<section class="w hero" style="padding-top:72px;padding-bottom:48px">
 <h3 style="font-family:Inter,sans-serif;font-weight:600;font-size:18px;color:#B8B2A9;margin:28px 0 18px">Готово</h3>
 <div class="grid">
 <a class="card" href="/dawnwalker/" style="text-decoration:none;display:flex;flex-direction:column">
-<div class="cover" style="min-height:220px;background:linear-gradient(180deg,rgba(17,18,20,.05) 0%,rgba(17,18,20,.55) 55%,rgba(30,32,36,.97) 100%),url(https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3751260/c96d68e6fdef6c58bc1b6f46dcdc4362227b6fa9/library_hero.jpg) center 30%/cover no-repeat #1E2024" role="img" aria-label="The Blood of Dawnwalker — арт игры"><span class="chip" style="align-self:flex-start;border-color:#E3A33B;color:#E3A33B;background:rgba(17,18,20,.6)">Озвучка 1.0</span><b>The Blood of Dawnwalker</b></div>
+<div class="cover" style="min-height:220px;background:linear-gradient(180deg,rgba(17,18,20,.05) 0%,rgba(17,18,20,.55) 55%,rgba(30,32,36,.97) 100%),url(/img/dawnwalker-cover.jpg) center 30%/cover no-repeat #1E2024" role="img" aria-label="The Blood of Dawnwalker — арт игры"><span class="chip" style="align-self:flex-start;border-color:#E3A33B;color:#E3A33B;background:rgba(17,18,20,.6)">Озвучка 1.0</span><b>The Blood of Dawnwalker</b></div>
 <div style="padding:24px"><p class="sub" style="margin:0">Русская озвучка и русификатор: вся игра, 35 тыс. реплик, массовка, субтитры.</p><p style="margin:14px 0 0;font-weight:600">Подробнее и скачать →</p></div>
 </a></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin:48px 0 18px">
