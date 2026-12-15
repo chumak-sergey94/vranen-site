@@ -19,12 +19,13 @@ KASPI_CARD = ''      # номер карты Kaspi — пусто: блок ск
 RUB_CARD = ''        # номер рублёвой карты (Россия) — пусто: блок скрыт
 DW_SUBS_VER = '1.0.0'   # версия русификатора
 DW_VOICE_VER = '0.9.0'  # версия озвучки (пилот)
-DW_GAME_VER = '1.2'     # версия игры, под которую сделано (подтвердит тред релиза)
+DW_GAME_VER = '1.2'     # версия игры, на которой проверено
+DW_GAME_BUILD = '271441'  # сборка Steam
 DW = dict(date='', installer='', video='uRBn905etH0')  # video — id ролика YouTube
 # Два варианта скачивания (Сергей 15.12): только русификатор и полный комплект. Пустые ссылки — кнопка «скоро».
 DW_PACKS = [
-    dict(key='subs', title=f'Русификатор {DW_SUBS_VER}', note=f'Только перевод всего текста, английская озвучка остаётся. Для версии игры {DW_GAME_VER}.', github='', nexus='', yandex='', sha256='', size=''),
-    dict(key='full', title=f'Русификатор {DW_SUBS_VER} + озвучка {DW_VOICE_VER} (пилот)', note=f'Полный комплект: перевод и русская озвучка всей игры. Для версии игры {DW_GAME_VER}.', github='', nexus='', yandex='', sha256='', size='1,3 ГБ'),
+    dict(key='subs', title=f'Русификатор {DW_SUBS_VER}', file='DW_RusText_1.0.0.zip', note='Только перевод всего текста, английская озвучка остаётся.', github='', nexus='', yandex='', sha256='', size=''),
+    dict(key='full', title=f'Русификатор {DW_SUBS_VER} + озвучка {DW_VOICE_VER}, пилот', file='DW_RusText_1.0.0_RusVoice_0.9.0.zip', note='Полный комплект: перевод и русская озвучка всей игры.', github='', nexus='', yandex='', sha256='', size='1,3 ГБ'),
 ]
 FORM_URL = 'https://forms.yandex.ru/u/6b1fa9ab902902f5fb760377'   # ссылка на Яндекс Форму «Какую игру озвучить»
 
@@ -140,6 +141,7 @@ def dw_blocks():
             h += '<a class="btn" aria-disabled="true" data-goal="download_click">Скоро</a>'
         return h + '</div>'
     dl = ''.join(pack(pk) for pk in DW_PACKS)
+    dl += f'<p class="mut" style="margin:0;font-size:14px">Проверено на версии игры {DW_GAME_VER} (сборка {DW_GAME_BUILD}).</p>'
     if not any(pk['github'] or pk['nexus'] or pk['yandex'] for pk in DW_PACKS):
         dl += '<p class="sub" style="margin:0;font-size:14px">Будет на GitHub, Nexus Mods и Яндекс Диске. Чтобы не пропустить — <a href="https://t.me/vranen">Telegram</a>.</p>'
     return when, video, dl
@@ -253,7 +255,7 @@ dw=f'''<div class="w mut" style="padding-top:24px;font-size:14px"><a class="mut"
 <div class="card"><div class="pad" style="padding:40px;display:flex;flex-direction:column;gap:40px">
 <div style="display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between">
 <div><h1 class="u" style="margin:0;font-size:36px;line-height:1.15">Русификатор и русская озвучка The Blood of Dawnwalker</h1>
-<p class="sub" style="margin:12px 0 0;max-width:720px">Бесплатно: свой перевод всего текста игры и полная русская нейроозвучка. Русификатор можно скачать отдельно, без озвучки. Русификатор {DW_SUBS_VER}, озвучка {DW_VOICE_VER} (пилот), для версии игры {DW_GAME_VER}.</p>
+<p class="sub" style="margin:12px 0 0;max-width:720px">Бесплатно: свой перевод всего текста игры и полная русская нейроозвучка. Русификатор можно скачать отдельно, без озвучки. Русификатор {DW_SUBS_VER}, озвучка {DW_VOICE_VER} (пилот).</p>
 <p class="sub" style="margin:8px 0 0;max-width:720px"><b style="color:#E3A33B">Озвучка — пилот.</b> Dawnwalker — первая игра, на которой мы обкатываем нейроозвучку. Многие голоса мы ещё переработаем, а найденные ошибки исправим в обновлениях. Хотите, чтобы это шло быстрее, — <a href="/support/">поддержите проект</a>.</p></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip">Русификатор {DW_SUBS_VER}</span><span class="chip">Озвучка {DW_VOICE_VER} · пилот</span><span class="chip">35 тыс. реплик</span><span class="chip">36 часов речи</span><span class="chip">Steam</span><span class="chip">Бесплатно</span></div>
 </div>
@@ -279,7 +281,7 @@ dw=f'''<div class="w mut" style="padding-top:24px;font-size:14px"><a class="mut"
 <li><span class="k">3</span><span>Запустите игру — русский включится сам.</span></li></ol>
 <p class="mut" style="margin:18px 0 0;font-size:14px">Папку игры в Steam можно открыть так: ПКМ по игре → «Управление» → «Просмотреть локальные файлы». Подробности — в файле ПРОЧТИ в архиве.</p>
 <p class="mut" style="margin:8px 0 0;font-size:14px">Чтобы удалить русификатор или озвучку, удалите наши паки из <code>Content\\Paks\\~mods</code> — их список есть в файле ПРОЧТИ.</p></div>
-<div><h3>Что нового</h3><div style="border-left:2px solid #E3A33B;padding-left:16px"><p style="margin:0;font-weight:600">Русификатор {DW_SUBS_VER} · озвучка {DW_VOICE_VER} · {DW_WHEN}</p><p class="sub" style="margin:4px 0 0">Перевод всего текста и пилотная озвучка всей игры, 35 тыс. реплик, для версии игры {DW_GAME_VER}. Многие голоса переработаем в следующих обновлениях.</p></div>
+<div><h3>Что нового</h3><div style="border-left:2px solid #E3A33B;padding-left:16px"><p style="margin:0;font-weight:600">Русификатор {DW_SUBS_VER} · озвучка {DW_VOICE_VER} · {DW_WHEN}</p><p class="sub" style="margin:4px 0 0">Перевод всего текста и пилотная озвучка всей игры, 35 тыс. реплик, проверено на версии игры {DW_GAME_VER} (сборка {DW_GAME_BUILD}). Многие голоса переработаем в следующих обновлениях.</p></div>
 <p style="margin:16px 0 0"><a href="/news/">Вся история версий</a></p></div>
 </div>
 </div></div>
