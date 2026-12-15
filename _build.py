@@ -20,7 +20,7 @@ a{color:#EDE8E1}a:hover{color:#E3A33B}
 header{border-bottom:1px solid #2A2C30}
 .hd{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:20px;letter-spacing:.06em}
-nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px}nav a{text-decoration:none;padding:10px 0}nav a.on{color:#E3A33B}nav a.mut{color:#8C877F}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px}nav a{text-decoration:none;padding:10px 0}nav a.on{color:#E3A33B}nav a.soc{color:#EDE8E1}nav a.soc:hover{color:#E3A33B}
 .kick{margin:0 0 14px;color:#E3A33B;font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .mut{color:#8C877F}.sub{color:#B8B2A9}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:10px;background:#E3A33B;color:#111214;font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600}
@@ -93,7 +93,7 @@ def page(path, title, desc, body, active='', ld=None, og_title=None):
 <body>
 <header><div class="w hd">
 <a class="logo u" href="/">{LOGO}VRANEN</a>
-<nav aria-label="Разделы">{nav}<a class="mut" href="https://t.me/vranen">Telegram</a><a class="mut" href="https://www.youtube.com/@vranen">YouTube</a></nav>
+<nav aria-label="Разделы">{nav}<a class="soc" href="https://t.me/vranen"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px;margin-right:6px"><path d="M21.4 3.6 2.9 10.8c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.5zM9.8 14.2l-.4 4 -1.4-4.6 10-6.3z"/></svg>Telegram</a><a class="soc" href="https://www.youtube.com/@vranen"><svg aria-hidden="true" width="18" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px;margin-right:6px"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3z"/></svg>YouTube</a></nav>
 </div></header>
 <main>
 {body}

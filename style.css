@@ -5,7 +5,7 @@ a{color:#EDE8E1}a:hover{color:#E3A33B}
 header{border-bottom:1px solid #2A2C30}
 .hd{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:20px;letter-spacing:.06em}
-nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px}nav a{text-decoration:none;padding:10px 0}nav a.on{color:#E3A33B}nav a.mut{color:#8C877F}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px}nav a{text-decoration:none;padding:10px 0}nav a.on{color:#E3A33B}nav a.soc{color:#EDE8E1}nav a.soc:hover{color:#E3A33B}
 .kick{margin:0 0 14px;color:#E3A33B;font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .mut{color:#8C877F}.sub{color:#B8B2A9}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:10px;background:#E3A33B;color:#111214;font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600}
