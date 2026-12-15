@@ -20,7 +20,7 @@ KASPI_CARD = '4400 4303 6288 5573'      # номер карты Kaspi — пус
 RUB_CARD = ''        # номер рублёвой карты (Россия) — пусто: блок скрыт
 TBANK_URL = 'https://www.tbank-online.com/rm/r_CgcWwyFBjo.TJCuuQPAbC/X8Iai30948'  # ссылка из QR Т-Банка (Россия)
 TBANK_QR = '/img/tbank-qr.png'
-SBP_PHONE = ''       # телефон для СБП (Т-Банк); пусто — строка скрыта
+SBP_PHONE = '+7 930 671-96-00'  # телефон для СБП, банк получателя — Райффайзенбанк; пусто — строка скрыта
 DW_SUBS_VER = '1.0.0'   # версия русификатора
 DW_VOICE_VER = '0.9.0'  # версия озвучки (пилот)
 DW_GAME_VER = '1.2'     # версия игры, на которой проверено
@@ -172,7 +172,7 @@ def donate_btns():
         ph = ''
         if SBP_PHONE:
             dp = ''.join(ch for ch in SBP_PHONE if ch.isdigit() or ch == '+')
-            ph = (f'<span class="mut" style="font-size:13px">СБП по номеру телефона (Т-Банк)</span><b class="num">{SBP_PHONE}</b>'
+            ph = (f'<span class="mut" style="font-size:13px;margin-top:8px">СБП по номеру телефона — выберите Райффайзенбанк</span><b class="num">{SBP_PHONE}</b>'
                   f'<button type="button" class="btn ghost cp" data-copy="{dp}" data-goal="donate_sbp">Скопировать номер</button>')
         qr = f'<img src="{TBANK_QR}" alt="QR-код для перевода через Т-Банк" width="200" height="200" style="width:200px;height:200px;border-radius:10px;background:#fff;align-self:center">' if TBANK_QR else ''
         cards += (f'<div class="pcard"><span class="mut" style="font-size:13px">Россия · Т-Банк</span>{qr}'
