@@ -121,14 +121,14 @@ def dw_blocks():
         video = '<div style="aspect-ratio:16/9;border-radius:12px;background:#0B0C0D;border:1px solid #2A2C30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px"><p style="margin:0;font-size:18px">Ролик со сравнением оригинала и русской озвучки скоро выйдет</p><a class="btn ghost" href="https://www.youtube.com/@vranen">YouTube-канал @vranen</a></div>'
     main = DW['installer'] or DW['github']
     if main:
-        label = 'Установщик для Steam' if DW['installer'] else f'Скачать пак · {DW["size"]}'
+        label = 'Установщик для Steam' if DW['installer'] else f'Скачать архив · {DW["size"]}'
         mirrors = ''.join(f'<a class="btn ghost" href="{u}" data-goal="download_click" style="min-height:44px;padding:0 16px">{n}</a>' for n,u in (('GitHub',DW['github']),('Nexus Mods',DW['nexus']),('Яндекс Диск',DW['yandex'])) if u and u != main)
         dl = f'<a class="btn" href="{main}" data-goal="download_click">{label}</a>'
         if DW['installer']: dl += '<p class="sub" style="margin:0;font-size:14px">Сам найдёт игру в Steam и скачает пак озвучки.</p>'
-        if mirrors: dl += f'<p class="mut" style="margin:4px 0 0;font-size:14px">Пак вручную ({DW["size"]}):</p><div style="display:flex;flex-wrap:wrap;gap:8px">{mirrors}</div>'
+        if mirrors: dl += f'<p class="mut" style="margin:4px 0 0;font-size:14px">Зеркала ({DW["size"]}):</p><div style="display:flex;flex-wrap:wrap;gap:8px">{mirrors}</div>'
         if DW['sha256']: dl += f'<p class="mut" style="margin:0;font-size:12px;word-break:break-all">SHA-256 пака: <code>{DW["sha256"]}</code></p>'
     else:
-        dl = '<a class="btn" aria-disabled="true" data-goal="download_click">Скачивание откроется скоро</a><p class="sub" style="margin:0;font-size:14px">Будет установщик для Steam (сам найдёт игру) и пак отдельно, 1,3 ГБ: GitHub, Nexus Mods, Яндекс Диск. Чтобы не пропустить — <a href="https://t.me/vranen">Telegram</a>.</p>'
+        dl = '<a class="btn" aria-disabled="true" data-goal="download_click">Скачивание откроется скоро</a><p class="sub" style="margin:0;font-size:14px">Архив с озвучкой и русификатором: GitHub, Nexus Mods, Яндекс Диск. Чтобы не пропустить — <a href="https://t.me/vranen">Telegram</a>.</p>'
     return when, video, dl
 
 def donate_btns():
@@ -236,8 +236,8 @@ page('/','Vranen — бесплатная русская озвучка и ру�
 FAQ=[('Это бесплатно?','Да, полностью. Донаты только окупают расходы на видеокарты и перевод.'),
 ('Что озвучено?','Вся игра: сюжет, побочные квесты, диалоги и массовка, около 35 тыс. реплик и 36 часов речи. 35 реплик пока остаются на английском, их доозвучим в обновлении.'),
 ('Это живые актёры?','Нет. Голоса синтетические, сделаны нейросетью. Это пилотная версия: многие голоса мы ещё переработаем, ошибки исправим в обновлениях.'),
-('Как установить русскую озвучку?','Скачайте установщик, он сам найдёт игру в Steam. Вручную: положите файл DW_RusVoice_P.pak в папку Content\\Paks\\~mods внутри папки игры.'),
-('Как удалить?','Удалите файл DW_RusVoice_P.pak из папки Content\\Paks\\~mods.'),
+('Как установить русскую озвучку?','Скачайте архив, распакуйте и скопируйте содержимое в папку игры с объединением папок: паки окажутся в Content\\Paks\\~mods. Подробности — в файле ПРОЧТИ в архиве.'),
+('Как удалить?','Удалите наши паки из папки Content\\Paks\\~mods внутри папки игры — их список есть в файле ПРОЧТИ.'),
 ('Нашёл ошибку — куда писать?','В Telegram t.me/vranen: что не так (ударение, не тот голос, обрезанная фраза) и примерное место в игре. Исправим в следующем патче.')]
 ld_dw=[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Русская озвучка The Blood of Dawnwalker","alternateName":["Русификатор The Blood of Dawnwalker","The Blood of Dawnwalker Russian voiceover"],"applicationCategory":"GameApplication","applicationSubCategory":"Мод: русская озвучка и русификатор","operatingSystem":"Windows","inLanguage":"ru","softwareVersion":"0.9.0","url":D+"/dawnwalker/","author":{"@type":"Organization","name":"Vranen","url":D+"/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Полная русская нейроозвучка The Blood of Dawnwalker: 35 тыс. реплик, у каждого персонажа свой голос, русские субтитры."},
  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]},
@@ -266,10 +266,10 @@ dw=f'''<div class="w mut" style="padding-top:24px;font-size:14px"><a class="mut"
 </div></div>
 <div class="grid" style="gap:32px">
 <div><h3>Как установить</h3><ol class="steps">
-<li><span class="k">1</span><span>Скачайте установщик и запустите его.</span></li>
-<li><span class="k">2</span><span>Он найдёт игру в Steam и положит озвучку куда нужно.</span></li>
+<li><span class="k">1</span><span>Скачайте архив и распакуйте его.</span></li>
+<li><span class="k">2</span><span>Скопируйте содержимое в папку игры и согласитесь объединить папки. Паки окажутся в <code>Content\\Paks\\~mods</code>.</span></li>
 <li><span class="k">3</span><span>Запустите игру — русский включится сам.</span></li></ol>
-<p class="mut" style="margin:18px 0 0;font-size:14px">Вручную: файл <code>DW_RusVoice_P.pak</code> в папку <code>Content\\Paks\\~mods</code> (создайте, если нет).</p></div>
+<p class="mut" style="margin:18px 0 0;font-size:14px">Папку игры в Steam можно открыть так: ПКМ по игре → «Управление» → «Просмотреть локальные файлы». Подробности — в файле ПРОЧТИ в архиве.</p></div>
 <div><h3>Что нового</h3><div style="border-left:2px solid #E3A33B;padding-left:16px"><p style="margin:0;font-weight:600">0.9.0 · {DW_WHEN}</p><p class="sub" style="margin:4px 0 0">Пилотная версия: вся игра, 35 тыс. реплик, русские субтитры. Многие голоса переработаем в следующих обновлениях.</p></div>
 <p style="margin:16px 0 0"><a href="/news/">Вся история версий</a></p></div>
 </div>
@@ -277,7 +277,7 @@ dw=f'''<div class="w mut" style="padding-top:24px;font-size:14px"><a class="mut"
 </div></div>
 <p class="mut" style="font-size:14px;margin:20px 0 0">The Blood of Dawnwalker — ролевая игра от Rebel Wolves. Официальной русской локализации нет; это любительская озвучка, не связанная с разработчиками.</p>
 </section>'''
-page('/dawnwalker/','Русская озвучка The Blood of Dawnwalker — русификатор, скачать бесплатно | Vranen','Полная русская озвучка и русификатор The Blood of Dawnwalker: вся игра, 35 тыс. реплик, у каждого персонажа свой голос, русские субтитры. Бесплатно, установщик для Steam.',dw,active='Игры',ld=ld_dw,og_title='Русская озвучка The Blood of Dawnwalker — бесплатно')
+page('/dawnwalker/','Русская озвучка The Blood of Dawnwalker — русификатор, скачать бесплатно | Vranen','Полная русская озвучка и русификатор The Blood of Dawnwalker: вся игра, 35 тыс. реплик, у каждого персонажа свой голос, русские субтитры. Бесплатно.',dw,active='Игры',ld=ld_dw,og_title='Русская озвучка The Blood of Dawnwalker — бесплатно')
 
 # ---- News
 nw=f'''<section class="w" style="max-width:880px;padding-top:64px;padding-bottom:56px">
