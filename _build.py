@@ -109,7 +109,7 @@ def page(path, title, desc, body, active='', ld=None, og_title=None):
 def dw_blocks():
     when = DW['date'] or 'скоро'
     if DW['video']:
-        video = f'<div style="aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid #2A2C30"><iframe src="https://www.youtube-nocookie.com/embed/{DW["video"]}" title="Сравнение: оригинал и русская озвучка" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0"></iframe></div>'
+        video = f'<div style="aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid #2A2C30"><iframe src="https://www.youtube-nocookie.com/embed/{DW["video"]}" title="Русская озвучка The Blood of Dawnwalker" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0"></iframe></div>'
     else:
         video = '<div style="aspect-ratio:16/9;border-radius:12px;background:#0B0C0D;border:1px solid #2A2C30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px"><p style="margin:0;font-size:18px">Ролик со сравнением оригинала и русской озвучки скоро выйдет</p><a class="btn ghost" href="https://www.youtube.com/@vranen">YouTube-канал @vranen</a></div>'
     main = DW['installer'] or DW['github']
@@ -133,7 +133,7 @@ DW_WHEN, DW_VIDEO, DW_DL = dw_blocks()
 def news(tag, date, title, text, href):
     return f'<article class="n"><div class="d"><b>{tag}</b>{date}</div><div class="x"><h3><a href="{href}" style="text-decoration:none">{title}</a></h3><p class="sub" style="margin:6px 0 0">{text}</p></div></article>\n'
 NEWS = [
- ('Релиз · Dawnwalker',DW_WHEN,'Русская озвучка The Blood of Dawnwalker 1.0','Вся игра, 32 тыс. реплик, у каждого персонажа свой голос, плюс русские субтитры. Ссылки на скачивание появятся на странице игры.','/dawnwalker/'),
+ ('Релиз · Dawnwalker',DW_WHEN,'Русская озвучка The Blood of Dawnwalker 1.0','Вся игра, 35 тыс. реплик, у каждого персонажа свой голос, плюс русские субтитры. Ссылки на скачивание появятся на странице игры.','/dawnwalker/'),
  ('Сайт','14 декабря 2026','Запустили vranen.com','Здесь будут все наши озвучки, патчи, сборы на новые игры и ежемесячные отчёты о расходах.','/news/'),
 ]
 def yt(vid, title):
@@ -185,7 +185,7 @@ home=f'''<section class="w hero" style="padding-top:72px;padding-bottom:48px">
 <div class="grid">
 <a class="card" href="/dawnwalker/" style="text-decoration:none;display:flex;flex-direction:column">
 <div class="cover" style="min-height:150px"><span class="chip" style="align-self:flex-start;border-color:#E3A33B;color:#E3A33B">Озвучка 1.0</span><b>The Blood of Dawnwalker</b></div>
-<div style="padding:24px"><p class="sub" style="margin:0">Русская озвучка и русификатор: вся игра, 32 тыс. реплик, массовка, субтитры.</p><p style="margin:14px 0 0;font-weight:600">Подробнее и скачать →</p></div>
+<div style="padding:24px"><p class="sub" style="margin:0">Русская озвучка и русификатор: вся игра, 35 тыс. реплик, массовка, субтитры.</p><p style="margin:14px 0 0;font-weight:600">Подробнее и скачать →</p></div>
 </a></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin:48px 0 18px">
 <h3 style="font-family:Inter,sans-serif;font-weight:600;font-size:18px;color:#B8B2A9;margin:0">Сбор открыт</h3><a href="/support/#how" style="font-size:15px">Как работают сборы</a></div>
@@ -202,12 +202,12 @@ page('/','Vranen — бесплатная русская озвучка и ру�
 
 # ---- Dawnwalker
 FAQ=[('Это бесплатно?','Да, полностью. Донаты только окупают расходы на видеокарты и перевод.'),
-('Что озвучено?','Вся игра: сюжет, побочные квесты, диалоги и массовка, около 32 тыс. реплик и 36 часов речи. 35 реплик пока остаются на английском, их доозвучим в обновлении.'),
+('Что озвучено?','Вся игра: сюжет, побочные квесты, диалоги и массовка, около 35 тыс. реплик и 36 часов речи. 35 реплик пока остаются на английском, их доозвучим в обновлении.'),
 ('Это живые актёры?','Нет. Голоса синтетические, сделаны нейросетью. Задача — чтобы это звучало как нормальный дубляж, а не как робот-диктор.'),
 ('Как установить русскую озвучку?','Скачайте установщик, он сам найдёт игру в Steam. Вручную: положите файл DW_RusVoice_P.pak в папку Content\\Paks\\~mods внутри папки игры.'),
 ('Как удалить?','Удалите файл DW_RusVoice_P.pak из папки Content\\Paks\\~mods.'),
 ('Нашёл ошибку — куда писать?','В Telegram t.me/vranen: что не так (ударение, не тот голос, обрезанная фраза) и примерное место в игре. Исправим в следующем патче.')]
-ld_dw=[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Русская озвучка The Blood of Dawnwalker","alternateName":["Русификатор The Blood of Dawnwalker","The Blood of Dawnwalker Russian voiceover"],"applicationCategory":"GameApplication","applicationSubCategory":"Мод: русская озвучка и русификатор","operatingSystem":"Windows","inLanguage":"ru","softwareVersion":"1.0","url":D+"/dawnwalker/","author":{"@type":"Organization","name":"Vranen","url":D+"/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Полная русская нейроозвучка The Blood of Dawnwalker: 32 тыс. реплик, у каждого персонажа свой голос, русские субтитры."},
+ld_dw=[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Русская озвучка The Blood of Dawnwalker","alternateName":["Русификатор The Blood of Dawnwalker","The Blood of Dawnwalker Russian voiceover"],"applicationCategory":"GameApplication","applicationSubCategory":"Мод: русская озвучка и русификатор","operatingSystem":"Windows","inLanguage":"ru","softwareVersion":"1.0","url":D+"/dawnwalker/","author":{"@type":"Organization","name":"Vranen","url":D+"/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Полная русская нейроозвучка The Blood of Dawnwalker: 35 тыс. реплик, у каждого персонажа свой голос, русские субтитры."},
  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]},
  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vranen","item":D+"/"},{"@type":"ListItem","position":2,"name":"The Blood of Dawnwalker","item":D+"/dawnwalker/"}]}]
 faq=''.join(f'<details><summary>{q}</summary><p class="sub" style="margin:10px 0 0">{a}</p></details>' for q,a in FAQ)
@@ -216,16 +216,18 @@ dw=f'''<div class="w mut" style="padding-top:24px;font-size:14px"><a class="mut"
 <div class="card"><div class="pad" style="padding:40px;display:flex;flex-direction:column;gap:40px">
 <div style="display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between">
 <div><h1 class="u" style="margin:0;font-size:36px;line-height:1.15">Русская озвучка The Blood of Dawnwalker</h1>
-<p class="sub" style="margin:12px 0 0;max-width:720px">Бесплатный русификатор звука и текста: полная русская нейроозвучка всей игры и русские субтитры. Версия 1.0.</p></div>
-<div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip">32 тыс. реплик</span><span class="chip">36 часов речи</span><span class="chip">Steam</span><span class="chip">Бесплатно</span></div>
+<p class="sub" style="margin:12px 0 0;max-width:720px">Бесплатный русификатор звука и текста: полная русская нейроозвучка всей игры и русские субтитры. Версия 1.0.</p>
+<p class="sub" style="margin:8px 0 0;max-width:720px"><b style="color:#E3A33B">Это пилот.</b> Dawnwalker — первая игра, на которой мы обкатываем нейроозвучку. Что-то может звучать неидеально — ошибки исправим в патчах. Дальше будет только лучше.</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip">Пилот</span><span class="chip">35 тыс. реплик</span><span class="chip">36 часов речи</span><span class="chip">Steam</span><span class="chip">Бесплатно</span></div>
 </div>
-<div><h2 style="font-size:22px;font-weight:500;margin:0 0 16px">Было / стало</h2>
+<figure style="margin:0"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751260/a7062f3b59d491c2678e3fd7ce2672858e480641/header.jpg" alt="The Blood of Dawnwalker — обложка игры" width="920" height="430" loading="eager" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:460/215;object-fit:cover;border-radius:12px;border:1px solid #2A2C30"><figcaption class="mut" style="margin-top:8px;font-size:13px">Арт: Rebel Wolves / Bandai Namco, <a class="mut" href="https://store.steampowered.com/app/3751260/">страница игры в Steam</a></figcaption></figure>
+<div><h2 style="font-size:22px;font-weight:500;margin:0 0 16px">Как это звучит</h2>
 {DW_VIDEO}</div>
 <div class="grid" style="gap:32px">
 <div><h3>Что озвучено</h3><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
 <li>Сюжет, побочные квесты и все диалоги</li><li>Массовка на улицах и в тавернах</li>
 <li>У каждого персонажа свой голос, главные герои звучат одинаково всю игру</li><li>Русские субтитры и интерфейс</li></ul>
-<p class="mut" style="margin:16px 0 0;font-size:14px">35 реплик из 32 тыс. пока на английском — доозвучим в обновлении.</p></div>
+<p class="mut" style="margin:16px 0 0;font-size:14px">Пока на английском остаются 35 реплик — доозвучим в обновлении.</p></div>
 <div id="download" style="background:#1E2024;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:14px">
 <h3 style="margin:0">Скачать русскую озвучку</h3>
 {DW_DL}
@@ -237,14 +239,14 @@ dw=f'''<div class="w mut" style="padding-top:24px;font-size:14px"><a class="mut"
 <li><span class="k">2</span><span>Он найдёт игру в Steam и положит озвучку куда нужно.</span></li>
 <li><span class="k">3</span><span>Запустите игру — русский включится сам.</span></li></ol>
 <p class="mut" style="margin:18px 0 0;font-size:14px">Вручную: файл <code>DW_RusVoice_P.pak</code> в папку <code>Content\\Paks\\~mods</code> (создайте, если нет).</p></div>
-<div><h3>Что нового</h3><div style="border-left:2px solid #E3A33B;padding-left:16px"><p style="margin:0;font-weight:600">1.0 · {DW_WHEN}</p><p class="sub" style="margin:4px 0 0">Первый релиз: вся игра, 32 тыс. реплик, русские субтитры.</p></div>
+<div><h3>Что нового</h3><div style="border-left:2px solid #E3A33B;padding-left:16px"><p style="margin:0;font-weight:600">1.0 · {DW_WHEN}</p><p class="sub" style="margin:4px 0 0">Пилотный релиз: вся игра, 35 тыс. реплик, русские субтитры.</p></div>
 <p style="margin:16px 0 0"><a href="/news/">Вся история версий</a></p></div>
 </div>
 <div><h2 style="font-size:22px;font-weight:500;margin:0 0 4px">Вопросы</h2>{faq}</div>
 </div></div>
 <p class="mut" style="font-size:14px;margin:20px 0 0">The Blood of Dawnwalker — ролевая игра от Rebel Wolves. Официальной русской локализации нет; это любительская озвучка, не связанная с разработчиками.</p>
 </section>'''
-page('/dawnwalker/','Русская озвучка The Blood of Dawnwalker — русификатор, скачать бесплатно | Vranen','Полная русская озвучка и русификатор The Blood of Dawnwalker: вся игра, 32 тыс. реплик, у каждого персонажа свой голос, русские субтитры. Бесплатно, установщик для Steam.',dw,active='Игры',ld=ld_dw,og_title='Русская озвучка The Blood of Dawnwalker — бесплатно')
+page('/dawnwalker/','Русская озвучка The Blood of Dawnwalker — русификатор, скачать бесплатно | Vranen','Полная русская озвучка и русификатор The Blood of Dawnwalker: вся игра, 35 тыс. реплик, у каждого персонажа свой голос, русские субтитры. Бесплатно, установщик для Steam.',dw,active='Игры',ld=ld_dw,og_title='Русская озвучка The Blood of Dawnwalker — бесплатно')
 
 # ---- News
 nw=f'''<section class="w" style="max-width:880px;padding-top:64px;padding-bottom:56px">
