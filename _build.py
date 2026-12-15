@@ -64,7 +64,7 @@ details{border-top:1px solid #2A2C30;padding:16px 0}summary{cursor:pointer;font-
 footer{border-top:1px solid #2A2C30;margin-top:24px}
 .ft{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;padding-top:28px;padding-bottom:28px;color:#8C877F;font-size:14px}
 .qrs{flex-basis:100%;display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}.qr{margin:0;padding:16px;background:#1B1C1F;border:1px solid #2A2C30;border-radius:14px;text-align:center;font-size:14px;line-height:1.4}.qr img{display:block;width:180px;height:180px;background:#fff;border-radius:8px;padding:8px;margin:0 auto 10px}.pcards{flex-basis:100%;display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}.pcard{flex:1 1 240px;display:flex;flex-direction:column;gap:8px;padding:16px;background:#1B1C1F;border:1px solid #2A2C30;border-radius:14px}.pcard .num{font-size:18px;white-space:nowrap;letter-spacing:.04em;font-variant-numeric:tabular-nums}.pcard .cp{cursor:pointer;font:inherit}.pk{display:flex;flex-direction:column;gap:10px;padding:16px 0;border-top:1px solid #2A2C30}.pk:first-of-type{border-top:0;padding-top:4px}@media(max-width:640px){.qr.hl{display:none}.w{padding-left:16px;padding-right:16px}h1.u{font-size:28px!important}.hero h1{font-size:34px!important}h2{font-size:24px}.pad{padding:20px!important;gap:28px!important}#download{padding:20px!important}.btn{width:100%}nav{gap:2px 16px;font-size:14px}article.n .d{flex-basis:100%}.t th,.t td{padding:11px 12px;font-size:14px}.logo{font-size:18px}}'''
-LOGO = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#EDE8E1" stroke-width="2" stroke-linejoin="round"><path d="M4 22 L14 10 L22 12 L30 6 L26 16 L30 20 L20 22 L14 28 Z"/><circle cx="23" cy="11" r="1.4" fill="#E3A33B" stroke="none"/></svg>'
+LOGO = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#EDE8E1" stroke-width="2" stroke-linejoin="round"><path d="M4 22 L14 10 L22 12 L30 6 L26 16 L30 20 L20 22 L14 28 Z"/><circle cx="19.6" cy="13.6" r="1.4" fill="#E3A33B" stroke="none"/></svg>'
 
 
 def analytics():
@@ -373,7 +373,7 @@ page('/404-tmp/','Страница не найдена — Vranen','Страни
 (OUT/'404.html').write_text((OUT/'404-tmp/index.html').read_text().replace('<link rel="canonical" href="https://vranen.com/404-tmp/">','<meta name="robots" content="noindex">'))
 import shutil; shutil.rmtree(OUT/'404-tmp')
 (OUT/'style.css').write_text(CSS)
-(OUT/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34"><rect width="34" height="34" rx="7" fill="#111214"/><path d="M4 22 L14 10 L22 12 L30 6 L26 16 L30 20 L20 22 L14 28 Z" fill="none" stroke="#EDE8E1" stroke-width="2" stroke-linejoin="round"/><circle cx="23" cy="11" r="1.6" fill="#E3A33B"/></svg>')
+(OUT/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34"><rect width="34" height="34" rx="7" fill="#111214"/><path d="M4 22 L14 10 L22 12 L30 6 L26 16 L30 20 L20 22 L14 28 Z" fill="none" stroke="#EDE8E1" stroke-width="2" stroke-linejoin="round"/><circle cx="19.6" cy="13.6" r="1.6" fill="#E3A33B"/></svg>')
 (OUT/'CNAME').write_text('vranen.com')
 (OUT/'.nojekyll').write_text('')
 (OUT/'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {D}/sitemap.xml\n')
