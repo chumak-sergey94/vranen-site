@@ -1,3 +1,4 @@
+import re
 import pathlib, json, datetime
 OUT = pathlib.Path(__file__).resolve().parent; ACC = '#E3A33B'
 D = 'https://vranen.com'
@@ -119,6 +120,8 @@ def page(path, title, desc, body, active='', ld=None, og_title=None):
 </html>
 '''
     f = OUT / (path.strip('/') + '/index.html' if path != '/' else 'index.html')
+    # внешние ссылки — в новой вкладке (Сергей 15.12)
+    html = re.sub(r'<a ((?:(?!target=)[^>])*?)href="(https?://(?!vranen\.com)[^"]+)"((?:(?!target=)[^>])*)>', r'<a \1href="\2"\3 target="_blank" rel="noopener">', html)
     f.parent.mkdir(parents=True, exist_ok=True); f.write_text(html)
 
 
