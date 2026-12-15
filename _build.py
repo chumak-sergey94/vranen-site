@@ -13,6 +13,7 @@ KASPI_URL = ''       # ссылка Kaspi Pay / QR (не номер телефо
 SBP_URL = ''         # ссылка/QR СБП банка для России (не номер телефона); пусто — кнопка скрыта
 KASPI_QR = ''        # путь к картинке QR Kaspi, напр. /img/kaspi-qr.png (на компьютере показывается для сканирования)
 SBP_QR = ''          # путь к картинке QR СБП, напр. /img/sbp-qr.png
+DIRECT_DONATE = False # Kaspi/СБП напрямую. Решение Сергея 15.12: всё через Boosty, прямые способы выключены
 DW = dict(date='', installer='', github='', nexus='', yandex='', video='uRBn905etH0', sha256='', size='1,3 ГБ')  # video — id ролика YouTube
 FORM_URL = 'https://forms.yandex.ru/u/6b1fa9ab902902f5fb760377'   # ссылка на Яндекс Форму «Какую игру озвучить»
 
@@ -139,6 +140,8 @@ def donate_btns():
         return f'<figure class="{cls}" data-goal="{goal}"><img src="{img}" alt="QR-код {title}" width="180" height="180" loading="lazy"><figcaption>{title}<br><span class="mut">отсканируйте камерой телефона</span></figcaption></figure>'
     q = qr(KASPI_QR, 'Kaspi (Казахстан)', KASPI_URL, 'donate_kaspi') + qr(SBP_QR, 'СБП (Россия)', SBP_URL, 'donate_sbp')
     qs = f'<div class="qrs">{q}</div>' if q else ''
+    if not DIRECT_DONATE:
+        return b + '<p class="sub" style="flex-basis:100%;margin:4px 0 0;font-size:14px">Все донаты принимаем через Boosty, оплата банковской картой.</p>'
     return b + k + s + hint + qs
 DW_WHEN, DW_VIDEO, DW_DL = dw_blocks()
 
