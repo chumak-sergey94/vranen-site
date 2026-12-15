@@ -18,7 +18,7 @@ SBP_QR = ''          # путь к картинке QR СБП, напр. /img/sb
 DIRECT_DONATE = True  # прямые переводы на карту (Сергей 15.12: Boosty + карты)
 KASPI_CARD = '4400 4303 6288 5573'      # номер карты Kaspi — пусто: блок скрыт
 RUB_CARD = ''        # номер рублёвой карты (Россия) — пусто: блок скрыт
-TBANK_URL = 'https://www.tbank-online.com/rm/r_CgcWwyFBjo.TJCuuQPAbC/X8Iai30948'  # ссылка из QR Т-Банка (Россия)
+TBANK_URL = ''  # публичная ссылка на сбор Т-Банка; прежняя rm/… требовала входа в Т-Банк — скрыта 15.12
 TBANK_QR = '/img/tbank-qr.png'
 SBP_PHONE = '+7 930 671-96-00'  # телефон для СБП, банк получателя — Райффайзенбанк; пусто — строка скрыта
 DW_SUBS_VER = '1.0.0'   # версия русификатора
@@ -168,21 +168,21 @@ def donate_btns():
                 + (f'<span class="mut" style="font-size:13px">{note}</span>' if note else '') +
                 f'<button type="button" class="btn ghost cp" data-copy="{d}" data-goal="{goal}">Скопировать номер</button></div>')
     cards = card(KASPI_CARD, 'Карта Kaspi (Казахстан)', 'donate_kaspi', 'Перевод на карту Kaspi (для Казахстана; из других банков — по номеру карты)') + card(RUB_CARD, 'Рублёвая карта (Россия)', 'donate_sbp')
-    if TBANK_URL:
+    if TBANK_URL or SBP_PHONE:
         ph = ''
         if SBP_PHONE:
             dp = ''.join(ch for ch in SBP_PHONE if ch.isdigit() or ch == '+')
-            ph = (f'<span class="mut" style="font-size:13px;margin-top:8px">СБП по номеру телефона — выберите Райффайзенбанк</span><b class="num">{SBP_PHONE}</b>'
+            ph = (f'<span class="mut" style="font-size:13px;">СБП по номеру телефона — выберите Райффайзенбанк</span><b class="num">{SBP_PHONE}</b>'
                   f'<button type="button" class="btn ghost cp" data-copy="{dp}" data-goal="donate_sbp">Скопировать номер</button>')
-        qr = f'<img src="{TBANK_QR}" alt="QR-код для перевода через Т-Банк" width="200" height="200" style="width:200px;height:200px;border-radius:10px;background:#fff;align-self:center">' if TBANK_QR else ''
+        qr = '' if not TBANK_URL else f'<img src="{TBANK_QR}" alt="QR-код для перевода через Т-Банк" width="200" height="200" style="width:200px;height:200px;border-radius:10px;background:#fff;align-self:center">' if TBANK_QR else ''
         cards += (f'<div class="pcard"><span class="mut" style="font-size:13px">Россия</span>{qr}'
-                  f'<span class="mut" style="font-size:13px">Перевод с карты любого российского банка</span>'
-                  f'<a class="btn" href="{TBANK_URL}" data-goal="donate_sbp">Перевести (Т-Банк)</a>{ph}</div>')
+                  + (f'<span class="mut" style="font-size:13px">Перевод с карты любого российского банка</span><a class="btn" href="{TBANK_URL}" data-goal="donate_sbp">Перевести (Т-Банк)</a>' if TBANK_URL else '')
+                  + f'{ph}</div>')
     if not cards:
         return b or soon
     parts = []
     if KASPI_CARD: parts.append('Казахстан — карта Kaspi')
-    ru = [x for x in (['Т-Банк / СБП'] if TBANK_URL else []) + (['рублёвая карта'] if RUB_CARD else []) + (['Boosty'] if BOOSTY_ON else [])]
+    ru = [x for x in (['СБП'] if (TBANK_URL or SBP_PHONE) else []) + (['рублёвая карта'] if RUB_CARD else []) + (['Boosty'] if BOOSTY_ON else [])]
     if ru: parts.append('Россия — ' + ' или '.join(ru))
     if BOOSTY_ON: parts.append('Другие страны — Boosty')
     hint = ('<p class="sub" style="flex-basis:100%;margin:4px 0 0;font-size:14px">' + ' · '.join(parts) + '</p>') if len(parts) > 1 else ''
