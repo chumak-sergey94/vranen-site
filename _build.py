@@ -21,11 +21,11 @@ DW_SUBS_VER = '1.0.0'   # версия русификатора
 DW_VOICE_VER = '0.9.0'  # версия озвучки (пилот)
 DW_GAME_VER = '1.2'     # версия игры, на которой проверено
 DW_GAME_BUILD = '271441'  # сборка Steam
-DW = dict(date='', installer='', video='uRBn905etH0')  # video — id ролика YouTube
+DW = dict(date='15 декабря 2026', installer='', video='uRBn905etH0')  # video — id ролика YouTube
 # Два варианта скачивания (Сергей 15.12): только русификатор и полный комплект. Пустые ссылки — кнопка «скоро».
 DW_PACKS = [
-    dict(key='subs', title=f'Русификатор {DW_SUBS_VER}', file='DW_RusText_1.0.0.zip', note='Только перевод всего текста, английская озвучка остаётся.', github='', nexus='', yandex='', sha256='67039001369afa19718ecb001471785f34938cd15a414c5dc3232aa55227aa9f', size='8 МБ'),
-    dict(key='full', title=f'Русификатор {DW_SUBS_VER} + озвучка {DW_VOICE_VER}, пилот', file='DW_RusText_1.0.0_RusVoice_0.9.0.zip', note='Полный комплект: перевод и русская озвучка всей игры.', github='', nexus='', yandex='', sha256='b5128b6ffecf79aa6b25c055a112e97c550e89e0cff11a7d8f29e8c6a1c12c31', size='1,3 ГБ', yandex_parts=2),
+    dict(key='subs', title=f'Русификатор {DW_SUBS_VER}', file='DW_RusText_1.0.0.zip', note='Только перевод всего текста, английская озвучка остаётся.', github='', nexus='', yandex='https://disk.yandex.ru/d/2uq2KRw9HsKoLQ', sha256='67039001369afa19718ecb001471785f34938cd15a414c5dc3232aa55227aa9f', size='8 МБ'),
+    dict(key='full', title=f'Русификатор {DW_SUBS_VER} + озвучка {DW_VOICE_VER}, пилот', file='DW_RusText_1.0.0_RusVoice_0.9.0.zip', note='Полный комплект: перевод и русская озвучка всей игры.', github='', nexus='', yandex='https://disk.yandex.ru/d/2uq2KRw9HsKoLQ', sha256='b5128b6ffecf79aa6b25c055a112e97c550e89e0cff11a7d8f29e8c6a1c12c31', size='1,3 ГБ', yandex_parts=2),
 ]
 FORM_URL = 'https://forms.yandex.ru/u/6b1fa9ab902902f5fb760377'   # ссылка на Яндекс Форму «Какую игру озвучить»
 
@@ -138,7 +138,7 @@ def dw_blocks():
             if len(links) > 1:
                 h += '<div style="display:flex;flex-wrap:wrap;gap:8px">' + ''.join(f'<a class="btn ghost" href="{u}" data-goal="download_click" style="min-height:40px;padding:0 14px;font-size:14px">{n}</a>' for n,u in links[1:]) + '</div>'
             if yp and pk['yandex']: h += f'<p class="mut" style="margin:0;font-size:13px">На Яндекс Диске архив разбит на {yp} части: скачайте обе и распакуйте в одну папку.</p>'
-            if pk['sha256']: h += f'<p class="mut" style="margin:0;font-size:12px;word-break:break-all">SHA-256: <code>{pk["sha256"]}</code></p>'
+            if pk['sha256'] and not (yp and not pk['github']): h += f'<p class="mut" style="margin:0;font-size:12px;word-break:break-all">SHA-256: <code>{pk["sha256"]}</code></p>'
         else:
             h += '<a class="btn" aria-disabled="true" data-goal="download_click">Скоро</a>'
         return h + '</div>'
@@ -178,7 +178,7 @@ DW_WHEN, DW_VIDEO, DW_DL = dw_blocks()
 def news(tag, date, title, text, href):
     return f'<article class="n"><div class="d"><b>{tag}</b>{date}</div><div class="x"><h3><a href="{href}" style="text-decoration:none">{title}</a></h3><p class="sub" style="margin:6px 0 0">{text}</p></div></article>\n'
 NEWS = [
- ('Релиз · Dawnwalker',DW_WHEN,f'Русификатор The Blood of Dawnwalker {DW_SUBS_VER} и озвучка {DW_VOICE_VER} (пилот)','Свой перевод всего текста игры и озвучка всей игры, 35 тыс. реплик, у каждого персонажа свой голос. Русификатор можно скачать отдельно. Многие голоса ещё переработаем в следующих обновлениях. Ссылки на скачивание появятся на странице игры.','/dawnwalker/'),
+ ('Релиз · Dawnwalker',DW_WHEN,f'Русификатор The Blood of Dawnwalker {DW_SUBS_VER} и озвучка {DW_VOICE_VER} (пилот)','Свой перевод всего текста игры и озвучка всей игры, 35 тыс. реплик, у каждого персонажа свой голос. Русификатор можно скачать отдельно. Многие голоса ещё переработаем в следующих обновлениях. Скачать можно на странице игры.','/dawnwalker/'),
  ('Сайт','14 декабря 2026','Запустили vranen.com','Здесь будут все наши озвучки, патчи, сборы на новые игры и ежемесячные отчёты о расходах.','/news/'),
 ]
 def yt(vid, title):
