@@ -64,7 +64,7 @@ code{color:#EDE8E1;background:#1E2024;padding:1px 6px;border-radius:4px}
 details{border-top:1px solid #2A2C30;padding:16px 0}summary{cursor:pointer;font-weight:600}
 footer{border-top:1px solid #2A2C30;margin-top:24px}
 .ft{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;padding-top:28px;padding-bottom:28px;color:#8C877F;font-size:14px}
-.qrs{flex-basis:100%;display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}.qr{margin:0;padding:16px;background:#1B1C1F;border:1px solid #2A2C30;border-radius:14px;text-align:center;font-size:14px;line-height:1.4}.qr img{display:block;width:180px;height:180px;background:#fff;border-radius:8px;padding:8px;margin:0 auto 10px}.pcards{flex-basis:100%;display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}.pcard{flex:1 1 240px;display:flex;flex-direction:column;gap:8px;padding:16px;background:#1B1C1F;border:1px solid #2A2C30;border-radius:14px}.pcard .num{font-size:18px;white-space:nowrap;letter-spacing:.04em;font-variant-numeric:tabular-nums}.pcard .cp{cursor:pointer;font:inherit}.pk{display:flex;flex-direction:column;gap:10px;padding:16px 0;border-top:1px solid #2A2C30}.pk:first-of-type{border-top:0;padding-top:4px}@media(max-width:640px){.qr.hl{display:none}.w{padding-left:16px;padding-right:16px}h1.u{font-size:28px!important}.hero h1{font-size:34px!important}h2{font-size:24px}.pad{padding:20px!important;gap:28px!important}#download{padding:20px!important}.btn{width:100%}nav{gap:2px 16px;font-size:14px}article.n .d{flex-basis:100%}.t th,.t td{padding:11px 12px;font-size:14px}.logo{font-size:18px}}'''
+.qrs{flex-basis:100%;display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}.qr{margin:0;padding:16px;background:#1B1C1F;border:1px solid #2A2C30;border-radius:14px;text-align:center;font-size:14px;line-height:1.4}.qr img{display:block;width:180px;height:180px;background:#fff;border-radius:8px;padding:8px;margin:0 auto 10px}.pcards{flex-basis:100%;display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}.pcard{flex:1 1 240px;display:flex;flex-direction:column;gap:8px;padding:16px;background:#1B1C1F;border:1px solid #2A2C30;border-radius:14px}.pcard .num{font-size:18px;white-space:nowrap;letter-spacing:.04em;font-variant-numeric:tabular-nums}.pcard .cp{cursor:pointer;font:inherit}.pk{display:flex;flex-direction:column;gap:10px;padding:16px 0;border-top:1px solid #2A2C30}.pk:first-of-type{border-top:0;padding-top:4px}.dd{position:relative}.dd summary{list-style:none;cursor:pointer;width:100%}.dd summary::-webkit-details-marker{display:none}.ddm{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:5;background:#1B1C1F;border:1px solid #2A2C30;border-radius:12px;padding:6px;display:flex;flex-direction:column;box-shadow:0 12px 30px rgba(0,0,0,.45)}.ddm a{padding:12px 14px;border-radius:8px;text-decoration:none;color:#EDE8E1}.ddm a:hover{background:#26282C;color:#E3A33B}@media(max-width:640px){.qr.hl{display:none}.w{padding-left:16px;padding-right:16px}h1.u{font-size:28px!important}.hero h1{font-size:34px!important}h2{font-size:24px}.pad{padding:20px!important;gap:28px!important}#download{padding:20px!important}.btn{width:100%}nav{gap:2px 16px;font-size:14px}article.n .d{flex-basis:100%}.t th,.t td{padding:11px 12px;font-size:14px}.logo{font-size:18px}}'''
 LOGO = '<img src="/logo.svg" width="48" height="48" alt="" aria-hidden="true" style="display:block">'
 
 
@@ -137,15 +137,15 @@ def dw_blocks():
         size = f' · {pk["size"]}' if pk['size'] else ''
         h = f'<div class="pk"><p style="margin:0;font-weight:600">{pk["title"]}{size}</p><p class="sub" style="margin:0;font-size:14px">{pk["note"]}</p>'
         if links:
-            h += f'<a class="btn" href="{links[0][1]}" data-goal="download_click">Скачать</a>'
-            if len(links) > 1:
-                h += '<div style="display:flex;flex-wrap:wrap;gap:8px">' + ''.join(f'<a class="btn ghost" href="{u}" data-goal="download_click" style="min-height:40px;padding:0 14px;font-size:14px">{n}</a>' for n,u in links[1:]) + '</div>'
+            items = ''.join(f'<a href="{u}" data-goal="download_click">Скачать с {n.replace("Яндекс Диск","Яндекс Диска")}</a>' for n,u in links)
+            h += f'<details class="dd"><summary class="btn">Скачать <span aria-hidden="true">▾</span></summary><div class="ddm">{items}</div></details>'
             if yp and pk['yandex']: h += f'<p class="mut" style="margin:0;font-size:13px">На Яндекс Диске архив разбит на {yp} части: скачайте обе и распакуйте в одну папку.</p>'
             if pk['sha256'] and not (yp and not pk['github']): h += f'<p class="mut" style="margin:0;font-size:12px;word-break:break-all">SHA-256: <code>{pk["sha256"]}</code></p>'
         else:
             h += '<a class="btn" aria-disabled="true" data-goal="download_click">Скоро</a>'
         return h + '</div>'
     dl = ''.join(pack(pk) for pk in DW_PACKS)
+    dl += "<script>document.addEventListener('click',function(e){document.querySelectorAll('details.dd[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})})</script>"
     dl += f'<p class="mut" style="margin:0;font-size:14px">Проверено на версии игры {DW_GAME_VER} (сборка {DW_GAME_BUILD}).</p>'
     if not any(pk['github'] or pk['nexus'] or pk['yandex'] for pk in DW_PACKS):
         dl += '<p class="sub" style="margin:0;font-size:14px">Будет на GitHub, Nexus Mods и Яндекс Диске. Чтобы не пропустить — <a href="https://t.me/vranen">Telegram</a>.</p>'
