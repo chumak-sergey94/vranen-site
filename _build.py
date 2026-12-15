@@ -184,7 +184,7 @@ home=f'''<section class="w hero" style="padding-top:72px;padding-bottom:48px">
 <h3 style="font-family:Inter,sans-serif;font-weight:600;font-size:18px;color:#B8B2A9;margin:28px 0 18px">Готово</h3>
 <div class="grid">
 <a class="card" href="/dawnwalker/" style="text-decoration:none;display:flex;flex-direction:column">
-<div class="cover" style="min-height:150px"><span class="chip" style="align-self:flex-start;border-color:#E3A33B;color:#E3A33B">Озвучка 1.0</span><b>The Blood of Dawnwalker</b></div>
+<div class="cover" style="min-height:220px;background:linear-gradient(180deg,rgba(17,18,20,.05) 0%,rgba(17,18,20,.55) 55%,rgba(30,32,36,.97) 100%),url(https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3751260/c96d68e6fdef6c58bc1b6f46dcdc4362227b6fa9/library_hero.jpg) center 30%/cover no-repeat #1E2024" role="img" aria-label="The Blood of Dawnwalker — арт игры"><span class="chip" style="align-self:flex-start;border-color:#E3A33B;color:#E3A33B;background:rgba(17,18,20,.6)">Озвучка 1.0</span><b>The Blood of Dawnwalker</b></div>
 <div style="padding:24px"><p class="sub" style="margin:0">Русская озвучка и русификатор: вся игра, 35 тыс. реплик, массовка, субтитры.</p><p style="margin:14px 0 0;font-weight:600">Подробнее и скачать →</p></div>
 </a></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin:48px 0 18px">
@@ -220,7 +220,6 @@ dw=f'''<div class="w mut" style="padding-top:24px;font-size:14px"><a class="mut"
 <p class="sub" style="margin:8px 0 0;max-width:720px"><b style="color:#E3A33B">Это пилот.</b> Dawnwalker — первая игра, на которой мы обкатываем нейроозвучку. Что-то может звучать неидеально — ошибки исправим в патчах. Дальше будет только лучше.</p></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip">Пилот</span><span class="chip">35 тыс. реплик</span><span class="chip">36 часов речи</span><span class="chip">Steam</span><span class="chip">Бесплатно</span></div>
 </div>
-<figure style="margin:0"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751260/a7062f3b59d491c2678e3fd7ce2672858e480641/header.jpg" alt="The Blood of Dawnwalker — обложка игры" width="920" height="430" loading="eager" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:460/215;object-fit:cover;border-radius:12px;border:1px solid #2A2C30"><figcaption class="mut" style="margin-top:8px;font-size:13px">Арт: Rebel Wolves / Bandai Namco, <a class="mut" href="https://store.steampowered.com/app/3751260/">страница игры в Steam</a></figcaption></figure>
 <div><h2 style="font-size:22px;font-weight:500;margin:0 0 16px">Как это звучит</h2>
 {DW_VIDEO}</div>
 <div class="grid" style="gap:32px">
