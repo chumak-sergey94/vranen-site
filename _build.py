@@ -9,6 +9,7 @@ GOOGLE_VERIFY = 'FE5a50-UygDUAdrkwAAmwgKLIOm9hfA_8cqHvdC63mw'
 
 # ---- Релизные ссылки (заполнить в день релиза — «скоро» на сайте сменится само)
 BOOSTY_URL = ''      # https://boosty.to/<блог>
+BOOSTY_ON = False    # Boosty ограничил аккаунт (15.12) — кнопка скрыта; True вернёт её
 KASPI_URL = ''       # ссылка Kaspi Pay / QR (не номер телефона)
 SBP_URL = ''         # ссылка/QR СБП банка для России (не номер телефона); пусто — кнопка скрыта
 KASPI_QR = ''        # путь к картинке QR Kaspi, напр. /img/kaspi-qr.png (на компьютере показывается для сканирования)
@@ -131,9 +132,10 @@ def dw_blocks():
     return when, video, dl
 
 def donate_btns():
-    b = f'<a class="btn" href="{BOOSTY_URL}" data-goal="donate_boosty">Boosty</a>' if BOOSTY_URL else '<a class="btn" aria-disabled="true" data-goal="donate_boosty">Boosty — скоро</a>'
+    soon = '<p class="sub" style="margin:0">Способы поддержки появятся вместе с релизом. Чтобы не пропустить — <a href="https://t.me/vranen">Telegram</a>.</p>'
+    b = '' if not BOOSTY_ON else f'<a class="btn" href="{BOOSTY_URL}" data-goal="donate_boosty">Boosty</a>' if BOOSTY_URL else '<a class="btn" aria-disabled="true" data-goal="donate_boosty">Boosty — скоро</a>'
     if not DIRECT_DONATE:
-        return b
+        return b or soon
     def card(num, title, goal):
         if not num: return ''
         d = ''.join(ch for ch in num if ch.isdigit())
@@ -143,11 +145,12 @@ def donate_btns():
                 f'<button type="button" class="btn ghost cp" data-copy="{d}" data-goal="{goal}">Скопировать номер</button></div>')
     cards = card(KASPI_CARD, 'Карта Kaspi (Казахстан)', 'donate_kaspi') + card(RUB_CARD, 'Рублёвая карта (Россия)', 'donate_sbp')
     if not cards:
-        return b
+        return b or soon
     parts = []
     if KASPI_CARD: parts.append('Казахстан — карта Kaspi')
-    parts.append('Россия — рублёвая карта или Boosty' if RUB_CARD else 'Россия — Boosty')
-    parts.append('Другие страны — Boosty')
+    ru = [x for x in (['рублёвая карта'] if RUB_CARD else []) + (['Boosty'] if BOOSTY_ON else [])]
+    if ru: parts.append('Россия — ' + ' или '.join(ru))
+    if BOOSTY_ON: parts.append('Другие страны — Boosty')
     hint = '<p class="sub" style="flex-basis:100%;margin:4px 0 0;font-size:14px">' + ' · '.join(parts) + '</p>'
     js = ("<script>document.querySelectorAll('.cp').forEach(function(x){x.addEventListener('click',function(){"
           "var t=x.textContent;(navigator.clipboard?navigator.clipboard.writeText(x.getAttribute('data-copy')):Promise.reject()).then(function(){x.textContent='Скопировано'},function(){x.textContent=x.getAttribute('data-copy')});"
