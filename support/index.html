@@ -40,12 +40,12 @@
 </div>
 <div><h2 style="font-size:24px;margin:0 0 16px">Открытые расходы в месяц</h2>
 <table class="t"><thead><tr><th scope="col">Статья</th><th scope="col" style="text-align:right">В месяц</th></tr></thead><tbody>
-<tr><th scope="row">Подписка Claude (перевод, тексты)</th><td>$200</td></tr>
-<tr><th scope="row">Аренда видеокарты (синтез голосов)</th><td>~$35</td></tr>
-<tr><th scope="row">Хранение диска с голосами</th><td>~$5</td></tr>
-<tr><th scope="row">Комиссия Boosty</th><td>~$35</td></tr>
+<tr><th scope="row">Подписка Claude (перевод, тексты)</th><td data-usd="200">$200</td></tr>
+<tr><th scope="row">Аренда видеокарты (синтез голосов)</th><td data-usd="35">~$35</td></tr>
+<tr><th scope="row">Хранение диска с голосами</th><td data-usd="5">~$5</td></tr>
+<tr><th scope="row">Комиссия Boosty</th><td data-usd="35">~$35</td></tr>
 <tr><th scope="row">Сайт и раздача файлов</th><td>$0</td></tr></tbody>
-<tfoot><tr><th scope="row">Итого в месяц</th><td>≈ $275</td></tr></tfoot></table>
+<tfoot><tr><th scope="row">Итого в месяц</th><td data-usd="275">≈ $275</td></tr></tfoot></table>
 <p class="mut" style="margin:12px 0 0;font-size:14px">Это открытый отчёт, а не цель: сколько стоит работа студии в месяц. Каждый месяц публикуем, сколько пришло и на что ушло. Домен vranen.com — $16 в год.</p></div>
 </div></section>
 <section id="how" class="w" style="padding-bottom:56px">
@@ -54,7 +54,27 @@
 <div class="card" style="padding:24px"><p style="margin:0 0 8px;font-weight:600">Из чего цель</p><p class="sub" style="margin:0">Перевод (подписка Claude на время работы) плюс синтез голосов на арендованных видеокартах. Цели предварительные — уточним, когда увидим объём текста игры.</p></div>
 <div class="card" style="padding:24px"><p style="margin:0 0 8px;font-weight:600">Озвучка — для всех</p><p class="sub" style="margin:0">Сбор не покупает доступ: озвучка всё равно выйдет бесплатно для всех.</p></div>
 <div class="card" style="padding:24px"><p style="margin:0 0 8px;font-weight:600">Если собрали больше</p><p class="sub" style="margin:0">Излишек переходит на следующую игру. Всё видно в ежемесячном отчёте.</p></div>
-</div></section>
+</div></section><script>
+(function(){
+ function fmt(n){return '$'+Math.floor(n).toLocaleString('ru-RU')}
+ var R=null;function r3(n){if(n<=0)return 0;var p=Math.pow(10,Math.max(1,Math.floor(Math.log10(n))-2));return Math.round(n/p)*p}
+ function cx(u){return R&&u>0?'≈ '+r3(u*R.rub).toLocaleString('ru-RU')+' ₽ · '+r3(u*R.kzt).toLocaleString('ru-RU')+' ₸':''}
+ function ago(iso){var m=Math.round((Date.now()-new Date(iso))/60000);if(m<1)return 'только что';if(m<60)return m+' мин назад';var h=Math.round(m/60);if(h<24)return h+' ч назад';return new Date(iso).toLocaleDateString('ru-RU')}
+ function load(){fetch('/funds.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+  R=d.rates||null;var b=d.boosty||{},tot={};
+  document.querySelectorAll('[data-usd]').forEach(function(el){var x=el.querySelector('.cx');if(!x){x=document.createElement('small');x.className='cx mut';x.style.cssText='display:block;font-size:12px;white-space:nowrap';el.appendChild(x)}x.textContent=cx(+el.getAttribute('data-usd'))});
+  Object.keys(d.games||{}).forEach(function(k){tot[k]=(b.total_usd||0)*((b.split||{})[k]||0)});
+  (d.manual||[]).forEach(function(e){if(tot[e.game]!=null)tot[e.game]+=e.usd||0});
+  document.querySelectorAll('[data-fund]').forEach(function(el){
+   var k=el.getAttribute('data-fund'),g=(d.games||{})[k];if(!g)return;var v=tot[k]||0;
+   el.querySelector('[data-f=sum]').textContent=fmt(v);el.querySelector('[data-f=goal]').textContent=fmt(g.goal);el.querySelector('[data-f=sumx]').textContent=cx(v);el.querySelector('[data-f=goalx]').textContent=cx(g.goal);
+   el.querySelector('[data-f=bar]').style.width=Math.min(100,v/g.goal*100)+'%';
+   if(d.updated)el.querySelector('[data-f=upd]').textContent='обновлено '+ago(d.updated);
+  });
+ }).catch(function(){})}
+ load();setInterval(load,60000);
+})();
+</script>
 </main>
 <footer><div class="w ft"><span>Vranen · бесплатная нейроозвучка игр на русский. Голоса синтетические, живых актёров нет.</span><span><a href="/#about">О проекте</a> · <a href="/check/">Проверить файл</a> · <a href="https://t.me/vranen">t.me/vranen</a> · <a href="https://www.youtube.com/@vranen">youtube.com/@vranen</a></span></div></footer>
 </body>

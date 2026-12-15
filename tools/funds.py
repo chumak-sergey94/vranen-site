@@ -43,6 +43,16 @@ def boosty(d):
     b.update(total_rub=rub, total_usd=round(rub / rate, 2), rate_rub_usd=round(rate, 4))
     d['updated'] = now(); print('boosty', rub, 'RUB'); return True
 
+def rates(d):
+    """Курсы для показа сумм в ₽ и ₸ на сайте (ЦБ РФ)."""
+    v = get('https://www.cbr-xml-daily.ru/daily_json.js')
+    usd = v['Valute']['USD']['Value'] / v['Valute']['USD']['Nominal']
+    kzt = v['Valute']['KZT']['Value'] / v['Valute']['KZT']['Nominal']
+    r = {'rub': round(usd, 2), 'kzt': round(usd / kzt, 1), 'date': v['Date'][:10]}
+    if d.get('rates') == r:
+        return False
+    d['rates'] = r; print('курсы', r); return True
+
 def to_usd(amount, cur):
     return round(amount if cur == 'USD' else amount * rub_per(cur) / rub_per('USD'), 2)
 
@@ -69,6 +79,10 @@ if __name__ == '__main__':
     if cmd == 'sync':
         changed = fill(d)
         changed = boosty(d) or changed
+        try:
+            changed = rates(d) or changed
+        except Exception as e:
+            print('курсы недоступны:', e)
     else:
         changed = add(d, *sys.argv[2:5], ' '.join(sys.argv[5:]))
     if changed:

@@ -148,7 +148,7 @@ def fund(name, date, note, slug, risk='', goal=255, video=''):
 {yt(video, name + ' — русская озвучка') if video else ''}<div class="cover" style="min-height:150px"><span class="kick" style="margin:0">Сбор на озвучку</span><b>{name}</b></div>
 <div style="padding:24px;display:flex;flex-direction:column;gap:12px;flex:1">
 <p class="sub" style="margin:0">{note}</p>
-<div data-fund="{slug}"><div style="display:flex;justify-content:space-between;font-size:15px"><span>Собрано <b data-f="sum">$0</b></span><span class="mut">цель <span data-f="goal">${goal}</span>*</span></div><div class="bar" style="margin-top:8px"><i data-f="bar" style="width:0;transition:width .6s"></i></div><p class="mut" data-f="upd" style="margin:6px 0 0;font-size:12px"></p></div>
+<div data-fund="{slug}"><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px"><span>Собрано <b data-f="sum">$0</b><small class="mut" data-f="sumx" style="display:block;font-size:12px"></small></span><span class="mut" style="text-align:right">цель <span data-f="goal">${goal}</span>*<small data-f="goalx" style="display:block;font-size:12px"></small></span></div><div class="bar" style="margin-top:8px"><i data-f="bar" style="width:0;transition:width .6s"></i></div><p class="mut" data-f="upd" style="margin:6px 0 0;font-size:12px"></p></div>
 <p class="mut" style="margin:0;font-size:14px">Выход игры: {date}</p>
 {risk}<a class="btn" href="/support/" data-goal="fund_click" style="margin-top:auto">Поддержать сбор</a>
 </div></div>'''
@@ -159,14 +159,17 @@ MR = '<p class="mut" style="margin:0;font-size:13px;line-height:1.5">* Цель 
 LIVE_JS = """<script>
 (function(){
  function fmt(n){return '$'+Math.floor(n).toLocaleString('ru-RU')}
+ var R=null;function r3(n){if(n<=0)return 0;var p=Math.pow(10,Math.max(1,Math.floor(Math.log10(n))-2));return Math.round(n/p)*p}
+ function cx(u){return R&&u>0?'≈ '+r3(u*R.rub).toLocaleString('ru-RU')+' ₽ · '+r3(u*R.kzt).toLocaleString('ru-RU')+' ₸':''}
  function ago(iso){var m=Math.round((Date.now()-new Date(iso))/60000);if(m<1)return 'только что';if(m<60)return m+' мин назад';var h=Math.round(m/60);if(h<24)return h+' ч назад';return new Date(iso).toLocaleDateString('ru-RU')}
  function load(){fetch('/funds.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
-  var b=d.boosty||{},tot={};
+  R=d.rates||null;var b=d.boosty||{},tot={};
+  document.querySelectorAll('[data-usd]').forEach(function(el){var x=el.querySelector('.cx');if(!x){x=document.createElement('small');x.className='cx mut';x.style.cssText='display:block;font-size:12px;white-space:nowrap';el.appendChild(x)}x.textContent=cx(+el.getAttribute('data-usd'))});
   Object.keys(d.games||{}).forEach(function(k){tot[k]=(b.total_usd||0)*((b.split||{})[k]||0)});
   (d.manual||[]).forEach(function(e){if(tot[e.game]!=null)tot[e.game]+=e.usd||0});
   document.querySelectorAll('[data-fund]').forEach(function(el){
    var k=el.getAttribute('data-fund'),g=(d.games||{})[k];if(!g)return;var v=tot[k]||0;
-   el.querySelector('[data-f=sum]').textContent=fmt(v);el.querySelector('[data-f=goal]').textContent=fmt(g.goal);
+   el.querySelector('[data-f=sum]').textContent=fmt(v);el.querySelector('[data-f=goal]').textContent=fmt(g.goal);el.querySelector('[data-f=sumx]').textContent=cx(v);el.querySelector('[data-f=goalx]').textContent=cx(g.goal);
    el.querySelector('[data-f=bar]').style.width=Math.min(100,v/g.goal*100)+'%';
    if(d.updated)el.querySelector('[data-f=upd]').textContent='обновлено '+ago(d.updated);
   });
@@ -268,12 +271,12 @@ sp=f'''<section class="w" style="padding-top:64px;padding-bottom:56px">
 </div>
 <div><h2 style="font-size:24px;margin:0 0 16px">Открытые расходы в месяц</h2>
 <table class="t"><thead><tr><th scope="col">Статья</th><th scope="col" style="text-align:right">В месяц</th></tr></thead><tbody>
-<tr><th scope="row">Подписка Claude (перевод, тексты)</th><td>$200</td></tr>
-<tr><th scope="row">Аренда видеокарты (синтез голосов)</th><td>~$35</td></tr>
-<tr><th scope="row">Хранение диска с голосами</th><td>~$5</td></tr>
-<tr><th scope="row">Комиссия Boosty</th><td>~$35</td></tr>
+<tr><th scope="row">Подписка Claude (перевод, тексты)</th><td data-usd="200">$200</td></tr>
+<tr><th scope="row">Аренда видеокарты (синтез голосов)</th><td data-usd="35">~$35</td></tr>
+<tr><th scope="row">Хранение диска с голосами</th><td data-usd="5">~$5</td></tr>
+<tr><th scope="row">Комиссия Boosty</th><td data-usd="35">~$35</td></tr>
 <tr><th scope="row">Сайт и раздача файлов</th><td>$0</td></tr></tbody>
-<tfoot><tr><th scope="row">Итого в месяц</th><td>≈ $275</td></tr></tfoot></table>
+<tfoot><tr><th scope="row">Итого в месяц</th><td data-usd="275">≈ $275</td></tr></tfoot></table>
 <p class="mut" style="margin:12px 0 0;font-size:14px">Это открытый отчёт, а не цель: сколько стоит работа студии в месяц. Каждый месяц публикуем, сколько пришло и на что ушло. Домен vranen.com — $16 в год.</p></div>
 </div></section>
 <section id="how" class="w" style="padding-bottom:56px">
@@ -283,7 +286,7 @@ sp=f'''<section class="w" style="padding-top:64px;padding-bottom:56px">
 <div class="card" style="padding:24px"><p style="margin:0 0 8px;font-weight:600">Озвучка — для всех</p><p class="sub" style="margin:0">Сбор не покупает доступ: озвучка всё равно выйдет бесплатно для всех.</p></div>
 <div class="card" style="padding:24px"><p style="margin:0 0 8px;font-weight:600">Если собрали больше</p><p class="sub" style="margin:0">Излишек переходит на следующую игру. Всё видно в ежемесячном отчёте.</p></div>
 </div></section>'''
-page('/support/','Поддержать Vranen — расходы и сборы на озвучку','Как поддержать бесплатные русские озвучки игр Vranen: донаты на расходы и сборы на новые игры. Открытая таблица расходов.',sp,active='Поддержать')
+page('/support/','Поддержать Vranen — расходы и сборы на озвучку','Как поддержать бесплатные русские озвучки игр Vranen: донаты на расходы и сборы на новые игры. Открытая таблица расходов.',sp+LIVE_JS,active='Поддержать')
 
 
 # ---- Check file

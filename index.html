@@ -54,7 +54,7 @@
 <div style="aspect-ratio:16/9;background:#0B0C0D"><iframe src="https://www.youtube-nocookie.com/embed/o9ANsHRRGIk" title="Fable — русская озвучка" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0;display:block"></iframe></div><div class="cover" style="min-height:150px"><span class="kick" style="margin:0">Сбор на озвучку</span><b>Fable</b></div>
 <div style="padding:24px;display:flex;flex-direction:column;gap:12px;flex:1">
 <p class="sub" style="margin:0">Перевод с юмором и полная озвучка — хотим успеть к официальному релизу.</p>
-<div data-fund="fable"><div style="display:flex;justify-content:space-between;font-size:15px"><span>Собрано <b data-f="sum">$0</b></span><span class="mut">цель <span data-f="goal">$400</span>*</span></div><div class="bar" style="margin-top:8px"><i data-f="bar" style="width:0;transition:width .6s"></i></div><p class="mut" data-f="upd" style="margin:6px 0 0;font-size:12px"></p></div>
+<div data-fund="fable"><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px"><span>Собрано <b data-f="sum">$0</b><small class="mut" data-f="sumx" style="display:block;font-size:12px"></small></span><span class="mut" style="text-align:right">цель <span data-f="goal">$400</span>*<small data-f="goalx" style="display:block;font-size:12px"></small></span></div><div class="bar" style="margin-top:8px"><i data-f="bar" style="width:0;transition:width .6s"></i></div><p class="mut" data-f="upd" style="margin:6px 0 0;font-size:12px"></p></div>
 <p class="mut" style="margin:0;font-size:14px">Выход игры: 23 февраля 2027</p>
 <p class="mut" style="margin:0;font-size:13px;line-height:1.5">* Цель предварительная, уточним по файлам игры. Fable работает на новом закрытом движке, поэтому сроки зависят от того, как быстро разберём файлы игры. Если технически выпустить озвучку не получится, собранное пойдёт на другой наш релиз.</p>
 <a class="btn" href="/support/" data-goal="fund_click" style="margin-top:auto">Поддержать сбор</a>
@@ -63,7 +63,7 @@
 <div style="aspect-ratio:16/9;background:#0B0C0D"><iframe src="https://www.youtube-nocookie.com/embed/bVTQ39OC08s" title="Metro 2039 — русская озвучка" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0;display:block"></iframe></div><div class="cover" style="min-height:150px"><span class="kick" style="margin:0">Сбор на озвучку</span><b>Metro 2039</b></div>
 <div style="padding:24px;display:flex;flex-direction:column;gap:12px;flex:1">
 <p class="sub" style="margin:0">Русский текст и озвучка на старте — официальных нет ни того, ни другого.</p>
-<div data-fund="metro"><div style="display:flex;justify-content:space-between;font-size:15px"><span>Собрано <b data-f="sum">$0</b></span><span class="mut">цель <span data-f="goal">$350</span>*</span></div><div class="bar" style="margin-top:8px"><i data-f="bar" style="width:0;transition:width .6s"></i></div><p class="mut" data-f="upd" style="margin:6px 0 0;font-size:12px"></p></div>
+<div data-fund="metro"><div style="display:flex;justify-content:space-between;gap:12px;font-size:15px"><span>Собрано <b data-f="sum">$0</b><small class="mut" data-f="sumx" style="display:block;font-size:12px"></small></span><span class="mut" style="text-align:right">цель <span data-f="goal">$350</span>*<small data-f="goalx" style="display:block;font-size:12px"></small></span></div><div class="bar" style="margin-top:8px"><i data-f="bar" style="width:0;transition:width .6s"></i></div><p class="mut" data-f="upd" style="margin:6px 0 0;font-size:12px"></p></div>
 <p class="mut" style="margin:0;font-size:14px">Выход игры: 4 февраля 2027</p>
 <p class="mut" style="margin:0;font-size:13px;line-height:1.5">* Цель предварительная, уточним по файлам игры. Сроки зависят от того, как быстро удастся разобрать файлы игры. Озвучка может выйти позже релиза.</p>
 <a class="btn" href="/support/" data-goal="fund_click" style="margin-top:auto">Поддержать сбор</a>
@@ -92,14 +92,17 @@
 </section><script>
 (function(){
  function fmt(n){return '$'+Math.floor(n).toLocaleString('ru-RU')}
+ var R=null;function r3(n){if(n<=0)return 0;var p=Math.pow(10,Math.max(1,Math.floor(Math.log10(n))-2));return Math.round(n/p)*p}
+ function cx(u){return R&&u>0?'≈ '+r3(u*R.rub).toLocaleString('ru-RU')+' ₽ · '+r3(u*R.kzt).toLocaleString('ru-RU')+' ₸':''}
  function ago(iso){var m=Math.round((Date.now()-new Date(iso))/60000);if(m<1)return 'только что';if(m<60)return m+' мин назад';var h=Math.round(m/60);if(h<24)return h+' ч назад';return new Date(iso).toLocaleDateString('ru-RU')}
  function load(){fetch('/funds.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
-  var b=d.boosty||{},tot={};
+  R=d.rates||null;var b=d.boosty||{},tot={};
+  document.querySelectorAll('[data-usd]').forEach(function(el){var x=el.querySelector('.cx');if(!x){x=document.createElement('small');x.className='cx mut';x.style.cssText='display:block;font-size:12px;white-space:nowrap';el.appendChild(x)}x.textContent=cx(+el.getAttribute('data-usd'))});
   Object.keys(d.games||{}).forEach(function(k){tot[k]=(b.total_usd||0)*((b.split||{})[k]||0)});
   (d.manual||[]).forEach(function(e){if(tot[e.game]!=null)tot[e.game]+=e.usd||0});
   document.querySelectorAll('[data-fund]').forEach(function(el){
    var k=el.getAttribute('data-fund'),g=(d.games||{})[k];if(!g)return;var v=tot[k]||0;
-   el.querySelector('[data-f=sum]').textContent=fmt(v);el.querySelector('[data-f=goal]').textContent=fmt(g.goal);
+   el.querySelector('[data-f=sum]').textContent=fmt(v);el.querySelector('[data-f=goal]').textContent=fmt(g.goal);el.querySelector('[data-f=sumx]').textContent=cx(v);el.querySelector('[data-f=goalx]').textContent=cx(g.goal);
    el.querySelector('[data-f=bar]').style.width=Math.min(100,v/g.goal*100)+'%';
    if(d.updated)el.querySelector('[data-f=upd]').textContent='обновлено '+ago(d.updated);
   });
