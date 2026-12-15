@@ -101,7 +101,7 @@ def page(path, title, desc, body, active='', ld=None, og_title=None):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#111214">
 {verify}
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/icon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;600&display=swap&subset=cyrillic" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
@@ -218,7 +218,7 @@ LIVE_JS = """<script>
 </script>"""
 # ---- Home
 ld_home=[{"@context":"https://schema.org","@type":"WebSite","name":"Vranen","alternateName":"Vranen — русская озвучка игр","url":D+"/","inLanguage":"ru"},
- {"@context":"https://schema.org","@type":"Organization","name":"Vranen","url":D+"/","logo":D+"/favicon.svg","sameAs":["https://t.me/vranen","https://www.youtube.com/@vranen"]}]
+ {"@context":"https://schema.org","@type":"Organization","name":"Vranen","url":D+"/","logo":D+"/icon-512.png","sameAs":["https://t.me/vranen","https://www.youtube.com/@vranen"]}]
 WISH = ('<section class="w" style="padding-bottom:56px">\n<div class="card" style="padding:32px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between">\n<div style="flex:999 1 420px;min-width:0"><h2 style="font-size:26px">Какую игру озвучить дальше?</h2>\n<p class="sub" style="margin:10px 0 0">Напишите игру, которой не хватает русской озвучки. Самые частые запросы попадут в следующие сборы. Имя и почта не нужны.</p></div>\n<a class="btn" href="{FORM_URL}" target="_blank" rel="noopener" data-goal="wish_game" style="flex:1 1 220px">Предложить игру</a>\n</div></section>\n').replace('{FORM_URL}', FORM_URL) if FORM_URL else ''
 ABOUT = '<section id="about" class="w" style="padding-bottom:72px;scroll-margin-top:16px">\n<div class="card" style="padding:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px 48px;align-items:start">\n<div><p class="kick" style="margin:0 0 10px">О проекте</p><h2 style="font-size:28px">Бесплатная ИИ-озвучка нового уровня</h2></div>\n<div class="sub" style="display:flex;flex-direction:column;gap:12px">\n<p style="margin:0">Vranen — некоммерческий проект. Наша цель — делать бесплатные русские ИИ-озвучки игр, которые звучат как настоящий дубляж, и мы верим, что это достижимо.</p>\n<p style="margin:0">The Blood of Dawnwalker — наш пилотный релиз. Первые версии не идеальны. Мы это знаем и планируем выпускать обновления, а каждая следующая игра будет звучать лучше.</p>\n<p style="margin:0">Озвучки бесплатны и такими останутся. Донаты идут на аренду видеокарт и перевод, и от них зависит, сколько игр мы успеем озвучить. Хотите больше игр на русском — <a href="/support/">поддержите проект</a>. Нашли ошибку — напишите в <a href="https://t.me/vranen">Telegram</a>.</p>\n</div></div></section>\n'
 home=f'''<section class="w hero" style="padding-top:72px;padding-bottom:48px">
