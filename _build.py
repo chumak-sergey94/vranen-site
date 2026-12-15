@@ -25,8 +25,8 @@ DW_GAME_BUILD = '271441'  # сборка Steam
 DW = dict(date='15 декабря 2026', installer='', video='uRBn905etH0')  # video — id ролика YouTube
 # Два варианта скачивания (Сергей 15.12): только русификатор и полный комплект. Пустые ссылки — кнопка «скоро».
 DW_PACKS = [
-    dict(key='subs', title=f'Русификатор {DW_SUBS_VER}', file='DW_RusText_1.0.0.zip', note='Только перевод всего текста, английская озвучка остаётся.', github='', nexus='', yandex='https://disk.yandex.ru/d/2uq2KRw9HsKoLQ', sha256='67039001369afa19718ecb001471785f34938cd15a414c5dc3232aa55227aa9f', size='8 МБ'),
-    dict(key='full', title=f'Русификатор {DW_SUBS_VER} + озвучка {DW_VOICE_VER}, пилот', file='DW_RusText_1.0.0_RusVoice_0.9.0.zip', note='Полный комплект: перевод и русская озвучка всей игры.', github='', nexus='', yandex='https://disk.yandex.ru/d/2uq2KRw9HsKoLQ', sha256='b5128b6ffecf79aa6b25c055a112e97c550e89e0cff11a7d8f29e8c6a1c12c31', size='1,3 ГБ', yandex_parts=2),
+    dict(key='subs', title=f'Русификатор {DW_SUBS_VER}', file='DW_RusText_1.0.0.zip', note='Только перевод всего текста, английская озвучка остаётся.', github='https://github.com/chumak-sergey94/vranen-site/releases/download/dawnwalker-0.9.0/DW_RusText_1.0.0.zip', nexus='', yandex='https://disk.yandex.ru/d/2uq2KRw9HsKoLQ', sha256='67039001369afa19718ecb001471785f34938cd15a414c5dc3232aa55227aa9f', size='8 МБ'),
+    dict(key='full', title=f'Русификатор {DW_SUBS_VER} + озвучка {DW_VOICE_VER}, пилот', file='DW_RusText_1.0.0_RusVoice_0.9.0.zip', note='Полный комплект: перевод и русская озвучка всей игры.', github='https://github.com/chumak-sergey94/vranen-site/releases/download/dawnwalker-0.9.0/DW_RusText_1.0.0_RusVoice_0.9.0.zip', nexus='', yandex='https://disk.yandex.ru/d/2uq2KRw9HsKoLQ', sha256='b5128b6ffecf79aa6b25c055a112e97c550e89e0cff11a7d8f29e8c6a1c12c31', size='1,3 ГБ', yandex_parts=2),
 ]
 FORM_URL = 'https://forms.yandex.ru/u/6b1fa9ab902902f5fb760377'   # ссылка на Яндекс Форму «Какую игру озвучить»
 
