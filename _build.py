@@ -13,7 +13,7 @@ KASPI_URL = ''       # ссылка Kaspi Pay / QR (не номер телефо
 SBP_URL = ''         # ссылка/QR СБП банка для России (не номер телефона); пусто — кнопка скрыта
 KASPI_QR = ''        # путь к картинке QR Kaspi, напр. /img/kaspi-qr.png (на компьютере показывается для сканирования)
 SBP_QR = ''          # путь к картинке QR СБП, напр. /img/sbp-qr.png
-DIRECT_DONATE = False # Kaspi/СБП напрямую. Решение Сергея 15.12: всё через Boosty, прямые способы выключены
+DIRECT_DONATE = True # Kaspi/СБП напрямую. Решение Сергея 15.12: всё через Boosty, прямые способы выключены
 DW = dict(date='', installer='', github='', nexus='', yandex='', video='uRBn905etH0', sha256='', size='1,3 ГБ')  # video — id ролика YouTube
 FORM_URL = 'https://forms.yandex.ru/u/6b1fa9ab902902f5fb760377'   # ссылка на Яндекс Форму «Какую игру озвучить»
 
