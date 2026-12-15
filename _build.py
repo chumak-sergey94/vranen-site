@@ -25,7 +25,7 @@ DW = dict(date='', installer='', video='uRBn905etH0')  # video — id ролик
 # Два варианта скачивания (Сергей 15.12): только русификатор и полный комплект. Пустые ссылки — кнопка «скоро».
 DW_PACKS = [
     dict(key='subs', title=f'Русификатор {DW_SUBS_VER}', file='DW_RusText_1.0.0.zip', note='Только перевод всего текста, английская озвучка остаётся.', github='', nexus='', yandex='', sha256='67039001369afa19718ecb001471785f34938cd15a414c5dc3232aa55227aa9f', size='8 МБ'),
-    dict(key='full', title=f'Русификатор {DW_SUBS_VER} + озвучка {DW_VOICE_VER}, пилот', file='DW_RusText_1.0.0_RusVoice_0.9.0.zip', note='Полный комплект: перевод и русская озвучка всей игры.', github='', nexus='', yandex='', sha256='b5128b6ffecf79aa6b25c055a112e97c550e89e0cff11a7d8f29e8c6a1c12c31', size='1,3 ГБ'),
+    dict(key='full', title=f'Русификатор {DW_SUBS_VER} + озвучка {DW_VOICE_VER}, пилот', file='DW_RusText_1.0.0_RusVoice_0.9.0.zip', note='Полный комплект: перевод и русская озвучка всей игры.', github='', nexus='', yandex='', sha256='b5128b6ffecf79aa6b25c055a112e97c550e89e0cff11a7d8f29e8c6a1c12c31', size='1,3 ГБ', yandex_parts=2),
 ]
 FORM_URL = 'https://forms.yandex.ru/u/6b1fa9ab902902f5fb760377'   # ссылка на Яндекс Форму «Какую игру озвучить»
 
@@ -129,13 +129,15 @@ def dw_blocks():
     else:
         video = '<div style="aspect-ratio:16/9;border-radius:12px;background:#0B0C0D;border:1px solid #2A2C30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px"><p style="margin:0;font-size:18px">Ролик со сравнением оригинала и русской озвучки скоро выйдет</p><a class="btn ghost" href="https://www.youtube.com/@vranen">YouTube-канал @vranen</a></div>'
     def pack(pk):
-        links = [(n,u) for n,u in (('GitHub',pk['github']),('Nexus Mods',pk['nexus']),('Яндекс Диск',pk['yandex'])) if u]
+        yp = pk.get('yandex_parts', 0)
+        links = [(n,u) for n,u in (('GitHub',pk['github']),('Nexus Mods',pk['nexus']),(f'Яндекс Диск ({yp} части)' if yp else 'Яндекс Диск',pk['yandex'])) if u]
         size = f' · {pk["size"]}' if pk['size'] else ''
         h = f'<div class="pk"><p style="margin:0;font-weight:600">{pk["title"]}{size}</p><p class="sub" style="margin:0;font-size:14px">{pk["note"]}</p>'
         if links:
             h += f'<a class="btn" href="{links[0][1]}" data-goal="download_click">Скачать</a>'
             if len(links) > 1:
                 h += '<div style="display:flex;flex-wrap:wrap;gap:8px">' + ''.join(f'<a class="btn ghost" href="{u}" data-goal="download_click" style="min-height:40px;padding:0 14px;font-size:14px">{n}</a>' for n,u in links[1:]) + '</div>'
+            if yp and pk['yandex']: h += f'<p class="mut" style="margin:0;font-size:13px">На Яндекс Диске архив разбит на {yp} части: скачайте обе и распакуйте в одну папку.</p>'
             if pk['sha256']: h += f'<p class="mut" style="margin:0;font-size:12px;word-break:break-all">SHA-256: <code>{pk["sha256"]}</code></p>'
         else:
             h += '<a class="btn" aria-disabled="true" data-goal="download_click">Скоро</a>'
