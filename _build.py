@@ -175,7 +175,7 @@ def donate_btns():
             ph = (f'<span class="mut" style="font-size:13px;margin-top:8px">СБП по номеру телефона — выберите Райффайзенбанк</span><b class="num">{SBP_PHONE}</b>'
                   f'<button type="button" class="btn ghost cp" data-copy="{dp}" data-goal="donate_sbp">Скопировать номер</button>')
         qr = f'<img src="{TBANK_QR}" alt="QR-код для перевода через Т-Банк" width="200" height="200" style="width:200px;height:200px;border-radius:10px;background:#fff;align-self:center">' if TBANK_QR else ''
-        cards += (f'<div class="pcard"><span class="mut" style="font-size:13px">Россия · Т-Банк</span>{qr}'
+        cards += (f'<div class="pcard"><span class="mut" style="font-size:13px">Россия</span>{qr}'
                   f'<span class="mut" style="font-size:13px">Перевод с карты любого российского банка</span>'
                   f'<a class="btn" href="{TBANK_URL}" data-goal="donate_sbp">Перевести (Т-Банк)</a>{ph}</div>')
     if not cards:
