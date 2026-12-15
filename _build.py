@@ -63,7 +63,7 @@ def analytics():
 def page(path, title, desc, body, active='', ld=None, og_title=None):
     url = D + path
     verify = (f'<meta name="yandex-verification" content="{YA_VERIFY}" />\n' if YA_VERIFY else '') + (f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}" />\n' if GOOGLE_VERIFY else '')
-    navs = [('Игры','/#games'),('Новости','/news/'),('Поддержать','/support/')]
+    navs = [('Игры','/#games'),('Новости','/news/'),('Поддержать','/support/'),('О проекте','/#about')]
     nav = ''.join(f'<a href="{h}"{" class=on" if n==active else ""}>{n}</a>' for n,h in navs)
     lds = ''.join(f'<script type="application/ld+json">{json.dumps(x,ensure_ascii=False)}</script>\n' for x in (ld or []))
     html = f'''<!doctype html>
