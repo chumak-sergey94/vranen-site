@@ -287,6 +287,8 @@ nw=f'''<section class="w" style="max-width:880px;padding-top:64px;padding-bottom
 page('/news/','Новости и патчи русских озвучек — Vranen','Обновления русских озвучек и русификаторов Vranen: релизы, патчи, сборы на новые игры и отчёты о расходах.',nw,active='Новости')
 
 # ---- Support
+BOOSTY_ROW = '<tr><th scope="row">Комиссия Boosty</th><td data-usd="35">~$35</td></tr>\n' if BOOSTY_ON else ''
+TOTAL = 200 + 35 + 5 + (35 if BOOSTY_ON else 0)
 sp=f'''<section class="w" style="padding-top:64px;padding-bottom:56px">
 <div class="grid" style="gap:48px">
 <div><h1 class="u" style="margin:0;font-size:40px">Поддержать</h1>
@@ -298,9 +300,8 @@ sp=f'''<section class="w" style="padding-top:64px;padding-bottom:56px">
 <tr><th scope="row">Подписка Claude (перевод, тексты)</th><td data-usd="200">$200</td></tr>
 <tr><th scope="row">Аренда видеокарты (синтез голосов)</th><td data-usd="35">~$35</td></tr>
 <tr><th scope="row">Хранение диска с голосами</th><td data-usd="5">~$5</td></tr>
-<tr><th scope="row">Комиссия Boosty</th><td data-usd="35">~$35</td></tr>
-<tr><th scope="row">Сайт и раздача файлов</th><td>$0</td></tr></tbody>
-<tfoot><tr><th scope="row">Итого в месяц</th><td data-usd="275">≈ $275</td></tr></tfoot></table>
+{BOOSTY_ROW}<tr><th scope="row">Сайт и раздача файлов</th><td>$0</td></tr></tbody>
+<tfoot><tr><th scope="row">Итого в месяц</th><td data-usd="{TOTAL}">≈ ${TOTAL}</td></tr></tfoot></table>
 <p class="mut" style="margin:12px 0 0;font-size:14px">Это открытый отчёт, а не цель: сколько стоит работа студии в месяц. Каждый месяц публикуем, сколько пришло и на что ушло. Домен vranen.com — $16 в год.</p></div>
 </div></section>
 <section id="how" class="w" style="padding-bottom:56px">
