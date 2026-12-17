@@ -36,7 +36,9 @@ def boosty(d):
     money = [t for t in items if isinstance(t, dict) and t.get('type', 'money') == 'money' and 'currentSum' in t]
     if not money:
         print('цель на Boosty не найдена'); return False
-    rub = float(money[0]['currentSum'])
+    t = money[0]
+    # currentSum приходит в валюте зрителя; рубли берём явно
+    rub = float((t.get('currencyCurrentSums') or {}).get('RUB', t['currentSum']))
     if rub == b.get('total_rub'):
         print('без изменений'); return False
     rate = rub_per('USD')

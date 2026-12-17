@@ -9,8 +9,8 @@ YA_VERIFY = '173094715894f8be'
 GOOGLE_VERIFY = 'FE5a50-UygDUAdrkwAAmwgKLIOm9hfA_8cqHvdC63mw'
 
 # ---- Релизные ссылки (заполнить в день релиза — «скоро» на сайте сменится само)
-BOOSTY_URL = ''      # https://boosty.to/<блог>
-BOOSTY_ON = False    # Boosty ограничил аккаунт (15.12) — кнопка скрыта; True вернёт её
+BOOSTY_URL = 'https://boosty.to/vranen'
+BOOSTY_ON = True
 KASPI_URL = ''       # ссылка Kaspi Pay / QR (не номер телефона)
 SBP_URL = ''         # ссылка/QR СБП банка для России (не номер телефона); пусто — кнопка скрыта
 KASPI_QR = ''        # путь к картинке QR Kaspi, напр. /img/kaspi-qr.png (на компьютере показывается для сканирования)
