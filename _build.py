@@ -28,8 +28,8 @@ DW_GAME_BUILD = '271441'  # сборка Steam
 DW = dict(date='15 декабря 2026', installer='', video='uRBn905etH0')  # video — id ролика YouTube
 # Два варианта скачивания (Сергей 15.12): только русификатор и полный комплект. Пустые ссылки — кнопка «скоро».
 DW_PACKS = [
-    dict(key='subs', title=f'Русификатор {DW_SUBS_VER}', file='DW_RusText_1.0.0.zip', note='Только перевод всего текста, английская озвучка остаётся.', github='https://github.com/chumak-sergey94/vranen-site/releases/download/dawnwalker-0.9.0/DW_RusText_1.0.0.zip', nexus='', yandex='https://disk.yandex.ru/d/2uq2KRw9HsKoLQ', sha256='67039001369afa19718ecb001471785f34938cd15a414c5dc3232aa55227aa9f', size='8 МБ', yandex_note='На Яндекс Диске нужен файл DW_RusText_1.0.0.zip.'),
-    dict(key='full', title=f'Русификатор {DW_SUBS_VER} + озвучка {DW_VOICE_VER}, пилот', file='DW_RusText_1.0.0_RusVoice_0.9.0.zip', note='Полный комплект: перевод и русская озвучка всей игры.', github='https://github.com/chumak-sergey94/vranen-site/releases/download/dawnwalker-0.9.0/DW_RusText_1.0.0_RusVoice_0.9.0.zip', nexus='', yandex='https://disk.yandex.ru/d/2uq2KRw9HsKoLQ', sha256='b5128b6ffecf79aa6b25c055a112e97c550e89e0cff11a7d8f29e8c6a1c12c31', size='1,3 ГБ', yandex_parts=2, yandex_note='На Яндекс Диске скачайте DW_RusText_1.0.0_RusVoice_0.9.0_часть1.zip и DW_RusVoice_0.9.0_часть2.zip и распакуйте в одну папку.'),
+    dict(key='subs', title=f'Русификатор {DW_SUBS_VER}', file='DW_RusText_1.0.0.zip', note='Только перевод всего текста, английская озвучка остаётся.', github='https://github.com/chumak-sergey94/vranen-site/releases/download/dawnwalker-0.9.0/DW_RusText_1.0.0.zip', nexus='https://www.nexusmods.com/thebloodofdawnwalker/mods/860?tab=files', yandex='https://disk.yandex.ru/d/2uq2KRw9HsKoLQ', sha256='67039001369afa19718ecb001471785f34938cd15a414c5dc3232aa55227aa9f', size='8 МБ', yandex_note='На Яндекс Диске нужен файл DW_RusText_1.0.0.zip.'),
+    dict(key='full', title=f'Русификатор {DW_SUBS_VER} + озвучка {DW_VOICE_VER}, пилот', file='DW_RusText_1.0.0_RusVoice_0.9.0.zip', note='Полный комплект: перевод и русская озвучка всей игры.', github='https://github.com/chumak-sergey94/vranen-site/releases/download/dawnwalker-0.9.0/DW_RusText_1.0.0_RusVoice_0.9.0.zip', nexus='https://www.nexusmods.com/thebloodofdawnwalker/mods/860?tab=files', yandex='https://disk.yandex.ru/d/2uq2KRw9HsKoLQ', sha256='b5128b6ffecf79aa6b25c055a112e97c550e89e0cff11a7d8f29e8c6a1c12c31', size='1,3 ГБ', yandex_parts=2, yandex_note='На Яндекс Диске скачайте DW_RusText_1.0.0_RusVoice_0.9.0_часть1.zip и DW_RusVoice_0.9.0_часть2.zip и распакуйте в одну папку.'),
 ]
 FORM_URL = 'https://forms.yandex.ru/u/6b1fa9ab902902f5fb760377'   # ссылка на Яндекс Форму «Какую игру озвучить»
 
@@ -136,7 +136,7 @@ def dw_blocks():
         video = '<div style="aspect-ratio:16/9;border-radius:12px;background:#0B0C0D;border:1px solid #2A2C30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px"><p style="margin:0;font-size:18px">Ролик со сравнением оригинала и русской озвучки скоро выйдет</p><a class="btn ghost" href="https://www.youtube.com/@vranen">YouTube-канал @vranen</a></div>'
     def pack(pk):
         yp = pk.get('yandex_parts', 0)
-        links = [(n,u) for n,u in (('GitHub',pk['github']),('Nexus Mods',pk['nexus']),(f'Яндекс Диск ({yp} части)' if yp else 'Яндекс Диск',pk['yandex'])) if u]
+        links = [(n,u) for n,u in (('GitHub',pk['github']),(f'Яндекс Диск ({yp} части)' if yp else 'Яндекс Диск',pk['yandex']),('Nexus Mods',pk['nexus'])) if u]
         size = f' · {pk["size"]}' if pk['size'] else ''
         h = f'<div class="pk"><p style="margin:0;font-weight:600">{pk["title"]}{size}</p><p class="sub" style="margin:0;font-size:14px">{pk["note"]}</p>'
         if links:
@@ -317,7 +317,7 @@ page('/news/','Новости и патчи русских озвучек — Vr
 
 # ---- Support
 BOOSTY_ROW = '<tr><th scope="row">Комиссия Boosty</th><td data-usd="35">~$35</td></tr>\n' if BOOSTY_ON else ''
-TOTAL = 200 + 35 + 5 + (35 if BOOSTY_ON else 0)
+TOTAL = 200 + 150 + 5 + (35 if BOOSTY_ON else 0)
 sp=f'''<section class="w" style="padding-top:64px;padding-bottom:56px">
 <div class="grid" style="gap:48px">
 <div><h1 class="u" style="margin:0;font-size:40px">Поддержать</h1>
@@ -327,7 +327,7 @@ sp=f'''<section class="w" style="padding-top:64px;padding-bottom:56px">
 <div><h2 style="font-size:24px;margin:0 0 16px">Открытые расходы в месяц</h2>
 <table class="t"><thead><tr><th scope="col">Статья</th><th scope="col" style="text-align:right">В месяц</th></tr></thead><tbody>
 <tr><th scope="row">Подписка Claude (перевод, тексты)</th><td data-usd="200">$200</td></tr>
-<tr><th scope="row">Аренда видеокарты (синтез голосов)</th><td data-usd="35">~$35</td></tr>
+<tr><th scope="row">Аренда видеокарты (синтез голосов)</th><td data-usd="150">~$150</td></tr>
 <tr><th scope="row">Хранение диска с голосами</th><td data-usd="5">~$5</td></tr>
 {BOOSTY_ROW}<tr><th scope="row">Сайт и раздача файлов</th><td>$0</td></tr></tbody>
 <tfoot><tr><th scope="row">Итого в месяц</th><td data-usd="{TOTAL}">≈ ${TOTAL}</td></tr></tfoot></table>
