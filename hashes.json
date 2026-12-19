@@ -56,6 +56,30 @@
       "file": "DW_RusVoice_0.9.5_часть2.zip",
       "size": 642605486,
       "sha256": "1e71cf5b53b460b07281ed9f55b0394f1bf786945f2f079c38e6d949c14a9350"
+    },
+    {
+      "game": "The Blood of Dawnwalker",
+      "kind": "full",
+      "version": "русификатор 1.0.0 + озвучка 1.0",
+      "file": "DW_RusText_1.0.0_RusVoice_1.0.zip",
+      "size": 1284744389,
+      "sha256": "0dc0a61ff5a2713f56cd7f2fc658e62da687ad60b29f20ecb5b5861c785816ee"
+    },
+    {
+      "game": "The Blood of Dawnwalker",
+      "kind": "full-part1",
+      "version": "русификатор 1.0.0 + озвучка 1.0, часть 1 из 2 (Яндекс Диск)",
+      "file": "DW_RusText_1.0.0_RusVoice_1.0_часть1.zip",
+      "size": 644517877,
+      "sha256": "e5be31c45a36a3e2904da5d1f5c2ec942ed377a618887bf9f0f15121e1de3219"
+    },
+    {
+      "game": "The Blood of Dawnwalker",
+      "kind": "full-part2",
+      "version": "озвучка 1.0, часть 2 из 2 (Яндекс Диск)",
+      "file": "DW_RusVoice_1.0_часть2.zip",
+      "size": 640228492,
+      "sha256": "3530de5440aefffff97f293234ea70620cd003a845c43a6bdb7c0b443ebe1c89"
     }
   ]
 }

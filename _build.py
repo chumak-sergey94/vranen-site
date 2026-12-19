@@ -2,7 +2,7 @@ import re
 import pathlib, json, datetime
 OUT = pathlib.Path(__file__).resolve().parent; ACC = '#E3A33B'
 D = 'https://vranen.com'
-TODAY = '2026-12-14'
+TODAY = '2026-12-19'
 YM_ID = '115069558'   # номер счётчика Яндекс.Метрики
 GA_ID = ''   # G-XXXXXXX из Google Analytics 4
 YA_VERIFY = '173094715894f8be'
@@ -22,14 +22,14 @@ TBANK_URL = 'https://t.tb.ru/pm_short/3ZhUjZSXIDv'  # публичная ссы�
 TBANK_QR = '/img/tbank-qr.png'
 SBP_PHONE = '+7 930 671-96-00'  # телефон для СБП, банк получателя — Райффайзенбанк; пусто — строка скрыта
 DW_SUBS_VER = '1.0.0'   # версия русификатора
-DW_VOICE_VER = '0.9.5'  # версия озвучки
+DW_VOICE_VER = '1.0'  # версия озвучки
 DW_GAME_VER = '1.2'     # версия игры, на которой проверено
 DW_GAME_BUILD = '271441'  # сборка Steam
 DW = dict(date='15 декабря 2026', installer='', video='uRBn905etH0')  # video — id ролика YouTube
 # Два варианта скачивания (Сергей 15.12): только русификатор и полный комплект. Пустые ссылки — кнопка «скоро».
 DW_PACKS = [
-    dict(key='subs', title=f'Русификатор {DW_SUBS_VER}', file='DW_RusText_1.0.0.zip', note='Только перевод всего текста, английская озвучка остаётся.', github='https://github.com/chumak-sergey94/vranen-site/releases/download/dawnwalker-0.9.5/DW_RusText_1.0.0.zip', nexus='https://www.nexusmods.com/thebloodofdawnwalker/mods/860?tab=files', yandex='https://disk.yandex.ru/d/2uq2KRw9HsKoLQ', sha256='67039001369afa19718ecb001471785f34938cd15a414c5dc3232aa55227aa9f', size='8 МБ', yandex_note='На Яндекс Диске нужен файл DW_RusText_1.0.0.zip.'),
-    dict(key='full', title=f'Русификатор {DW_SUBS_VER} + озвучка {DW_VOICE_VER}', file='DW_RusText_1.0.0_RusVoice_0.9.5.zip', note='Полный комплект: перевод и русская озвучка всей игры.', github='https://github.com/chumak-sergey94/vranen-site/releases/download/dawnwalker-0.9.5/DW_RusText_1.0.0_RusVoice_0.9.5.zip', nexus='https://www.nexusmods.com/thebloodofdawnwalker/mods/860?tab=files', yandex='https://disk.yandex.ru/d/2uq2KRw9HsKoLQ', sha256='bce4d418d3be3be028689429842108eff652d63228408c6aa32ce52572d10f74', size='1,2 ГБ', yandex_parts=2, yandex_note='На Яндекс Диске скачайте DW_RusText_1.0.0_RusVoice_0.9.5_часть1.zip и DW_RusVoice_0.9.5_часть2.zip и распакуйте в одну папку.'),
+    dict(key='subs', title=f'Русификатор {DW_SUBS_VER}', file='DW_RusText_1.0.0.zip', note='Только перевод всего текста, английская озвучка остаётся.', github='https://github.com/chumak-sergey94/vranen-site/releases/download/dawnwalker-1.0/DW_RusText_1.0.0.zip', nexus='https://www.nexusmods.com/thebloodofdawnwalker/mods/860?tab=files', yandex='https://disk.yandex.ru/d/2uq2KRw9HsKoLQ', sha256='67039001369afa19718ecb001471785f34938cd15a414c5dc3232aa55227aa9f', size='8 МБ', yandex_note='На Яндекс Диске нужен файл DW_RusText_1.0.0.zip.'),
+    dict(key='full', title=f'Русификатор {DW_SUBS_VER} + озвучка {DW_VOICE_VER}', file='DW_RusText_1.0.0_RusVoice_1.0.zip', note='Полный комплект: перевод и русская озвучка всей игры. На Яндекс Диске версия 1.0 появится позже.', github='https://github.com/chumak-sergey94/vranen-site/releases/download/dawnwalker-1.0/DW_RusText_1.0.0_RusVoice_1.0.zip', nexus='https://www.nexusmods.com/thebloodofdawnwalker/mods/860?tab=files', yandex='', sha256='0dc0a61ff5a2713f56cd7f2fc658e62da687ad60b29f20ecb5b5861c785816ee', size='1,2 ГБ', yandex_parts=2, yandex_note='На Яндекс Диске скачайте DW_RusText_1.0.0_RusVoice_1.0_часть1.zip и DW_RusVoice_1.0_часть2.zip и распакуйте в одну папку.'),
 ]
 FORM_URL = 'https://forms.yandex.ru/u/6b1fa9ab902902f5fb760377'   # ссылка на Яндекс Форму «Какую игру озвучить»
 
@@ -195,7 +195,8 @@ DW_WHEN, DW_VIDEO, DW_DL = dw_blocks()
 def news(tag, date, title, text, href):
     return f'<article class="n"><div class="d"><b>{tag}</b>{date}</div><div class="x"><h3><a href="{href}" style="text-decoration:none">{title}</a></h3><p class="sub" style="margin:6px 0 0">{text}</p></div></article>\n'
 NEWS = [
- ('Обновление · Dawnwalker','18 декабря 2026',f'Озвучка The Blood of Dawnwalker {DW_VOICE_VER}','Около 23 тыс. реплик переозвучены заново: новые и почищенные голоса, исправлены перепутанные голоса, длинные фразы сокращены по смыслу и укладываются в своё время без сильного ускорения. Феи и Улей кобольдов звучат по-новому. Голос Коэна обновится в следующей версии. Скачать можно на странице игры.','/dawnwalker/'),
+ ('Релиз · Dawnwalker','19 декабря 2026',f'Озвучка The Blood of Dawnwalker {DW_VOICE_VER}','Почти все 35 тыс. реплик записаны заново, у Коэна новый голос. Реплики укладываются в тайминг оригинала и больше не наезжают друг на друга, шёпот звучит вполголоса, феи, уриаши и кобольды ближе к оригиналу, исправлены перепутанные голоса. Скачать можно на странице игры. Страница мода есть и на <a href="https://www.nexusmods.com/thebloodofdawnwalker/mods/860" target="_blank" rel="noopener">Nexus Mods</a>.','/dawnwalker/'),
+ ('Обновление · Dawnwalker','18 декабря 2026','Озвучка The Blood of Dawnwalker 0.9.5','Около 23 тыс. реплик переозвучены заново: новые и почищенные голоса, исправлены перепутанные голоса, длинные фразы сокращены по смыслу и укладываются в своё время без сильного ускорения. Феи и Улей кобольдов звучат по-новому. Голос Коэна обновится в следующей версии. Скачать можно на странице игры.','/dawnwalker/'),
  ('Релиз · Dawnwalker',DW_WHEN,f'Русификатор The Blood of Dawnwalker {DW_SUBS_VER} и озвучка 0.9.0 (пилот)','Свой перевод всего текста игры и озвучка всей игры, 35 тыс. реплик, у каждого персонажа свой голос. Русификатор можно скачать отдельно. Многие голоса ещё переработаем в следующих обновлениях. Скачать можно на странице игры.','/dawnwalker/'),
  ('Сайт','14 декабря 2026','Запустили vranen.com','Здесь будут все наши озвучки, патчи, сборы на новые игры и ежемесячные отчёты о расходах.','/news/'),
 ]
@@ -276,8 +277,8 @@ dw=f'''<div class="w mut" style="padding-top:24px;font-size:14px"><a class="mut"
 <div style="display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between">
 <div><h1 class="u" style="margin:0;font-size:36px;line-height:1.15">Русификатор и русская озвучка The Blood of Dawnwalker</h1>
 <p class="sub" style="margin:12px 0 0;max-width:720px">Бесплатно: свой перевод всего текста игры и полная русская нейроозвучка. Русификатор можно скачать отдельно, без озвучки. Русификатор {DW_SUBS_VER}, озвучка {DW_VOICE_VER}.</p>
-<p class="sub" style="margin:8px 0 0;max-width:720px"><b style="color:#E3A33B">Озвучка в работе.</b> Dawnwalker — первая игра, на которой мы обкатываем нейроозвучку. В 0.9.5 переозвучена бо́льшая часть игры, следующим обновится голос Коэна, а найденные ошибки исправим в обновлениях. Хотите, чтобы это шло быстрее, — <a href="/support/">поддержите проект</a>.</p></div>
-<div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip">Русификатор {DW_SUBS_VER}</span><span class="chip">Озвучка {DW_VOICE_VER}</span><span class="chip">35 тыс. реплик</span><span class="chip">36 часов речи</span><span class="chip">Steam</span><span class="chip">Бесплатно</span></div>
+<p class="sub" style="margin:8px 0 0;max-width:720px"><b style="color:#E3A33B">Вышла озвучка 1.0.</b> Почти все реплики записаны заново, у Коэна новый голос. Это ИИ-озвучка, найденные ошибки исправим в обновлениях. Страница мода есть и на <a href="https://www.nexusmods.com/thebloodofdawnwalker/mods/860" target="_blank" rel="noopener">Nexus Mods</a>.</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip">Русификатор {DW_SUBS_VER}</span><span class="chip">Озвучка {DW_VOICE_VER}</span><span class="chip">35 тыс. реплик</span><span class="chip">34 часа речи</span><span class="chip">Steam</span><span class="chip">Бесплатно</span></div>
 </div>
 <div><h2 style="font-size:22px;font-weight:500;margin:0 0 16px">Трейлер</h2>
 {DW_VIDEO}</div>
@@ -301,7 +302,7 @@ dw=f'''<div class="w mut" style="padding-top:24px;font-size:14px"><a class="mut"
 <li><span class="k">3</span><span>Запустите игру — русский включится сам.</span></li></ol>
 <p class="mut" style="margin:18px 0 0;font-size:14px">Папку игры в Steam можно открыть так: ПКМ по игре → «Управление» → «Просмотреть локальные файлы». Подробности — в файле ПРОЧТИ в архиве.</p>
 <p class="mut" style="margin:8px 0 0;font-size:14px">Чтобы удалить русификатор или озвучку, удалите наши паки из <code>Content\\Paks\\~mods</code> — их список есть в файле ПРОЧТИ.</p></div>
-<div><h3>Что нового</h3><div style="border-left:2px solid #E3A33B;padding-left:16px"><p style="margin:0;font-weight:600">Озвучка {DW_VOICE_VER} · 18 декабря 2026</p><p class="sub" style="margin:4px 0 0">Около 23 тыс. реплик переозвучены заново: новые и почищенные голоса, исправлены перепутанные голоса, длинные фразы сокращены по смыслу и укладываются в своё время без сильного ускорения (не больше ×1,5). Феи и Улей кобольдов звучат по-новому. Голос Коэна обновится в следующей версии. Проверено на версии игры {DW_GAME_VER} (сборка {DW_GAME_BUILD}).</p><p style="margin:12px 0 0;font-weight:600">Русификатор {DW_SUBS_VER} · озвучка 0.9.0 (пилот) · {DW_WHEN}</p><p class="sub" style="margin:4px 0 0">Перевод всего текста и пилотная озвучка всей игры, 35 тыс. реплик.</p></div>
+<div><h3>Что нового</h3><div style="border-left:2px solid #E3A33B;padding-left:16px"><p style="margin:0;font-weight:600">Озвучка {DW_VOICE_VER} · 19 декабря 2026</p><p class="sub" style="margin:4px 0 0">Почти все 35 тыс. реплик записаны заново, у Коэна новый голос. Реплики укладываются в тайминг оригинала и больше не наезжают друг на друга, шёпот звучит вполголоса, феи, уриаши и кобольды ближе к оригиналу, исправлены перепутанные голоса. Ужатие звука не больше ×1,6, у коротких выкриков до ×2. Пока на английском 418 коротких реплик, для которых в игре нет текста. Проверено на версии игры {DW_GAME_VER} (сборка {DW_GAME_BUILD}).</p><p style="margin:12px 0 0;font-weight:600">Озвучка 0.9.5 · 18 декабря 2026</p><p class="sub" style="margin:4px 0 0">Около 23 тыс. реплик переозвучены заново: новые и почищенные голоса, исправлены перепутанные голоса, длинные фразы сокращены по смыслу и укладываются в своё время без сильного ускорения (не больше ×1,5). Феи и Улей кобольдов звучат по-новому. Голос Коэна обновится в следующей версии. Проверено на версии игры {DW_GAME_VER} (сборка {DW_GAME_BUILD}).</p><p style="margin:12px 0 0;font-weight:600">Русификатор {DW_SUBS_VER} · озвучка 0.9.0 (пилот) · {DW_WHEN}</p><p class="sub" style="margin:4px 0 0">Перевод всего текста и пилотная озвучка всей игры, 35 тыс. реплик.</p></div>
 <p style="margin:16px 0 0"><a href="/news/">Вся история версий</a></p></div>
 </div>
 </div></div>
