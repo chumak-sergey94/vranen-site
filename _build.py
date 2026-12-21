@@ -127,7 +127,7 @@ def page(path, title, desc, body, active='', ld=None, og_title=None):
 <main>
 {body}
 </main>
-<footer><div class="w ft"><span>Vranen · бесплатная нейроозвучка игр на русский. Голоса синтетические, живых актёров нет.</span><span><a href="/#about">О проекте</a> · <a href="/check/">Проверить файл</a> · <a href="https://t.me/vranen">t.me/vranen</a> · <a href="https://www.youtube.com/@vranen">youtube.com/@vranen</a></span></div></footer>
+<footer><div class="w ft"><span>Vranen · бесплатный нейросетевой дубляж игр на русский. Голоса синтетические, живых актёров нет.</span><span><a href="/#about">О проекте</a> · <a href="/check/">Проверить файл</a> · <a href="https://t.me/vranen">t.me/vranen</a> · <a href="https://www.youtube.com/@vranen">youtube.com/@vranen</a></span></div></footer>
 </body>
 </html>
 '''
@@ -205,7 +205,7 @@ DW_WHEN, DW_VIDEO, DW_DL = dw_blocks()
 def news(tag, date, title, text, href):
     return f'<article class="n"><div class="d"><b>{tag}</b>{date}</div><div class="x"><h3><a href="{href}" style="text-decoration:none">{title}</a></h3><p class="sub" style="margin:6px 0 0">{text}</p></div></article>\n'
 NEWS = [
- ('Релиз · Mortal Shell II','21 декабря 2026','Русификатор и озвучка Mortal Shell II 1.0','Свой перевод текста игры с английского и русская озвучка всех 2 846 реплик и вступительного ролика. У главных персонажей свои голоса. Русификатор можно скачать отдельно. Скачать можно на странице игры.','/mortalshell2/'),
+ ('Релиз · Mortal Shell II','21 декабря 2026','Русский дубляж и русификатор Mortal Shell II 1.0','Свой перевод текста игры с английского и русский дубляж всех 2 846 реплик и вступительного ролика. У главных персонажей свои голоса. Русификатор можно скачать отдельно. Скачать можно на странице игры.','/mortalshell2/'),
  ('Релиз · Dawnwalker','19 декабря 2026',f'Озвучка The Blood of Dawnwalker {DW_VOICE_VER}','Почти все 35 тыс. реплик записаны заново, у Коэна новый голос. Реплики укладываются в тайминг оригинала и больше не наезжают друг на друга, шёпот звучит вполголоса, феи, уриаши и кобольды ближе к оригиналу, исправлены перепутанные голоса. Скачать можно на странице игры. Страница мода есть и на <a href="https://www.nexusmods.com/thebloodofdawnwalker/mods/860" target="_blank" rel="noopener">Nexus Mods</a>.','/dawnwalker/'),
  ('Обновление · Dawnwalker','18 декабря 2026','Озвучка The Blood of Dawnwalker 0.9.5','Около 23 тыс. реплик переозвучены заново: новые и почищенные голоса, исправлены перепутанные голоса, длинные фразы сокращены по смыслу и укладываются в своё время без сильного ускорения. Феи и Улей кобольдов звучат по-новому. Голос Коэна обновится в следующей версии. Скачать можно на странице игры.','/dawnwalker/'),
  ('Релиз · Dawnwalker',DW_WHEN,f'Русификатор The Blood of Dawnwalker {DW_SUBS_VER} и озвучка 0.9.0 (пилот)','Свой перевод всего текста игры и озвучка всей игры, 35 тыс. реплик, у каждого персонажа свой голос. Русификатор можно скачать отдельно. Многие голоса ещё переработаем в следующих обновлениях. Скачать можно на странице игры.','/dawnwalker/'),
@@ -249,13 +249,13 @@ LIVE_JS = """<script>
 })();
 </script>"""
 # ---- Home
-ld_home=[{"@context":"https://schema.org","@type":"WebSite","name":"Vranen","alternateName":"Vranen — русская озвучка игр","url":D+"/","inLanguage":"ru"},
+ld_home=[{"@context":"https://schema.org","@type":"WebSite","name":"Vranen","alternateName":"Vranen — русский дубляж и озвучка игр","url":D+"/","inLanguage":"ru"},
  {"@context":"https://schema.org","@type":"Organization","name":"Vranen","url":D+"/","logo":D+"/icon-512.png","sameAs":["https://t.me/vranen","https://www.youtube.com/@vranen"]}]
 WISH = ('<section class="w" style="padding-bottom:56px">\n<div class="card" style="padding:32px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between">\n<div style="flex:999 1 420px;min-width:0"><h2 style="font-size:26px">Какую игру озвучить дальше?</h2>\n<p class="sub" style="margin:10px 0 0">Напишите игру, которой не хватает русской озвучки. Самые частые запросы попадут в следующие сборы. Имя и почта не нужны.</p></div>\n<a class="btn" href="{FORM_URL}" target="_blank" rel="noopener" data-goal="wish_game" style="flex:1 1 220px">Предложить игру</a>\n</div></section>\n').replace('{FORM_URL}', FORM_URL) if FORM_URL else ''
-ABOUT = '<section id="about" class="w" style="padding-bottom:72px;scroll-margin-top:16px">\n<div class="card" style="padding:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px 48px;align-items:start">\n<div><p class="kick" style="margin:0 0 10px">О проекте</p><h2 style="font-size:28px">Бесплатная ИИ-озвучка нового уровня</h2></div>\n<div class="sub" style="display:flex;flex-direction:column;gap:12px">\n<p style="margin:0">Vranen — некоммерческий проект. Наша цель — делать бесплатные русские ИИ-озвучки игр, которые звучат как настоящий дубляж, и мы верим, что это достижимо.</p>\n<p style="margin:0">The Blood of Dawnwalker — наш пилотный релиз. Первые версии не идеальны. Мы это знаем и планируем выпускать обновления, а каждая следующая игра будет звучать лучше.</p>\n<p style="margin:0">Озвучки бесплатны и такими останутся. Донаты идут на аренду видеокарт и перевод, и от них зависит, сколько игр мы успеем озвучить. Хотите больше игр на русском — <a href="/support/">поддержите проект</a>. Нашли ошибку — напишите в <a href="https://t.me/vranen">Telegram</a>.</p>\n</div></div></section>\n'
+ABOUT = '<section id="about" class="w" style="padding-bottom:72px;scroll-margin-top:16px">\n<div class="card" style="padding:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px 48px;align-items:start">\n<div><p class="kick" style="margin:0 0 10px">О проекте</p><h2 style="font-size:28px">Бесплатный нейросетевой дубляж</h2></div>\n<div class="sub" style="display:flex;flex-direction:column;gap:12px">\n<p style="margin:0">Vranen — некоммерческий проект. Наша цель — делать бесплатные русские ИИ-озвучки игр, которые звучат как настоящий дубляж, и мы верим, что это достижимо.</p>\n<p style="margin:0">The Blood of Dawnwalker — наш пилотный релиз. Первые версии не идеальны. Мы это знаем и планируем выпускать обновления, а каждая следующая игра будет звучать лучше.</p>\n<p style="margin:0">Озвучки бесплатны и такими останутся. Донаты идут на аренду видеокарт и перевод, и от них зависит, сколько игр мы успеем озвучить. Хотите больше игр на русском — <a href="/support/">поддержите проект</a>. Нашли ошибку — напишите в <a href="https://t.me/vranen">Telegram</a>.</p>\n</div></div></section>\n'
 home=f'''<section class="w hero" style="padding-top:72px;padding-bottom:48px">
-<p class="kick">Нейроозвучка игр на русский</p>
-<h1 class="u" style="margin:0;font-size:52px;line-height:1.1;max-width:900px">Русская озвучка игр. Бесплатно.</h1>
+<p class="kick">Нейросетевой дубляж игр на русский</p>
+<h1 class="u" style="margin:0;font-size:52px;line-height:1.1;max-width:900px">Русский дубляж игр. Бесплатно.</h1>
 <p class="sub" style="margin:20px 0 0;max-width:660px;font-size:19px">Полный русский дубляж там, где официального нет: перевод, субтитры и озвучка всех персонажей. Голоса синтетические, у каждого героя свой голос на всю игру.</p>
 </section>
 <section id="games" class="w" style="padding-bottom:72px;scroll-margin-top:16px">
@@ -264,11 +264,11 @@ home=f'''<section class="w hero" style="padding-top:72px;padding-bottom:48px">
 <div class="grid">
 <a class="card" href="/dawnwalker/" style="text-decoration:none;display:flex;flex-direction:column">
 <div class="cover" style="min-height:220px;background:linear-gradient(180deg,rgba(17,18,20,.05) 0%,rgba(17,18,20,.55) 55%,rgba(30,32,36,.97) 100%),url(/img/dawnwalker-cover.jpg) center 30%/cover no-repeat #1E2024" role="img" aria-label="The Blood of Dawnwalker — арт игры"><span class="chip" style="align-self:flex-start;border-color:#E3A33B;color:#E3A33B;background:rgba(17,18,20,.6)">Русификатор {DW_SUBS_VER} · озвучка {DW_VOICE_VER}</span><b>The Blood of Dawnwalker</b></div>
-<div style="padding:24px"><p class="sub" style="margin:0">Русификатор и русская озвучка: свой перевод всего текста и озвучка всей игры, 35 тыс. реплик. Можно скачать только русификатор.</p><p style="margin:14px 0 0;font-weight:600">Подробнее и скачать →</p></div>
+<div style="padding:24px"><p class="sub" style="margin:0">Русский дубляж и русификатор: свой перевод всего текста и дубляж всей игры, 35 тыс. реплик. Можно скачать только русификатор.</p><p style="margin:14px 0 0;font-weight:600">Подробнее и скачать →</p></div>
 </a>
 <a class="card" href="/mortalshell2/" style="text-decoration:none;display:flex;flex-direction:column">
 <div class="cover" style="min-height:220px;background:linear-gradient(180deg,rgba(17,18,20,.05) 0%,rgba(17,18,20,.55) 55%,rgba(30,32,36,.97) 100%),url(/img/ms2-cover.jpg) 65% 20%/cover no-repeat #1E2024" role="img" aria-label="Mortal Shell II — арт игры"><span class="chip" style="align-self:flex-start;border-color:#E3A33B;color:#E3A33B;background:rgba(17,18,20,.6)">Русификатор {MS2_VER} · озвучка {MS2_VER}</span><b>Mortal Shell II</b></div>
-<div style="padding:24px"><p class="sub" style="margin:0">Русификатор и русская озвучка: свой перевод с английского и озвучка всей игры, 2 846 реплик. Можно скачать только русификатор.</p><p style="margin:14px 0 0;font-weight:600">Подробнее и скачать →</p></div>
+<div style="padding:24px"><p class="sub" style="margin:0">Русский дубляж и русификатор: свой перевод с английского и дубляж всей игры, 2 846 реплик. Можно скачать только русификатор.</p><p style="margin:14px 0 0;font-weight:600">Подробнее и скачать →</p></div>
 </a></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin:48px 0 18px">
 <h3 style="font-family:Inter,sans-serif;font-weight:600;font-size:18px;color:#B8B2A9;margin:0">Сбор открыт</h3><a href="/support/#how" style="font-size:15px">Как работают сборы</a></div>
@@ -281,17 +281,17 @@ home=f'''<section class="w hero" style="padding-top:72px;padding-bottom:48px">
 <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin-bottom:8px"><h2>Новости</h2><a href="/news/" style="font-size:15px">Все новости и патчи</a></div>
 {''.join(news(*n) for n in NEWS)}
 </section>'''
-page('/','Vranen — бесплатная русская озвучка и русификаторы игр','Бесплатная русская нейроозвучка и русификаторы игр: The Blood of Dawnwalker и Mortal Shell II, дальше Fable и Metro 2039. Полный дубляж, у каждого персонажа свой голос.',home+LIVE_JS,ld=ld_home)
+page('/','Vranen — бесплатный русский дубляж и русификаторы игр','Бесплатный русский дубляж (нейросетевой) и русификаторы игр: The Blood of Dawnwalker и Mortal Shell II, дальше Fable и Metro 2039. Полный дубляж, у каждого персонажа свой голос.',home+LIVE_JS,ld=ld_home)
 
 # ---- Dawnwalker
-ld_dw=[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Русификатор и русская озвучка The Blood of Dawnwalker","alternateName":["Русификатор The Blood of Dawnwalker","Русская озвучка The Blood of Dawnwalker","The Blood of Dawnwalker Russian translation and voiceover"],"applicationCategory":"GameApplication","applicationSubCategory":"Мод: русская озвучка и русификатор","operatingSystem":"Windows","inLanguage":"ru","softwareVersion":DW_SUBS_VER,"url":D+"/dawnwalker/","author":{"@type":"Organization","name":"Vranen","url":D+"/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Русификатор The Blood of Dawnwalker (перевод всего текста: диалоги, интерфейс, варианты ответов, субтитры роликов) и полная русская нейроозвучка: 35 тыс. реплик, у каждого персонажа свой голос."},
+ld_dw=[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Русский дубляж и русификатор The Blood of Dawnwalker","alternateName":["Русский дубляж The Blood of Dawnwalker","Русификатор The Blood of Dawnwalker","Русская озвучка The Blood of Dawnwalker","The Blood of Dawnwalker Russian translation and voiceover"],"applicationCategory":"GameApplication","applicationSubCategory":"Мод: русская озвучка и русификатор","operatingSystem":"Windows","inLanguage":"ru","softwareVersion":DW_SUBS_VER,"url":D+"/dawnwalker/","author":{"@type":"Organization","name":"Vranen","url":D+"/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Русификатор The Blood of Dawnwalker (перевод всего текста: диалоги, интерфейс, варианты ответов, субтитры роликов) и полный русский дубляж (нейросетевой): 35 тыс. реплик, уложенных в тайминг оригинала, у каждого персонажа свой голос."},
  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vranen","item":D+"/"},{"@type":"ListItem","position":2,"name":"The Blood of Dawnwalker","item":D+"/dawnwalker/"}]}]
 dw=f'''<div class="w mut" style="padding-top:24px;font-size:14px"><a class="mut" href="/#games">Игры</a> / The Blood of Dawnwalker</div>
 <section class="w" style="padding-top:28px;padding-bottom:72px">
 <div class="card"><div class="pad" style="padding:40px;display:flex;flex-direction:column;gap:40px">
 <div style="display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between">
-<div><h1 class="u" style="margin:0;font-size:36px;line-height:1.15">Русификатор и русская озвучка The Blood of Dawnwalker</h1>
-<p class="sub" style="margin:12px 0 0;max-width:720px">Бесплатно: свой перевод всего текста игры и полная русская нейроозвучка. Русификатор можно скачать отдельно, без озвучки. Русификатор {DW_SUBS_VER}, озвучка {DW_VOICE_VER}.</p>
+<div><h1 class="u" style="margin:0;font-size:36px;line-height:1.15">Русский дубляж и русификатор The Blood of Dawnwalker</h1>
+<p class="sub" style="margin:12px 0 0;max-width:720px"><b>Полный дубляж: реплики уложены в тайминг оригинала, у героев свои голоса.</b> Бесплатно: свой перевод всего текста игры и русский дубляж (нейросетевой). Русификатор можно скачать отдельно, без озвучки. Русификатор {DW_SUBS_VER}, озвучка {DW_VOICE_VER}.</p>
 <p class="sub" style="margin:8px 0 0;max-width:720px"><b style="color:#E3A33B">Вышла озвучка 1.0.</b> Почти все реплики записаны заново, у Коэна новый голос. Это ИИ-озвучка, найденные ошибки исправим в обновлениях. Страница мода есть и на <a href="https://www.nexusmods.com/thebloodofdawnwalker/mods/860" target="_blank" rel="noopener">Nexus Mods</a>.</p></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip">Русификатор {DW_SUBS_VER}</span><span class="chip">Озвучка {DW_VOICE_VER}</span><span class="chip">35 тыс. реплик</span><span class="chip">34 часа речи</span><span class="chip">Steam</span><span class="chip">Бесплатно</span></div>
 </div>
@@ -323,7 +323,7 @@ dw=f'''<div class="w mut" style="padding-top:24px;font-size:14px"><a class="mut"
 </div></div>
 <p class="mut" style="font-size:14px;margin:20px 0 0">The Blood of Dawnwalker — ролевая игра от Rebel Wolves. Официальной русской локализации нет; это любительский перевод и озвучка, не связанные с разработчиками.</p>
 </section>'''
-page('/dawnwalker/','Русификатор и русская озвучка The Blood of Dawnwalker — скачать бесплатно | Vranen','Русификатор The Blood of Dawnwalker: свой перевод диалогов, интерфейса и субтитров. И полная русская озвучка всей игры, 35 тыс. реплик. Можно скачать только русификатор. Бесплатно.',dw,active='Игры',ld=ld_dw,og_title='Русификатор и русская озвучка The Blood of Dawnwalker — бесплатно')
+page('/dawnwalker/','Русский дубляж и русификатор The Blood of Dawnwalker — русская озвучка, скачать бесплатно | Vranen','Русский дубляж The Blood of Dawnwalker (нейросетевой): озвучка всей игры, 35 тыс. реплик в тайминг оригинала, свои голоса у героев. Плюс русификатор: свой перевод диалогов, интерфейса и субтитров. Можно скачать только русификатор. Бесплатно.',dw,active='Игры',ld=ld_dw,og_title='Русский дубляж и русификатор The Blood of Dawnwalker — бесплатно')
 
 # ---- Mortal Shell II
 def ms2_blocks():
@@ -338,15 +338,15 @@ def ms2_blocks():
     return video, dl
 MS2_VIDEO, MS2_DL = ms2_blocks()
 NX = (f' Страница мода есть и на <a href="{MS2["nexus"]}" target="_blank" rel="noopener">Nexus Mods</a>.' if MS2['nexus'] else '')
-ld_ms2=[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Русификатор и русская озвучка Mortal Shell II","alternateName":["Русификатор Mortal Shell II","Русская озвучка Mortal Shell II","Русификатор Mortal Shell 2","Русская озвучка Mortal Shell 2"],"applicationCategory":"GameApplication","applicationSubCategory":"Мод: русская озвучка и русификатор","operatingSystem":"Windows","inLanguage":"ru","softwareVersion":MS2_VER,"url":D+"/mortalshell2/","author":{"@type":"Organization","name":"Vranen","url":D+"/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Русификатор Mortal Shell II (свой перевод диалогов, записок, описаний и подсказок с английского) и полная русская нейроозвучка: 2 846 реплик и вступительный ролик, у главных персонажей свои голоса."},
+ld_ms2=[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Русский дубляж и русификатор Mortal Shell II","alternateName":["Русский дубляж Mortal Shell II","Русский дубляж Mortal Shell 2","Русификатор Mortal Shell II","Русская озвучка Mortal Shell II","Русификатор Mortal Shell 2","Русская озвучка Mortal Shell 2"],"applicationCategory":"GameApplication","applicationSubCategory":"Мод: русская озвучка и русификатор","operatingSystem":"Windows","inLanguage":"ru","softwareVersion":MS2_VER,"url":D+"/mortalshell2/","author":{"@type":"Organization","name":"Vranen","url":D+"/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Русификатор Mortal Shell II (свой перевод диалогов, записок, описаний и подсказок с английского) и полный русский дубляж (нейросетевой): 2 846 реплик в тайминг оригинала и вступительный ролик, у главных персонажей свои голоса."},
  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vranen","item":D+"/"},{"@type":"ListItem","position":2,"name":"Mortal Shell II","item":D+"/mortalshell2/"}]}]
 ms2=f'''<div class="w mut" style="padding-top:24px;font-size:14px"><a class="mut" href="/#games">Игры</a> / Mortal Shell II</div>
 <section class="w" style="padding-top:28px;padding-bottom:72px">
 <div class="card"><div class="pad" style="padding:40px;display:flex;flex-direction:column;gap:40px">
 <div style="display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between">
-<div><h1 class="u" style="margin:0;font-size:36px;line-height:1.15">Русификатор и русская озвучка Mortal Shell II</h1>
-<p class="sub" style="margin:12px 0 0;max-width:720px">Бесплатно: свой перевод текста игры с английского и полная русская нейроозвучка. Русификатор можно скачать отдельно, без озвучки. Версия {MS2_VER}.</p>
-<p class="sub" style="margin:8px 0 0;max-width:720px">Это ИИ-озвучка: голоса синтетические. Найденные ошибки исправим в обновлениях, пишите в <a href="https://t.me/vranen">Telegram</a>.{NX}</p></div>
+<div><h1 class="u" style="margin:0;font-size:36px;line-height:1.15">Русский дубляж и русификатор Mortal Shell II</h1>
+<p class="sub" style="margin:12px 0 0;max-width:720px"><b>Полный дубляж: реплики уложены в тайминг оригинала, у героев свои голоса.</b> Бесплатно: свой перевод текста игры с английского и русский дубляж (нейросетевой). Русификатор можно скачать отдельно, без озвучки. Версия {MS2_VER}.</p>
+<p class="sub" style="margin:8px 0 0;max-width:720px">Голоса нейросетевые (ИИ). Найденные ошибки исправим в обновлениях, пишите в <a href="https://t.me/vranen">Telegram</a>.{NX}</p></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip">Русификатор {MS2_VER}</span><span class="chip">Озвучка {MS2_VER}</span><span class="chip">2 846 реплик</span><span class="chip">32 своих голоса</span><span class="chip">Steam</span><span class="chip">Бесплатно</span></div>
 </div>
 <img src="/img/ms2-banner.jpg" width="1280" height="720" alt="Mortal Shell II — русская ИИ-озвучка и русификатор" style="width:100%;height:auto;border-radius:12px;display:block">
@@ -379,7 +379,7 @@ ms2=f'''<div class="w mut" style="padding-top:24px;font-size:14px"><a class="mut
 </div></div>
 <p class="mut" style="font-size:14px;margin:20px 0 0">Mortal Shell II — экшен-RPG от Cold Symmetry. Это любительский перевод и озвучка, не связанные с разработчиками.</p>
 </section>'''
-page('/mortalshell2/','Русификатор и русская озвучка Mortal Shell II — скачать бесплатно | Vranen','Русификатор Mortal Shell II: свой перевод с английского. И полная русская озвучка игры, 2 846 реплик и вступительный ролик. Можно скачать только русификатор. Бесплатно.',ms2,active='Игры',ld=ld_ms2,og_title='Русификатор и русская озвучка Mortal Shell II — бесплатно')
+page('/mortalshell2/','Русский дубляж и русификатор Mortal Shell II — русская озвучка, скачать бесплатно | Vranen','Русский дубляж Mortal Shell II (нейросетевой): озвучка всех 2 846 реплик в тайминг оригинала и вступительного ролика, свои голоса у героев. Плюс русификатор: свой перевод с английского. Можно скачать только русификатор. Бесплатно.',ms2,active='Игры',ld=ld_ms2,og_title='Русский дубляж и русификатор Mortal Shell II — бесплатно')
 
 # ---- News
 nw=f'''<section class="w" style="max-width:880px;padding-top:64px;padding-bottom:56px">
