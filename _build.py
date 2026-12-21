@@ -37,8 +37,8 @@ MS2_GAME_BUILD = '27498299'  # сборка Steam, обновление 18.12.20
 MS2 = dict(date='21 декабря 2026', video='', nexus='')  # video — id ролика YouTube, nexus — страница мода
 MS2_GH = 'https://github.com/chumak-sergey94/vranen-site/releases/download/mortalshell2-1.0/'
 MS2_PACKS = [
-    dict(key='subs', title=f'Русификатор {MS2_VER}', file='MS2_Rus_Text_1.0.zip', note='Только наш перевод текста, английская озвучка остаётся.', github=MS2_GH+'MS2_Rus_Text_1.0.zip', nexus='', yandex='', sha256='5ca75f18927b49bc6291aa5cfb1eff4a23ca9c0d6cd872c6a21734f9b3593211', size='0,5 МБ'),
-    dict(key='full', title=f'Русификатор {MS2_VER} + озвучка {MS2_VER}', file='MS2_Rus_Voice_1.0.zip', note='Полный комплект: наш перевод и русская озвучка всей игры.', github=MS2_GH+'MS2_Rus_Voice_1.0.zip', nexus='', yandex='', sha256='63ae33770b3d758d67186445aa215c3ec815a172420e111afd1ef26aeb9d5572', size='142 МБ'),
+    dict(key='subs', title=f'Русификатор {MS2_VER}', file='MS2_Rus_Text_1.0.zip', note='Только наш перевод текста, английская озвучка остаётся.', github=MS2_GH+'MS2_Rus_Text_1.0.zip', nexus='', yandex='', sha256='027826c3b4bbeedaaaa495d2643a100961f185f694943fde88280d3e95690d94', size='0,5 МБ'),
+    dict(key='full', title=f'Русификатор {MS2_VER} + озвучка {MS2_VER}', file='MS2_Rus_Voice_1.0.zip', note='Полный комплект: наш перевод и русская озвучка всей игры.', github=MS2_GH+'MS2_Rus_Voice_1.0.zip', nexus='', yandex='', sha256='1b32a4e3290f41fb3202926ce5273ef233138b3106e2806ed563e4b8d627baef', size='142 МБ'),
 ]
 FORM_URL = 'https://forms.yandex.ru/u/6b1fa9ab902902f5fb760377'   # ссылка на Яндекс Форму «Какую игру озвучить»
 
