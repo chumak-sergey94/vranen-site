@@ -80,6 +80,22 @@
       "file": "DW_RusVoice_1.0_часть2.zip",
       "size": 640228492,
       "sha256": "3530de5440aefffff97f293234ea70620cd003a845c43a6bdb7c0b443ebe1c89"
+    },
+    {
+      "game": "Mortal Shell II",
+      "kind": "subs",
+      "version": "русификатор 1.0",
+      "file": "MS2_Rus_Text_1.0.zip",
+      "size": 491307,
+      "sha256": "5ca75f18927b49bc6291aa5cfb1eff4a23ca9c0d6cd872c6a21734f9b3593211"
+    },
+    {
+      "game": "Mortal Shell II",
+      "kind": "full",
+      "version": "русификатор 1.0 + озвучка 1.0",
+      "file": "MS2_Rus_Voice_1.0.zip",
+      "size": 148763003,
+      "sha256": "63ae33770b3d758d67186445aa215c3ec815a172420e111afd1ef26aeb9d5572"
     }
   ]
 }

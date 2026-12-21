@@ -2,7 +2,7 @@ import re
 import pathlib, json, datetime
 OUT = pathlib.Path(__file__).resolve().parent; ACC = '#E3A33B'
 D = 'https://vranen.com'
-TODAY = '2026-12-19'
+TODAY = '2026-12-21'
 YM_ID = '115069558'   # номер счётчика Яндекс.Метрики
 GA_ID = ''   # G-XXXXXXX из Google Analytics 4
 YA_VERIFY = '173094715894f8be'
@@ -30,6 +30,15 @@ DW = dict(date='15 декабря 2026', installer='', video='uRBn905etH0')  # v
 DW_PACKS = [
     dict(key='subs', title=f'Русификатор {DW_SUBS_VER}', file='DW_RusText_1.0.0.zip', note='Только перевод всего текста, английская озвучка остаётся.', github='https://github.com/chumak-sergey94/vranen-site/releases/download/dawnwalker-1.0/DW_RusText_1.0.0.zip', nexus='https://www.nexusmods.com/thebloodofdawnwalker/mods/860?tab=files', yandex='https://disk.yandex.ru/d/2uq2KRw9HsKoLQ', sha256='67039001369afa19718ecb001471785f34938cd15a414c5dc3232aa55227aa9f', size='8 МБ', yandex_note='На Яндекс Диске нужен файл DW_RusText_1.0.0.zip.'),
     dict(key='full', title=f'Русификатор {DW_SUBS_VER} + озвучка {DW_VOICE_VER}', file='DW_RusText_1.0.0_RusVoice_1.0.zip', note='Полный комплект: перевод и русская озвучка всей игры. На Яндекс Диске версия 1.0 появится позже.', github='https://github.com/chumak-sergey94/vranen-site/releases/download/dawnwalker-1.0/DW_RusText_1.0.0_RusVoice_1.0.zip', nexus='https://www.nexusmods.com/thebloodofdawnwalker/mods/860?tab=files', yandex='', sha256='0dc0a61ff5a2713f56cd7f2fc658e62da687ad60b29f20ecb5b5861c785816ee', size='1,2 ГБ', yandex_parts=2, yandex_note='На Яндекс Диске скачайте DW_RusText_1.0.0_RusVoice_1.0_часть1.zip и DW_RusVoice_1.0_часть2.zip и распакуйте в одну папку.'),
+]
+# ---- Mortal Shell II (выпуск 21.12.2026)
+MS2_VER = '1.0'
+MS2_GAME_BUILD = '27498299'  # сборка Steam, обновление 18.12.2026
+MS2 = dict(date='21 декабря 2026', video='', nexus='')  # video — id ролика YouTube, nexus — страница мода
+MS2_GH = 'https://github.com/chumak-sergey94/vranen-site/releases/download/mortalshell2-1.0/'
+MS2_PACKS = [
+    dict(key='subs', title=f'Русификатор {MS2_VER}', file='MS2_Rus_Text_1.0.zip', note='Только наш перевод текста, английская озвучка остаётся.', github=MS2_GH+'MS2_Rus_Text_1.0.zip', nexus='', yandex='', sha256='5ca75f18927b49bc6291aa5cfb1eff4a23ca9c0d6cd872c6a21734f9b3593211', size='0,5 МБ'),
+    dict(key='full', title=f'Русификатор {MS2_VER} + озвучка {MS2_VER}', file='MS2_Rus_Voice_1.0.zip', note='Полный комплект: наш перевод и русская озвучка всей игры.', github=MS2_GH+'MS2_Rus_Voice_1.0.zip', nexus='', yandex='', sha256='63ae33770b3d758d67186445aa215c3ec815a172420e111afd1ef26aeb9d5572', size='142 МБ'),
 ]
 FORM_URL = 'https://forms.yandex.ru/u/6b1fa9ab902902f5fb760377'   # ссылка на Яндекс Форму «Какую игру озвучить»
 
@@ -128,25 +137,26 @@ def page(path, title, desc, body, active='', ld=None, og_title=None):
     f.parent.mkdir(parents=True, exist_ok=True); f.write_text(html)
 
 
+def pack(pk):
+    yp = pk.get('yandex_parts', 0)
+    links = [(n,u) for n,u in (('GitHub',pk['github']),(f'Яндекс Диск ({yp} части)' if yp else 'Яндекс Диск',pk['yandex']),('Nexus Mods',pk['nexus'])) if u]
+    size = f' · {pk["size"]}' if pk['size'] else ''
+    h = f'<div class="pk"><p style="margin:0;font-weight:600">{pk["title"]}{size}</p><p class="sub" style="margin:0;font-size:14px">{pk["note"]}</p>'
+    if links:
+        items = ''.join(f'<a href="{u}" data-goal="download_click">Скачать с {n.replace("Яндекс Диск","Яндекс Диска")}</a>' for n,u in links)
+        h += f'<details class="dd"><summary class="btn">Скачать <span aria-hidden="true">▾</span></summary><div class="ddm">{items}</div></details>'
+        if pk['yandex'] and pk.get('yandex_note'): h += f'<p class="mut" style="margin:0;font-size:13px">{pk["yandex_note"]}</p>'
+        if pk['sha256'] and not (yp and not pk['github']): h += f'<p class="mut" style="margin:0;font-size:12px;word-break:break-all">SHA-256: <code>{pk["sha256"]}</code></p>'
+    else:
+        h += '<a class="btn" aria-disabled="true" data-goal="download_click">Скоро</a>'
+    return h + '</div>'
+
 def dw_blocks():
     when = DW['date'] or 'скоро'
     if DW['video']:
         video = f'<div style="aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid #2A2C30"><iframe src="https://www.youtube-nocookie.com/embed/{DW["video"]}" title="Трейлер The Blood of Dawnwalker с русской озвучкой" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0"></iframe></div>'
     else:
         video = '<div style="aspect-ratio:16/9;border-radius:12px;background:#0B0C0D;border:1px solid #2A2C30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px"><p style="margin:0;font-size:18px">Ролик со сравнением оригинала и русской озвучки скоро выйдет</p><a class="btn ghost" href="https://www.youtube.com/@vranen">YouTube-канал @vranen</a></div>'
-    def pack(pk):
-        yp = pk.get('yandex_parts', 0)
-        links = [(n,u) for n,u in (('GitHub',pk['github']),(f'Яндекс Диск ({yp} части)' if yp else 'Яндекс Диск',pk['yandex']),('Nexus Mods',pk['nexus'])) if u]
-        size = f' · {pk["size"]}' if pk['size'] else ''
-        h = f'<div class="pk"><p style="margin:0;font-weight:600">{pk["title"]}{size}</p><p class="sub" style="margin:0;font-size:14px">{pk["note"]}</p>'
-        if links:
-            items = ''.join(f'<a href="{u}" data-goal="download_click">Скачать с {n.replace("Яндекс Диск","Яндекс Диска")}</a>' for n,u in links)
-            h += f'<details class="dd"><summary class="btn">Скачать <span aria-hidden="true">▾</span></summary><div class="ddm">{items}</div></details>'
-            if pk['yandex'] and pk.get('yandex_note'): h += f'<p class="mut" style="margin:0;font-size:13px">{pk["yandex_note"]}</p>'
-            if pk['sha256'] and not (yp and not pk['github']): h += f'<p class="mut" style="margin:0;font-size:12px;word-break:break-all">SHA-256: <code>{pk["sha256"]}</code></p>'
-        else:
-            h += '<a class="btn" aria-disabled="true" data-goal="download_click">Скоро</a>'
-        return h + '</div>'
     dl = ''.join(pack(pk) for pk in DW_PACKS)
     dl += "<script>document.addEventListener('click',function(e){document.querySelectorAll('details.dd[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})})</script>"
     dl += f'<p class="mut" style="margin:0;font-size:14px">Проверено на версии игры {DW_GAME_VER} (сборка {DW_GAME_BUILD}).</p>'
@@ -195,6 +205,7 @@ DW_WHEN, DW_VIDEO, DW_DL = dw_blocks()
 def news(tag, date, title, text, href):
     return f'<article class="n"><div class="d"><b>{tag}</b>{date}</div><div class="x"><h3><a href="{href}" style="text-decoration:none">{title}</a></h3><p class="sub" style="margin:6px 0 0">{text}</p></div></article>\n'
 NEWS = [
+ ('Релиз · Mortal Shell II','21 декабря 2026','Русификатор и озвучка Mortal Shell II 1.0','Свой перевод текста игры с английского и русская озвучка всех 2 846 реплик и вступительного ролика. У главных персонажей свои голоса. Русификатор можно скачать отдельно. Скачать можно на странице игры.','/mortalshell2/'),
  ('Релиз · Dawnwalker','19 декабря 2026',f'Озвучка The Blood of Dawnwalker {DW_VOICE_VER}','Почти все 35 тыс. реплик записаны заново, у Коэна новый голос. Реплики укладываются в тайминг оригинала и больше не наезжают друг на друга, шёпот звучит вполголоса, феи, уриаши и кобольды ближе к оригиналу, исправлены перепутанные голоса. Скачать можно на странице игры. Страница мода есть и на <a href="https://www.nexusmods.com/thebloodofdawnwalker/mods/860" target="_blank" rel="noopener">Nexus Mods</a>.','/dawnwalker/'),
  ('Обновление · Dawnwalker','18 декабря 2026','Озвучка The Blood of Dawnwalker 0.9.5','Около 23 тыс. реплик переозвучены заново: новые и почищенные голоса, исправлены перепутанные голоса, длинные фразы сокращены по смыслу и укладываются в своё время без сильного ускорения. Феи и Улей кобольдов звучат по-новому. Голос Коэна обновится в следующей версии. Скачать можно на странице игры.','/dawnwalker/'),
  ('Релиз · Dawnwalker',DW_WHEN,f'Русификатор The Blood of Dawnwalker {DW_SUBS_VER} и озвучка 0.9.0 (пилот)','Свой перевод всего текста игры и озвучка всей игры, 35 тыс. реплик, у каждого персонажа свой голос. Русификатор можно скачать отдельно. Многие голоса ещё переработаем в следующих обновлениях. Скачать можно на странице игры.','/dawnwalker/'),
@@ -254,6 +265,10 @@ home=f'''<section class="w hero" style="padding-top:72px;padding-bottom:48px">
 <a class="card" href="/dawnwalker/" style="text-decoration:none;display:flex;flex-direction:column">
 <div class="cover" style="min-height:220px;background:linear-gradient(180deg,rgba(17,18,20,.05) 0%,rgba(17,18,20,.55) 55%,rgba(30,32,36,.97) 100%),url(/img/dawnwalker-cover.jpg) center 30%/cover no-repeat #1E2024" role="img" aria-label="The Blood of Dawnwalker — арт игры"><span class="chip" style="align-self:flex-start;border-color:#E3A33B;color:#E3A33B;background:rgba(17,18,20,.6)">Русификатор {DW_SUBS_VER} · озвучка {DW_VOICE_VER}</span><b>The Blood of Dawnwalker</b></div>
 <div style="padding:24px"><p class="sub" style="margin:0">Русификатор и русская озвучка: свой перевод всего текста и озвучка всей игры, 35 тыс. реплик. Можно скачать только русификатор.</p><p style="margin:14px 0 0;font-weight:600">Подробнее и скачать →</p></div>
+</a>
+<a class="card" href="/mortalshell2/" style="text-decoration:none;display:flex;flex-direction:column">
+<div class="cover" style="min-height:220px;background:linear-gradient(180deg,rgba(17,18,20,.05) 0%,rgba(17,18,20,.55) 55%,rgba(30,32,36,.97) 100%),url(/img/ms2-cover.jpg) 65% 20%/cover no-repeat #1E2024" role="img" aria-label="Mortal Shell II — арт игры"><span class="chip" style="align-self:flex-start;border-color:#E3A33B;color:#E3A33B;background:rgba(17,18,20,.6)">Русификатор {MS2_VER} · озвучка {MS2_VER}</span><b>Mortal Shell II</b></div>
+<div style="padding:24px"><p class="sub" style="margin:0">Русификатор и русская озвучка: свой перевод с английского и озвучка всей игры, 2 846 реплик. Можно скачать только русификатор.</p><p style="margin:14px 0 0;font-weight:600">Подробнее и скачать →</p></div>
 </a></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin:48px 0 18px">
 <h3 style="font-family:Inter,sans-serif;font-weight:600;font-size:18px;color:#B8B2A9;margin:0">Сбор открыт</h3><a href="/support/#how" style="font-size:15px">Как работают сборы</a></div>
@@ -266,7 +281,7 @@ home=f'''<section class="w hero" style="padding-top:72px;padding-bottom:48px">
 <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin-bottom:8px"><h2>Новости</h2><a href="/news/" style="font-size:15px">Все новости и патчи</a></div>
 {''.join(news(*n) for n in NEWS)}
 </section>'''
-page('/','Vranen — бесплатная русская озвучка и русификаторы игр','Бесплатная русская нейроозвучка и русификаторы игр: The Blood of Dawnwalker, дальше Fable и Metro 2039. Полный дубляж, у каждого персонажа свой голос.',home+LIVE_JS,ld=ld_home)
+page('/','Vranen — бесплатная русская озвучка и русификаторы игр','Бесплатная русская нейроозвучка и русификаторы игр: The Blood of Dawnwalker и Mortal Shell II, дальше Fable и Metro 2039. Полный дубляж, у каждого персонажа свой голос.',home+LIVE_JS,ld=ld_home)
 
 # ---- Dawnwalker
 ld_dw=[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Русификатор и русская озвучка The Blood of Dawnwalker","alternateName":["Русификатор The Blood of Dawnwalker","Русская озвучка The Blood of Dawnwalker","The Blood of Dawnwalker Russian translation and voiceover"],"applicationCategory":"GameApplication","applicationSubCategory":"Мод: русская озвучка и русификатор","operatingSystem":"Windows","inLanguage":"ru","softwareVersion":DW_SUBS_VER,"url":D+"/dawnwalker/","author":{"@type":"Organization","name":"Vranen","url":D+"/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Русификатор The Blood of Dawnwalker (перевод всего текста: диалоги, интерфейс, варианты ответов, субтитры роликов) и полная русская нейроозвучка: 35 тыс. реплик, у каждого персонажа свой голос."},
@@ -309,6 +324,61 @@ dw=f'''<div class="w mut" style="padding-top:24px;font-size:14px"><a class="mut"
 <p class="mut" style="font-size:14px;margin:20px 0 0">The Blood of Dawnwalker — ролевая игра от Rebel Wolves. Официальной русской локализации нет; это любительский перевод и озвучка, не связанные с разработчиками.</p>
 </section>'''
 page('/dawnwalker/','Русификатор и русская озвучка The Blood of Dawnwalker — скачать бесплатно | Vranen','Русификатор The Blood of Dawnwalker: свой перевод диалогов, интерфейса и субтитров. И полная русская озвучка всей игры, 35 тыс. реплик. Можно скачать только русификатор. Бесплатно.',dw,active='Игры',ld=ld_dw,og_title='Русификатор и русская озвучка The Blood of Dawnwalker — бесплатно')
+
+# ---- Mortal Shell II
+def ms2_blocks():
+    if MS2['video']:
+        video = f'<div style="aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid #2A2C30"><iframe src="https://www.youtube-nocookie.com/embed/{MS2["video"]}" title="Трейлер Mortal Shell II с русской озвучкой" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0"></iframe></div>'
+    else:
+        video = '<div style="aspect-ratio:16/9;border-radius:12px;background:#0B0C0D;border:1px solid #2A2C30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px"><p style="margin:0;font-size:18px">Трейлер с русской озвучкой скоро появится</p><a class="btn ghost" href="https://www.youtube.com/@vranen">YouTube-канал @vranen</a></div>'
+    packs = [dict(pk, nexus=MS2['nexus'] and MS2['nexus']+'?tab=files') for pk in MS2_PACKS]
+    dl = ''.join(pack(pk) for pk in packs)
+    dl += "<script>document.addEventListener('click',function(e){document.querySelectorAll('details.dd[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})})</script>"
+    dl += f'<p class="mut" style="margin:0;font-size:14px">Проверено на Steam-версии игры (сборка {MS2_GAME_BUILD}, обновление от 18 декабря 2026).</p>'
+    return video, dl
+MS2_VIDEO, MS2_DL = ms2_blocks()
+NX = (f' Страница мода есть и на <a href="{MS2["nexus"]}" target="_blank" rel="noopener">Nexus Mods</a>.' if MS2['nexus'] else '')
+ld_ms2=[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Русификатор и русская озвучка Mortal Shell II","alternateName":["Русификатор Mortal Shell II","Русская озвучка Mortal Shell II","Русификатор Mortal Shell 2","Русская озвучка Mortal Shell 2"],"applicationCategory":"GameApplication","applicationSubCategory":"Мод: русская озвучка и русификатор","operatingSystem":"Windows","inLanguage":"ru","softwareVersion":MS2_VER,"url":D+"/mortalshell2/","author":{"@type":"Organization","name":"Vranen","url":D+"/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Русификатор Mortal Shell II (свой перевод диалогов, записок, описаний и подсказок с английского) и полная русская нейроозвучка: 2 846 реплик и вступительный ролик, у главных персонажей свои голоса."},
+ {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vranen","item":D+"/"},{"@type":"ListItem","position":2,"name":"Mortal Shell II","item":D+"/mortalshell2/"}]}]
+ms2=f'''<div class="w mut" style="padding-top:24px;font-size:14px"><a class="mut" href="/#games">Игры</a> / Mortal Shell II</div>
+<section class="w" style="padding-top:28px;padding-bottom:72px">
+<div class="card"><div class="pad" style="padding:40px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between">
+<div><h1 class="u" style="margin:0;font-size:36px;line-height:1.15">Русификатор и русская озвучка Mortal Shell II</h1>
+<p class="sub" style="margin:12px 0 0;max-width:720px">Бесплатно: свой перевод текста игры с английского и полная русская нейроозвучка. Русификатор можно скачать отдельно, без озвучки. Версия {MS2_VER}.</p>
+<p class="sub" style="margin:8px 0 0;max-width:720px">Это ИИ-озвучка: голоса синтетические. Найденные ошибки исправим в обновлениях, пишите в <a href="https://t.me/vranen">Telegram</a>.{NX}</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip">Русификатор {MS2_VER}</span><span class="chip">Озвучка {MS2_VER}</span><span class="chip">2 846 реплик</span><span class="chip">32 своих голоса</span><span class="chip">Steam</span><span class="chip">Бесплатно</span></div>
+</div>
+<div><h2 style="font-size:22px;font-weight:500;margin:0 0 16px">Трейлер</h2>
+{MS2_VIDEO}</div>
+<div class="grid" style="gap:32px">
+<div><h3>Что переведено</h3><ul style="margin:0 0 28px;padding-left:20px;display:flex;flex-direction:column;gap:8px">
+<li>Все диалоги и субтитры</li><li>Записки, задания и лор</li><li>Предметы, умения и описания</li><li>Подсказки, обучение и названия мест</li></ul>
+<p class="mut" style="margin:-16px 0 28px;font-size:14px">В игре есть официальный русский текст. Мы перевели заново с английского, чтобы сохранить манеру речи персонажей и единые термины. Меню и настройки остались официальными.</p>
+<h3>Что озвучено</h3><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px">
+<li>Все разговорные реплики, 2 846 штук</li><li>Вступительный ролик</li>
+<li>У главных персонажей свои голоса, у массовки — голоса по типажам</li></ul>
+<p class="mut" style="margin:12px 0 0;font-size:14px">Стоны, вздохи и крики без слов звучат из оригинала. Финальный ролик пока на английском: там голос смешан с музыкой.</p>
+</div>
+<div id="download" style="background:#1E2024;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<h3 style="margin:0">Скачать русификатор и озвучку</h3>
+{MS2_DL}
+<p class="mut" style="margin:0;font-size:14px">Скачали архив не у нас? <a href="/check/">Проверьте его подлинность</a>.</p>
+</div></div>
+<div class="grid" style="gap:32px">
+<div><h3>Как установить</h3><ol class="steps">
+<li><span class="k">1</span><span>Скачайте нужный архив — только русификатор или русификатор с озвучкой.</span></li>
+<li><span class="k">2</span><span>Распакуйте его в папку игры (ту, где лежат <code>MortalShell2</code> и <code>Engine</code>) и согласитесь объединить папки. Файлы окажутся в <code>MortalShell2\\Content\\Paks\\~mods</code>.</span></li>
+<li><span class="k">3</span><span>В настройках игры выберите русский язык.</span></li></ol>
+<p class="mut" style="margin:18px 0 0;font-size:14px">Папку игры в Steam можно открыть так: ПКМ по игре → «Управление» → «Просмотреть локальные файлы». Подробности — в файле ПРОЧТИ в архиве.</p>
+<p class="mut" style="margin:8px 0 0;font-size:14px">Чтобы удалить, уберите наши файлы <code>MS2_Rus*</code> из <code>MortalShell2\\Content\\Paks\\~mods</code>.</p></div>
+<div><h3>Что нового</h3><div style="border-left:2px solid #E3A33B;padding-left:16px"><p style="margin:0;font-weight:600">Русификатор и озвучка {MS2_VER} · {MS2['date']}</p><p class="sub" style="margin:4px 0 0">Первый выпуск: свой перевод текста игры и озвучка всех 2 846 реплик и вступительного ролика. Реплики укладываются в тайминг оригинала. Проверено на сборке игры {MS2_GAME_BUILD}.</p></div>
+<p style="margin:16px 0 0"><a href="/news/">Все новости</a></p></div>
+</div>
+</div></div>
+<p class="mut" style="font-size:14px;margin:20px 0 0">Mortal Shell II — экшен-RPG от Cold Symmetry. Это любительский перевод и озвучка, не связанные с разработчиками.</p>
+</section>'''
+page('/mortalshell2/','Русификатор и русская озвучка Mortal Shell II — скачать бесплатно | Vranen','Русификатор Mortal Shell II: свой перевод с английского. И полная русская озвучка игры, 2 846 реплик и вступительный ролик. Можно скачать только русификатор. Бесплатно.',ms2,active='Игры',ld=ld_ms2,og_title='Русификатор и русская озвучка Mortal Shell II — бесплатно')
 
 # ---- News
 nw=f'''<section class="w" style="max-width:880px;padding-top:64px;padding-bottom:56px">
@@ -398,6 +468,6 @@ import shutil; shutil.rmtree(OUT/'404-tmp')
 (OUT/'CNAME').write_text('vranen.com')
 (OUT/'.nojekyll').write_text('')
 (OUT/'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {D}/sitemap.xml\n')
-urls=[('/','1.0'),('/dawnwalker/','1.0'),('/news/','0.6'),('/support/','0.5'),('/check/','0.3')]
+urls=[('/','1.0'),('/dawnwalker/','1.0'),('/mortalshell2/','1.0'),('/news/','0.6'),('/support/','0.5'),('/check/','0.3')]
 (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{D}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n' for u,p in urls)+'</urlset>\n')
 print('ok')
