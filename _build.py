@@ -34,7 +34,7 @@ DW_PACKS = [
 # ---- Mortal Shell II (выпуск 21.12.2026)
 MS2_VER = '1.0'
 MS2_GAME_BUILD = '27498299'  # сборка Steam, обновление 18.12.2026
-MS2 = dict(date='21 декабря 2026', video='', nexus='')  # video — id ролика YouTube, nexus — страница мода
+MS2 = dict(date='21 декабря 2026', video='', nexus='https://www.nexusmods.com/mortalshell2/mods/648')  # video — id ролика YouTube, nexus — страница мода
 MS2_GH = 'https://github.com/chumak-sergey94/vranen-site/releases/download/mortalshell2-1.0/'
 MS2_PACKS = [
     dict(key='subs', title=f'Русификатор {MS2_VER}', file='MS2_Rus_Text_1.0.zip', note='Только наш перевод текста, английская озвучка остаётся.', github=MS2_GH+'MS2_Rus_Text_1.0.zip', nexus='', yandex='', sha256='027826c3b4bbeedaaaa495d2643a100961f185f694943fde88280d3e95690d94', size='0,5 МБ'),
