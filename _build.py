@@ -349,6 +349,7 @@ ms2=f'''<div class="w mut" style="padding-top:24px;font-size:14px"><a class="mut
 <p class="sub" style="margin:8px 0 0;max-width:720px">Это ИИ-озвучка: голоса синтетические. Найденные ошибки исправим в обновлениях, пишите в <a href="https://t.me/vranen">Telegram</a>.{NX}</p></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip">Русификатор {MS2_VER}</span><span class="chip">Озвучка {MS2_VER}</span><span class="chip">2 846 реплик</span><span class="chip">32 своих голоса</span><span class="chip">Steam</span><span class="chip">Бесплатно</span></div>
 </div>
+<img src="/img/ms2-banner.jpg" width="1280" height="720" alt="Mortal Shell II — ИИ-озвучка и русификатор" style="width:100%;height:auto;border-radius:12px;display:block">
 <div><h2 style="font-size:22px;font-weight:500;margin:0 0 16px">Трейлер</h2>
 {MS2_VIDEO}</div>
 <div class="grid" style="gap:32px">
