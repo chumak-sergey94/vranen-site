@@ -82,6 +82,14 @@
       "sha256": "3530de5440aefffff97f293234ea70620cd003a845c43a6bdb7c0b443ebe1c89"
     },
     {
+      "game": "The Blood of Dawnwalker",
+      "kind": "full",
+      "version": "русификатор 1.0.0 + дубляж 1.1.0",
+      "file": "DW_RusText_1.0.0_RusVoice_1.1.0.zip",
+      "size": 1133571136,
+      "sha256": "e775663b72fcab6e6078f4acfbe5c4b2616bbd585efb0bcd0c0488e9a83a6559"
+    },
+    {
       "game": "Mortal Shell II",
       "kind": "subs",
       "version": "русификатор 1.0",
