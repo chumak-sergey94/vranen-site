@@ -422,14 +422,14 @@ page('/support/','Поддержать Vranen — расходы и сборы �
 # ---- Check file
 ck = """<section class="w" style="max-width:880px;padding-top:64px;padding-bottom:56px">
 <h1 class="u" style="margin:0;font-size:40px">Проверить файл</h1>
-<p class="sub" style="margin:12px 0 28px">Убедитесь, что озвучка скачана у нас и не подменена: перетащите сюда файл пака (например, <code>DW_RusVoice_P.pak</code>). Файл никуда не загружается — отпечаток SHA-256 считается прямо в вашем браузере.</p>
+<p class="sub" style="margin:12px 0 28px">Убедитесь, что озвучка скачана у нас и не подменена: перетащите сюда скачанный архив .zip (например, <code>@ZIP@</code>). Распаковывать его не нужно. Файл никуда не загружается — отпечаток SHA-256 считается прямо в вашем браузере.</p>
 <label id="drop" for="f" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:200px;border:2px dashed #3A3C40;border-radius:16px;padding:24px;text-align:center;cursor:pointer">
-<span style="font-size:18px;font-weight:600">Перетащите файл сюда</span><span class="mut">или нажмите, чтобы выбрать</span>
+<span style="font-size:18px;font-weight:600">Перетащите архив сюда</span><span class="mut">или нажмите, чтобы выбрать</span>
 <input id="f" type="file" style="position:absolute;width:1px;height:1px;opacity:0">
 </label>
 <div id="prog" hidden style="margin-top:24px"><div style="display:flex;justify-content:space-between;font-size:15px"><span id="pname"></span><span id="ppct">0%</span></div><div class="bar" style="margin-top:8px"><i id="pbar" style="width:0"></i></div></div>
 <div id="res" hidden role="status" aria-live="polite" style="margin-top:24px;border-radius:12px;padding:20px 24px;border:1px solid #2A2C30"></div>
-<details style="margin-top:32px"><summary>Как проверить вручную</summary><p class="sub" style="margin:10px 0 0">В Windows: откройте PowerShell в папке с файлом и выполните <code>Get-FileHash DW_RusVoice_P.pak</code>. Сравните результат с отпечатком на странице игры.</p></details>
+<details style="margin-top:32px"><summary>Как проверить вручную</summary><p class="sub" style="margin:10px 0 0">В Windows: откройте PowerShell в папке со скачанным архивом и выполните <code>Get-FileHash @ZIP@</code>. Сравните результат с отпечатком на странице игры.</p></details>
 </section>
 <script src="/sha256.js"></script>
 <script>
@@ -455,7 +455,7 @@ f.addEventListener('change',function(){if(f.files[0])run(f.files[0])});
 drop.addEventListener('drop',function(ev){var x=ev.dataTransfer.files[0];if(x)run(x)});
 })();
 </script>"""
-page('/check/','Проверить файл озвучки на подлинность — Vranen','Проверьте, что пак русской озвучки скачан у Vranen и не подменён: отпечаток SHA-256 считается прямо в браузере, файл никуда не загружается.',ck)
+page('/check/','Проверить файл озвучки на подлинность — Vranen','Проверьте, что архив русской озвучки скачан у Vranen и не подменён: отпечаток SHA-256 считается прямо в браузере, файл никуда не загружается.',ck.replace('@ZIP@', DW_PACKS[1]['file']))
 fp = OUT/'funds.json'
 if not fp.exists():
     fp.write_text(json.dumps({"_comment":"Суммы сборов. boosty — пишет робот (.github/workflows/boosty.yml), делит пополам по split. manual — Kaspi и прочее вручную: game, date, amount, currency, usd.","updated":None,"games":{"metro":{"goal":350},"fable":{"goal":400}},"boosty":{"blog":"","total_rub":0,"total_usd":0,"rate_rub_usd":None,"split":{"metro":0.5,"fable":0.5}},"manual":[]},ensure_ascii=False,indent=2)+'\n')
