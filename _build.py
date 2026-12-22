@@ -469,7 +469,7 @@ page('/404-tmp/','Страница не найдена — Vranen','Страни
 (OUT/'404.html').write_text((OUT/'404-tmp/index.html').read_text().replace('<link rel="canonical" href="https://vranen.com/404-tmp/">','<meta name="robots" content="noindex">'))
 import shutil; shutil.rmtree(OUT/'404-tmp')
 (OUT/'style.css').write_text(CSS)
-# favicon.svg и logo.svg — статичные файлы (ворон по картинке Gemini, logo/vranen_raven_gemini.svg)
+# favicon.svg и logo.svg — статичные файлы (ворон Сергея (GPT), в векторе; logo/v6_raven, 22.12.2026)
 (OUT/'CNAME').write_text('vranen.com')
 (OUT/'.nojekyll').write_text('')
 (OUT/'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {D}/sitemap.xml\n')
