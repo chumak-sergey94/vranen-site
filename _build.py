@@ -27,9 +27,10 @@ DW_GAME_VER = '1.2'     # версия игры, на которой прове�
 DW_GAME_BUILD = '271441'  # сборка Steam
 DW = dict(date='15 декабря 2026', installer='', video='uRBn905etH0')  # video — id ролика YouTube
 # Два варианта скачивания (Сергей 15.12): только русификатор и полный комплект. Пустые ссылки — кнопка «скоро».
+DW_PG = 'https://www.playground.ru/blood_of_dawnwalker/file/the_blood_of_dawnwalker_polnyj_russkij_dublyazh_i_rusifikator-1900482'  # пост с 22.12 наш (Vranen)
 DW_PACKS = [
-    dict(key='subs', title=f'Русификатор {DW_SUBS_VER}', file='DW_RusText_1.0.0.zip', note='Только перевод всего текста, английская озвучка остаётся.', github='https://github.com/chumak-sergey94/vranen-site/releases/download/dawnwalker-1.0/DW_RusText_1.0.0.zip', nexus='https://www.nexusmods.com/thebloodofdawnwalker/mods/860?tab=files', yandex='', sha256='67039001369afa19718ecb001471785f34938cd15a414c5dc3232aa55227aa9f', size='8 МБ'),
-    dict(key='full', title=f'Русификатор {DW_SUBS_VER} + озвучка {DW_VOICE_VER}', file='DW_RusText_1.0.0_RusVoice_1.1.0.zip', note='Полный комплект: перевод и русский дубляж всей игры.', github='https://github.com/chumak-sergey94/vranen-site/releases/download/dawnwalker-1.1.0/DW_RusText_1.0.0_RusVoice_1.1.0.zip', nexus='https://www.nexusmods.com/thebloodofdawnwalker/mods/860?tab=files', yandex='', sha256='e775663b72fcab6e6078f4acfbe5c4b2616bbd585efb0bcd0c0488e9a83a6559', size='1,1 ГБ', playground='https://www.playground.ru/blood_of_dawnwalker/file/the_blood_of_dawnwalker_rusifikator_i_russkaya_ozvuchka-1900482', playground_ver='версия 1.0'),  # когда на PlayGround появится 1.1.0 — убрать playground_ver и поправить OFFICIAL в dw_blocks
+    dict(key='subs', title=f'Русификатор {DW_SUBS_VER}', file='DW_RusText_1.0.0.zip', note='Только перевод всего текста, английская озвучка остаётся.', github='https://github.com/chumak-sergey94/vranen-site/releases/download/dawnwalker-1.0/DW_RusText_1.0.0.zip', nexus='https://www.nexusmods.com/thebloodofdawnwalker/mods/860?tab=files', yandex='', sha256='67039001369afa19718ecb001471785f34938cd15a414c5dc3232aa55227aa9f', size='8 МБ', playground=DW_PG),
+    dict(key='full', title=f'Русификатор {DW_SUBS_VER} + озвучка {DW_VOICE_VER}', file='DW_RusText_1.0.0_RusVoice_1.1.0.zip', note='Полный комплект: перевод и русский дубляж всей игры.', github='https://github.com/chumak-sergey94/vranen-site/releases/download/dawnwalker-1.1.0/DW_RusText_1.0.0_RusVoice_1.1.0.zip', nexus='https://www.nexusmods.com/thebloodofdawnwalker/mods/860?tab=files', yandex='', sha256='e775663b72fcab6e6078f4acfbe5c4b2616bbd585efb0bcd0c0488e9a83a6559', size='1,1 ГБ', playground=DW_PG),
 ]
 # ---- Mortal Shell II (выпуск 21.12.2026)
 MS2_VER = '1.0'
@@ -159,7 +160,7 @@ def dw_blocks():
         video = '<div style="aspect-ratio:16/9;border-radius:12px;background:#0B0C0D;border:1px solid #2A2C30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px"><p style="margin:0;font-size:18px">Ролик со сравнением оригинала и русской озвучки скоро выйдет</p><a class="btn ghost" href="https://www.youtube.com/@vranen">YouTube-канал @vranen</a></div>'
     dl = ''.join(pack(pk) for pk in DW_PACKS)
     dl += "<script>document.addEventListener('click',function(e){document.querySelectorAll('details.dd[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})})</script>"
-    dl += '<p class="mut" style="margin:0;font-size:14px">Официально выкладываем: GitHub и Nexus Mods. На PlayGround лежит наша версия 1.0, обновление до 1.1.0 там ещё не вышло.</p>'
+    dl += '<p class="mut" style="margin:0;font-size:14px">Официально выкладываем: GitHub, Nexus Mods и PlayGround.</p>'
     dl += f'<p class="mut" style="margin:0;font-size:14px">Проверено на версии игры {DW_GAME_VER} (сборка {DW_GAME_BUILD}).</p>'
     if not any(pk['github'] or pk['nexus'] or pk['yandex'] for pk in DW_PACKS):
         dl += '<p class="sub" style="margin:0;font-size:14px">Будет на GitHub и Nexus Mods. Чтобы не пропустить — <a href="https://t.me/vranen">Telegram</a>.</p>'
