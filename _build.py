@@ -29,12 +29,12 @@ DW = dict(date='15 декабря 2026', installer='', video='uRBn905etH0')  # v
 # Два варианта скачивания (Сергей 15.12): только русификатор и полный комплект. Пустые ссылки — кнопка «скоро».
 DW_PACKS = [
     dict(key='subs', title=f'Русификатор {DW_SUBS_VER}', file='DW_RusText_1.0.0.zip', note='Только перевод всего текста, английская озвучка остаётся.', github='https://github.com/chumak-sergey94/vranen-site/releases/download/dawnwalker-1.0/DW_RusText_1.0.0.zip', nexus='https://www.nexusmods.com/thebloodofdawnwalker/mods/860?tab=files', yandex='', sha256='67039001369afa19718ecb001471785f34938cd15a414c5dc3232aa55227aa9f', size='8 МБ'),
-    dict(key='full', title=f'Русификатор {DW_SUBS_VER} + озвучка {DW_VOICE_VER}', file='DW_RusText_1.0.0_RusVoice_1.1.0.zip', note='Полный комплект: перевод и русский дубляж всей игры.', github='https://github.com/chumak-sergey94/vranen-site/releases/download/dawnwalker-1.1.0/DW_RusText_1.0.0_RusVoice_1.1.0.zip', nexus='https://www.nexusmods.com/thebloodofdawnwalker/mods/860?tab=files', yandex='', sha256='e775663b72fcab6e6078f4acfbe5c4b2616bbd585efb0bcd0c0488e9a83a6559', size='1,1 ГБ'),
+    dict(key='full', title=f'Русификатор {DW_SUBS_VER} + озвучка {DW_VOICE_VER}', file='DW_RusText_1.0.0_RusVoice_1.1.0.zip', note='Полный комплект: перевод и русский дубляж всей игры.', github='https://github.com/chumak-sergey94/vranen-site/releases/download/dawnwalker-1.1.0/DW_RusText_1.0.0_RusVoice_1.1.0.zip', nexus='https://www.nexusmods.com/thebloodofdawnwalker/mods/860?tab=files', yandex='', sha256='e775663b72fcab6e6078f4acfbe5c4b2616bbd585efb0bcd0c0488e9a83a6559', size='1,1 ГБ', playground='https://www.playground.ru/blood_of_dawnwalker/file/the_blood_of_dawnwalker_rusifikator_i_russkaya_ozvuchka-1900482', playground_ver='версия 1.0'),  # когда на PlayGround появится 1.1.0 — убрать playground_ver и поправить OFFICIAL в dw_blocks
 ]
 # ---- Mortal Shell II (выпуск 21.12.2026)
 MS2_VER = '1.0'
 MS2_GAME_BUILD = '27498299'  # сборка Steam, обновление 18.12.2026
-MS2 = dict(date='21 декабря 2026', video='nouxtyE4U_A', nexus='https://www.nexusmods.com/mortalshell2/mods/648')  # video — id ролика YouTube, nexus — страница мода
+MS2 = dict(date='21 декабря 2026', video='nouxtyE4U_A', nexus='https://www.nexusmods.com/mortalshell2/mods/648', playground='https://www.playground.ru/mortal_shell_2/file/mortal_shell_2_polnyj_russkij_dublyazh_i_rusifikator-1902094')  # video — id ролика YouTube, nexus — страница мода
 MS2_GH = 'https://github.com/chumak-sergey94/vranen-site/releases/download/mortalshell2-1.0/'
 MS2_PACKS = [
     dict(key='subs', title=f'Русификатор {MS2_VER}', file='MS2_Rus_Text_1.0.zip', note='Только наш перевод текста, английская озвучка остаётся.', github=MS2_GH+'MS2_Rus_Text_1.0.zip', nexus='', yandex='', sha256='027826c3b4bbeedaaaa495d2643a100961f185f694943fde88280d3e95690d94', size='0,5 МБ'),
@@ -139,7 +139,7 @@ def page(path, title, desc, body, active='', ld=None, og_title=None):
 
 def pack(pk):
     yp = pk.get('yandex_parts', 0)
-    links = [(n,u) for n,u in (('GitHub',pk['github']),(f'Яндекс Диск ({yp} части)' if yp else 'Яндекс Диск',pk['yandex']),('Nexus Mods',pk['nexus'])) if u]
+    links = [(n,u) for n,u in (('GitHub',pk['github']),(f'Яндекс Диск ({yp} части)' if yp else 'Яндекс Диск',pk['yandex']),('Nexus Mods',pk['nexus']),('PlayGround' + (f' ({pk["playground_ver"]})' if pk.get('playground_ver') else ''),pk.get('playground',''))) if u]
     size = f' · {pk["size"]}' if pk['size'] else ''
     h = f'<div class="pk"><p style="margin:0;font-weight:600">{pk["title"]}{size}</p><p class="sub" style="margin:0;font-size:14px">{pk["note"]}</p>'
     if links:
@@ -159,6 +159,7 @@ def dw_blocks():
         video = '<div style="aspect-ratio:16/9;border-radius:12px;background:#0B0C0D;border:1px solid #2A2C30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px"><p style="margin:0;font-size:18px">Ролик со сравнением оригинала и русской озвучки скоро выйдет</p><a class="btn ghost" href="https://www.youtube.com/@vranen">YouTube-канал @vranen</a></div>'
     dl = ''.join(pack(pk) for pk in DW_PACKS)
     dl += "<script>document.addEventListener('click',function(e){document.querySelectorAll('details.dd[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})})</script>"
+    dl += '<p class="mut" style="margin:0;font-size:14px">Официально выкладываем: GitHub и Nexus Mods. На PlayGround лежит наша версия 1.0, обновление до 1.1.0 там ещё не вышло.</p>'
     dl += f'<p class="mut" style="margin:0;font-size:14px">Проверено на версии игры {DW_GAME_VER} (сборка {DW_GAME_BUILD}).</p>'
     if not any(pk['github'] or pk['nexus'] or pk['yandex'] for pk in DW_PACKS):
         dl += '<p class="sub" style="margin:0;font-size:14px">Будет на GitHub и Nexus Mods. Чтобы не пропустить — <a href="https://t.me/vranen">Telegram</a>.</p>'
@@ -293,7 +294,7 @@ dw=f'''<div class="w mut" style="padding-top:24px;font-size:14px"><a class="mut"
 <div style="display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between">
 <div><h1 class="u" style="margin:0;font-size:36px;line-height:1.15">Русский дубляж и русификатор The Blood of Dawnwalker</h1>
 <p class="sub" style="margin:12px 0 0;max-width:720px"><b>Полный дубляж: реплики уложены в тайминг оригинала, у героев свои голоса.</b> Бесплатно: свой перевод всего текста игры и русский дубляж (нейросетевой). Русификатор можно скачать отдельно, без озвучки. Русификатор {DW_SUBS_VER}, озвучка {DW_VOICE_VER}.</p>
-<p class="sub" style="margin:8px 0 0;max-width:720px"><b style="color:#E3A33B">Вышла озвучка 1.0.</b> Почти все реплики записаны заново, у Коэна новый голос. Это ИИ-озвучка, найденные ошибки исправим в обновлениях. Страница мода есть и на <a href="https://www.nexusmods.com/thebloodofdawnwalker/mods/860" target="_blank" rel="noopener">Nexus Mods</a>.</p></div>
+<p class="sub" style="margin:8px 0 0;max-width:720px"><b style="color:#E3A33B">Вышел дубляж {DW_VOICE_VER}.</b> Медленные реплики подтянуты по темпу, крики записаны заново, озвучены 409 реплик, у которых в игре нет текста. Голоса синтетические, найденные ошибки исправим в обновлениях. Страница мода есть и на <a href="https://www.nexusmods.com/thebloodofdawnwalker/mods/860" target="_blank" rel="noopener">Nexus Mods</a>.</p></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip">Русификатор {DW_SUBS_VER}</span><span class="chip">Озвучка {DW_VOICE_VER}</span><span class="chip">35 тыс. реплик</span><span class="chip">34 часа речи</span><span class="chip">Steam</span><span class="chip">Бесплатно</span></div>
 </div>
 <div><h2 style="font-size:22px;font-weight:500;margin:0 0 16px">Трейлер</h2>
@@ -332,9 +333,10 @@ def ms2_blocks():
         video = f'<div style="aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid #2A2C30"><iframe src="https://www.youtube-nocookie.com/embed/{MS2["video"]}" title="Трейлер Mortal Shell II с русской озвучкой" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0"></iframe></div>'
     else:
         video = '<div style="aspect-ratio:16/9;border-radius:12px;background:#0B0C0D;border:1px solid #2A2C30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px"><p style="margin:0;font-size:18px">Трейлер с русской озвучкой скоро появится</p><a class="btn ghost" href="https://www.youtube.com/@vranen">YouTube-канал @vranen</a></div>'
-    packs = [dict(pk, nexus=MS2['nexus'] and MS2['nexus']+'?tab=files') for pk in MS2_PACKS]
+    packs = [dict(pk, nexus=MS2['nexus'] and MS2['nexus']+'?tab=files', playground=MS2['playground']) for pk in MS2_PACKS]
     dl = ''.join(pack(pk) for pk in packs)
     dl += "<script>document.addEventListener('click',function(e){document.querySelectorAll('details.dd[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})})</script>"
+    dl += '<p class="mut" style="margin:0;font-size:14px">Официально выкладываем: GitHub, Nexus Mods и PlayGround.</p>'
     dl += f'<p class="mut" style="margin:0;font-size:14px">Проверено на Steam-версии игры (сборка {MS2_GAME_BUILD}, обновление от 18 декабря 2026).</p>'
     return video, dl
 MS2_VIDEO, MS2_DL = ms2_blocks()
